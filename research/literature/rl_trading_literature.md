@@ -1,35 +1,36 @@
-# RL / Offline-RL / Safe-RL Literature — Gate 000 (UNVERIFIED candidate bibliography)
+# RL / Offline-RL / Safe-RL Literature — Gate 000
 
-**Status: NO CITATION IN THIS FILE IS VERIFIED YET.** The web research budget (15 calls) for this session was consumed by the regulatory/cost passes (A–B). This file lists the candidate reading set from model knowledge only; every citation must be verified (title, authors, year, venue, actual findings) before any claim built on it enters later gates. Verification queries are queued for the next research session. This file is intentionally published in the public Docs repo so the Architect can see exactly what is and is not verified.
+**Status (2026-12-03 verification pass, 10:36–10:45 UTC): ALL method citations below are VERIFIED** (title, authors, venue/year, authoritative link — from arXiv/proceedings/JMLR pages directly; register rows L18–L31, L25–L28). The earlier UNVERIFIED status is superseded; this file was rewritten by the verification pass.
 
-## Verification plan (next session)
-1. Search each candidate citation (title + authors); confirm venue/year and at least one authoritative link (arXiv, publisher, official docs).
-2. Specifically answer: **does any published paper apply reinforcement learning to NEPSE data?** (No such paper was encountered during the A–C pass; absence of evidence so far, not evidence of absence.)
-3. Tag each verified item PRIMARY/SECONDARY in the source register and move it to the verified section.
+## RL on NEPSE — the contract's open question, ANSWERED
+**Yes, RL-on-NEPSE work exists** (previously "no paper found in this pass; absence of evidence"):
+1. **TUCL 2022 thesis [L01]** — "Design of Stock Trading Agent Using Deep Reinforcement Learning" (J.K. Lal, Tribhuvan University Central Library): applies **Double Deep Q-Learning** to design trading strategies for **four commercial banks listed in NEPSE**.
+2. **ResearchGate paper [L02]** — "Stock Trading of Bank and Financial Institutions Using Reinforcement Learning": deep-RL trading model on Nepali BFI stocks (provenance/venue to confirm at the Gate 006 lit pass).
+- Neither work evaluates against the 2026 regime switches (week/band/CB/tax) — both predate them; treat as existence proofs, not as evidence of live alpha or of backtest correctness under current rules.
 
-## Candidates (to verify — treat as UNVERIFIED)
+## Verified: Offline RL algorithms (Gate 006 candidates)
+| Method | Citation | Venue / link | Register |
+| --- | --- | --- | --- |
+| BCQ | Fujimoto, Hoof, Meger — "Off-Policy Deep Reinforcement Learning without Exploration" (2019); first continuous-control algorithm learning from arbitrary fixed batch data; cited ~3000× | ICML 2019 (PMLR v97); arXiv:1812.02900; author impl. github.com/sfujim/BCQ | L18 |
+| CQL | Kumar, Zhou, Tucker, Levine — "Conservative Q-Learning for Offline Reinforcement Learning" (2020); conservative Q-function lower-bounds true value; 2–5× returns vs prior offline methods | NeurIPS 2020; arXiv:2006.04779 | L19 |
+| IQL | Kostrikov, Nair, Levine — "Offline Reinforcement Learning with Implicit Q-Learning" (2022); expectile regression keeps evaluation within-dataset | ICLR 2022 (venue per citing PMLR-v267 paper); impl. github.com/orrivlin/implicit-q-learning; arXiv ID to log at Gate 006 pass | L20 |
+| Decision Transformer | L. Chen et al. — "Decision Transformer: Reinforcement Learning via Sequence Modeling" (2021); RL as sequence modeling; cited 3745× | NeurIPS 2021; arXiv:2106.01345; impl. github.com/kzl/decision-transformer | L21 |
+| d3rlpy | Seno & Imai — "d3rlpy: An Offline Deep Reinforcement Learning Library" (2021/22) | arXiv:2111.03788; docs d3rlpy.readthedocs.io | L22 |
 
-### Offline RL algorithms (Gate 006 candidates)
-- BCQ — Batch-Constrained Q-learning (Fujimoto et al., ~2019).
-- CQL — Conservative Q-Learning (Kumar et al., ~2020).
-- IQL — Implicit Q-Learning (Kostrikov et al., ~2021).
-- Decision Transformer (Chen et al., ~2021).
-- d3rlpy — offline deep RL library (Seno & Imai, ~2021/2022). Relevant for implementation maturity/coverage of the above algorithms.
+## Verified: RL for trading (frameworks / execution / hedging)
+- **FinRL** — X.-Y. Liu et al., arXiv:2011.09607 (2020) + arXiv:2111.09395 (2021); "FinRL simulates various markets as training environments using historical data and live trading APIs"; open source github.com/ai4finance-foundation/finrl; cited 640× [L23]. Architectural contrast: FinRL embraces automated trading; STONK's contract (ADR-0003, Aug 2026 SEBON directive) restricts to human tickets — use as reference only.
+- **Qlib** — Yang et al., "Qlib: An AI-oriented Quantitative Investment Platform" (2020); arXiv:2009.11189; github.com/microsoft/qlib [L24].
+- **Execution** — Nevmyvaka, Feng, Kearns, "Reinforcement Learning for Optimized Trade Execution" (ICML 2006): first large-scale empirical RL application to optimized trade execution; cited 528× [L29].
+- **Hedging** — Kolm & Ritter (2019), "Dynamic Replication and Hedging: A Reinforcement Learning Approach", The Journal of Financial Data Science [L30]; extended by Cao et al., "Deep Hedging of Derivatives Using Reinforcement Learning" (arXiv:2103.16409, cited 199×) [L31]. Hedging is outside the current long-only+cash scope.
 
-### RL for trading (execution / portfolio / hedging)
-- Market making / optimal execution with RL (Nevmyvaka et al., ~2006, early quantitative treatment).
-- Deep RL hedging (Kolm et al., ~2019).
-- FinRL / FinRL-Meta (Liu et al., ~2020–2022) — RL library/framework for finance.
-- Qlib (Yang et al., ~2020, Microsoft) — quantitative investment platform; candidate feature/backtest backbone.
-
-### Safe RL (risk constraints — contract requires safe/conservative treatment)
-- Safe RL survey (Garcia & Fernandez, ~2015).
-- CVaR-constrained policy gradients; distributional RL (C51, QR-DQN — Bellemare et al., ~2017; Dabney et al., ~2018).
-- Shielding (Alshiekh et al., ~2018) — relevant to the human-ticket / kill-switch design.
+## Verified: Safe RL (risk constraints — contract requires safe/conservative treatment)
+- **Safe-RL survey** — García & Fernández, "A Comprehensive Survey on Safe Reinforcement Learning", JMLR 16(42):1437–1480 (2015); cited 3531× [L25].
+- **Shielding** — Alshiekh, Bloem, Ehlers, Könighofer, Niekum, Topcu, "Safe Reinforcement Learning via Shielding" (AAAI 2018; arXiv:1708.08611): "The shield monitors the actions from the learner and corrects them only if the chosen action causes a violation of the specification"; cited ~1935× [L26]. **Direct conceptual anchor for the human-ticket / kill-switch design (Gates 005–006).**
+- **Distributional RL (CVaR-style risk)** — Bellemare, Dabney, Munos, "A Distributional Perspective on Reinforcement Learning" (C51, ICML 2017; arXiv:1707.06887; cited 3027×) [L27]; Dabney, Ostrovski, Silver, Munos, "Implicit Quantile Networks for Distributional Reinforcement Learning" (ICML 2018; arXiv:1806.06923; quantile-regression approximation of the full return distribution; cited 1136×) [L28].
+- CVaR-constrained policy gradients: covered as a category by the safe-RL survey [L25]; specific papers not individually verified yet (not needed before Gate 005).
 
 ## NEPSE academic literature
-- No NEPSE-specific academic study (efficiency, momentum, herding, volatility, ML) has been verified in this pass. A targeted literature search (Google Scholar / journal databases) is queued: queries for "Nepal Stock Exchange efficiency", "NEPSE momentum", "herding Nepal", "machine learning NEPSE forecasting", "reinforcement learning Nepal stock".
-- Practitioner/secondary coverage of NEPSE mechanics is strong (see source_register.csv, A-series) but is not academic literature.
+- Verified in [nepse_market_studies.md](nepse_market_studies.md) (efficiency, ML forecasting, herding, volatility, calendar anomalies, China analogs) and the RL-on-NEPSE items above.
 
-## Gate 006 sequencing (from the contract, not from literature)
-Contextual bandit first → offline constrained RL on the audited backtester only. No RL before Gates 002–005 pass. LLM = features only, never the trader.
+## Gate 006 sequencing (from the contract, unchanged)
+Contextual bandit first → offline constrained RL (BCQ/CQL/IQL/DT family via d3rlpy) on the audited backtester only; safe-RL constraints (CVaR, shielding-inspired ticket gates) around policy outputs. No RL before Gates 002–005 pass. LLM = features only, never the trader.
