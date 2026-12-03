@@ -1,6 +1,6 @@
 # Verified Facts — Gate 000 Research Pass
 
-Last updated: 2026-12-03 (research session 03:46–05:10 UTC / 09:31–10:55 NPT)
+Last updated: 2026-12-03 (research session 03:46–05:10 UTC; verification pass 10:36–10:45 UTC / 16:21–16:30 NPT — rows A38–A57, B24–B32, D01–D13, L01–L34)
 Tags: `PRIMARY_CONFIRMED` (official source, fetched) | `SECONDARY_VERIFIED` (2+ independent sources) | `SECONDARY` (single credible source) | `CONFLICTED` (sources disagree — see conflicts.md) | `UNKNOWN` (not established) | `ASSUMPTION` (proposed, awaiting Architect approval)
 Every fact cites source IDs from [source_register.csv](../source_register.csv). Quotes in the register are verbatim from the cited pages as accessed on the access date.
 
@@ -10,6 +10,7 @@ Every fact cites source IDs from [source_register.csv](../source_register.csv). 
 - Effective 6 April 2026 (Cabinet decision 5 April 2026): trading week is **Monday–Friday**; Saturday and Sunday are non-trading days. Prior regime: Sunday–Thursday 11:00–15:00. [A01, A02]
 - Sessions (since April 2026): **pre-open 10:30–11:00** (order entry/change 10:30–10:45; pre-open price band ±5%; opening price set by matching) and **continuous trading 11:00–15:00** (price-time priority). [A02, A03]
 - The "9:00–17:00" figures seen in some April 2026 coverage are **government office hours, not trading hours**. [A02]
+- Corroborated by a broker-portal notice archive: "NEPSE to opens Monday-Friday as per New Government Timing" (posted 2026-04-07). [A49]
 - **Engine implication:** the calendar module needs a regime switch at 2026-04-06 (week definition), with public-holiday calendar from NEPSE notices. Pre-Apr-2026 historical backtests must use the Sunday–Thursday week.
 - **Condition:** primary NEPSE notice not yet fetched (web tool budget); required before Gate 001 sign-off of the calendar module.
 
@@ -18,9 +19,9 @@ Every fact cites source IDs from [source_register.csv](../source_register.csv). 
 - Pre-open session band for IPO/newly listed instruments: ±5% around the opening-price determination [A02].
 - **Engine implication:** band regime switch at 2026-04-20; backtester must apply dated bands (10% before, 15% after) and reject modelled fills outside the band.
 
-### A.3 Index circuit breakers — `SECONDARY_VERIFIED` (new regime), `CONFLICTED` (old regimes)
-- Since **20 April 2026**: (1) NEPSE index ±5% **within the first two hours** of trading → **15-minute market-wide halt**; (2) index ±8% **at any time** → **market closed for the rest of the day**. [A02, A07, A08, A09]
-- The new two-tier system **replaced the older 4%/5%/6% system** on 20 April 2026 [A02]. The exact dated sequence of pre-2026 circuit-breaker regimes is `CONFLICTED` (4%/5%/6% with 20/40-minute halts [A12]; 4% first-hour 20-minute halt [A11]; 5% first-hour halt [A10]) — see conflict C-03. Only the post-2026-04-20 regime is build-critical for forward simulation; historical halts need resolution before Gate 003.
+### A.3 Index circuit breakers — `SECONDARY_VERIFIED` (both regimes; C-03 RESOLVED)
+- Since **20 April 2026**: (1) NEPSE index ±5% **within the first two hours** of trading → **15-minute market-wide halt**; (2) index ±8% **at any time** → **market closed for the rest of the day**. [A02, A07, A08, A09; re-corroborated A42 dated 2026-04-20, A43, A44]
+- **Pre-2026-04-20 regime (C-03 RESOLVED 2026-12-03): time-tiered** — 4% either way during 11:00–12:00 → 20-minute halt; 5% during 12:00–13:00 → 40-minute halt; 6% after 13:00 → trading stopped for the day. [A38, A39, A40 (2020-05 table), A41 (dated event: halt triggered 2025-09-18)] The regime was active at least through 2025-09-18; its exact start date (2020 or earlier) is unpinned — catalogued for Gate 002 only if backtests reach that far back.
 
 ### A.4 IPO listing-day opening range — `SECONDARY_VERIFIED` (single detailed source + corroborating listing reports)
 - From **February 2026**, NEPSE sets the listing-day opening price range from **face value**: **Rs 100 to Rs 300** (face to 3× face) for companies with **positive** net worth per share; companies below face value get **net-worth to 3× net-worth**. [A03]
@@ -43,16 +44,17 @@ Every fact cites source IDs from [source_register.csv](../source_register.csv). 
 - Short selling and other reforms are planned alongside; no live date. [A20, A21, A23]
 - **Engine implication:** scope remains **long-only + cash**; short/intraday/margin paths are out of scope until regulations are in force and re-audited.
 
-### A.8 EDIS / delivery / close-out — `SECONDARY_VERIFIED` (deadline), `UNKNOWN` (penalty magnitude)
-- Sellers must authorize **EDIS** (electronic delivery instruction) within the settlement window — described as **by 10:00 AM on T+1 or T+2 morning** under CDSC bylaws; brokers generally advise completing by T+1. [A24, A26]
-- Failure → "Short Delivery" and a **close-out penalty reported as 20% of total trade value** (single source, A24; see AS-0003) — `UNKNOWN` until CDSC bylaw text is primary-confirmed.
+### A.8 EDIS / delivery / close-out — `SECONDARY_VERIFIED` (C-07 RESOLVED: 20% penalty, T+1 EDIS deadline)
+- Sellers must authorize **EDIS** (electronic delivery instruction) with **WACC declared in MeroShare** within the settlement window — **by ~10:00 AM on T+1** (guides describe "10:00 AM on T+1 or T+2 morning"; brokers advise completing by T+1). [A24, A26, A50, A53]
+- Failure → "Short Delivery" and a **close-out penalty of 20% of total trade value** (mandatory statutory penalty debited from the seller's bank account; described as compensation to the buyer). `SECONDARY_VERIFIED` across five sources [A24, A50, A51, A52, A53]. CDSC bylaw text (primary) still queued for Gate 002 — AS-0003's scenario-only treatment unchanged.
 - Close-out penalties paid by investors over the last five fiscal years total **Rs 486.3M** (2077/78: 153.5M; 2078/79: 97.8M; 2079/80: 41.7M; 2080/81: 66.5M; 2081/82: 126.8M). [A25]
-- CDSC has submitted an **Auto-EDIS** feasibility study to SEBON (Auto EDIS integrated into broker TMS). [A25]
+- CDSC has submitted an **Auto-EDIS** feasibility study to SEBON (Nov 2026; integrated into broker TMS; initially secondary-market purchases only; power-of-attorney/consent questions open; corporate-action shares still need manual WACC declaration). [A25]
 - CDSC operates a settlement guarantee fund and close-out step. [A32]
 
-### A.9 Lock-in periods — `UNKNOWN` (durations not established)
+### A.9 Lock-in periods — `SECONDARY` (framework established; durations still open)
 - Promoter-share lock-in is computed **from the date of allotment following the IPO** (Regulation 38), with hydropower exceptions; CDSC runs a flagging mechanism for restricted holdings. [A27]
 - SEBON updated its promoter-sale directive: advance notice required when selling **15%+ of holdings** post-lock-in (previously 5%), notice period cut **15 days → 5 trading days**, disclosure valid 3 months. [A28] (social snippet; needs directive confirmation)
+- 2026 legal analysis corroborates the framework: statutory lock-in covers promoters, employees and project-affected locals; CDSC flags restricted holdings; expiry dates must be tracked for SEBON compliance. [A54]
 - **Lock-in durations by shareholder category are NOT established** — required at Gate 002 from SEBON directives/CDSC bylaws before any IPO-calendar or float modelling.
 
 ### A.10 Book closure / ex-entitlement mechanics — `SECONDARY` (partial)
@@ -79,12 +81,11 @@ Resident individuals, SEBON-listed securities, tax on the **gain** (not sale val
 - Bonus/right shares enter the cost basis via WACC (they lower the average and raise the later taxable gain) — exact mechanics need IRD confirmation. [B01]
 - **This resolves the 5/3.75 vs 7.5/5 vs 10/7.5 conflict: all three are real regimes under different effective windows.** Residuals: (a) gazette date discrepancy Asoj 5 vs Bhadra 31, 2083 [B01 vs B15]; (b) all evidence is secondary — Finance Act 2083 text, Nepal Gazette and IRD confirmation required before Gate 003 (cost/tax module sign-off).
 
-### B.2 Broker commission — `CONFLICTED` (see C-02)
-- The commission slab (a **ceiling** set by SEBON) applies to the **whole turnover at the rate of the slab the total falls into** (not marginal bands); below Rs 2,500 a flat **Rs 10** applies; minimum commission Rs 10. [B04, B09]
-- Jestha 2081 schedule (effective 14 May 2024): **0.40% ≤ Rs 50k; 0.37% Rs 50k–500k; 0.34% > Rs 500k** (min Rs 10) per multiple sources [B09, B10, B11].
-- ICE calculator (rates checked 2026-08-19 against broker rate cards) uses **0.36% at Rs 50,000 and 0.33% at Rs 50,001+**, implying a later reduction — `CONFLICTED` with the above. [B04]
-- Historical trajectory: commissions were 0.4–0.6% before the SEBON reduction to the 0.3–0.4% range [B21].
-- **Resolution required at Gate 002** (SEBON commission directive / current broker rate cards). Conservative default assumption AS-0001: model the **higher** 0.40/0.37/0.34 schedule until resolved.
+### B.2 Broker commission — `SECONDARY_VERIFIED` (C-02 RESOLVED 2026-12-03)
+- The commission slab (a **ceiling** set by SEBON) applies to the **whole turnover at the rate of the slab the total falls into** (not marginal); minimum commission **Rs 10**. [B04, B09, B24]
+- **Current schedule (effective Jestha 1, 2081 = 14 May 2024, via SEBON's 10% reduction):** **0.36% ≤ Rs 50k; 0.33% Rs 50k–500k; 0.31% Rs 500k–2M; 0.27% Rs 2M–10M; 0.24% > Rs 10M** (min Rs 10) [B24 investopaper; A45 Nabil broker rate card; B31 nepsense; B04 ICE (checked 2026-08-19); A46 Crystal; A47/A48 dated ShareSansar reports of the SEBON board decision].
+- **Pre-2081 schedule (before 14 May 2024):** 0.40 / 0.37 / 0.34 / 0.30 / 0.27 (same five tier boundaries) [B24]. The 0.40/0.37/0.34 "Jestha-2081" attribution in B09/B10/B11 described the pre-2081 schedule (three-tier truncation) — see conflicts.md C-02.
+- Residual (Gate 002): SEBON commission directive text (primary). AS-0001 (higher-schedule interim) is factually superseded — the confirmed schedule is ~10% lower; costs config is effective-dated so this is a data change.
 
 ### B.3 Exchange/regulator/DP fees — `SECONDARY_VERIFIED`
 - The investor-paid commission is split **79.4% broker / 20% NEPSE / 0.6% SEBON** (informational split of the same commission). [B05, B06]
@@ -96,10 +97,16 @@ Resident individuals, SEBON-listed securities, tax on the **gain** (not sale val
 - Dividends from a resident company bear **final withholding tax of 5%** (resident and non-resident recipients). [B18]
 - **Condition:** confirm the FY 2083/84 schedule from Finance Act 2083 / IRD (the Ecovis guide's fiscal year is unstated); mutual-fund dividend rate not verified.
 
-## C. Data sources — see data_source_inventory.md
-- Official primary sources exist and are locatable (sebon.gov.np handbook and IPO application lists [A33, A34]) but were not fetched this session (web tool budget). Unofficial API libraries (NepseUnofficialApi, NepseAPI-Unofficial), NepseAlpha adjusted exports, floorsheet depth, NRB macro feeds: **PENDING AUDIT at Gate 002** (verification queries already prepared).
+## C. Data sources — see data_source_inventory.md (verification pass 2026-12-03)
+- Official primary sources verified/located this pass: **NRB forex API v1** (base `https://www.nrb.org.np/api/forex/v1/`, GET /rates) [D05, PRIMARY_CONFIRMED]; **NRB monthly statistics** (2083-06, pdf/xlsx) [D06]; **IRD FY 2083/84 rate page** located (PDF pending) [B25]; SEBON listing-rules PDF [A57] and NEPSE official notice endpoints [A56].
+- Unofficial APIs verified: **NepseAPI-Unofficial** (surajrimal07; REST/WS/MCP; MIT; active 2026-11-25; "strictly for educational and non-commercial use") [D01]; NEPSE-API (DiwasKhatri07) [D02]; api-nepse (PyPI) [D04].
+- Bulk-data candidates verified: **zeutonx/NEPSE-Data** (655 companies, indices since 1997, dividends, corporate actions, ShareSansar-scraped, daily, Kaggle mirror) [D03] — key survivorship audit target (≈362 currently listed per D09). NepseAlpha floorsheet-history (stock+broker granularity) [D07]; MeroLagani brokerwise floorsheet [D08].
+- **NEPSE operates an official (paid, application-based) DATA API** [D11] and at least one officially licensed data provider exists (Source Code) [D12] — refines A16 (which correctly states no official *trading* API exists).
+- Full audit (survivorship, price integrity, ToS, floorsheet depth, adjustment method) remains **Gate 002** scope; no data source is approved for engine use yet.
 
-## D. Literature — see literature/
-- No academic citations were verified this session (web tool budget exhausted); the candidate bibliography is listed with `UNVERIFIED` tags and queued verification queries. No claim of RL-on-NEPSE research existing is made either way yet.
+## D. Literature — see literature/ (verification pass 2026-12-03: all queued queries executed)
+- **All offline-RL/safe-RL/RL-trading method citations VERIFIED** (L18–L29: BCQ ICML 2019 arXiv:1812.02900; CQL NeurIPS 2020 arXiv:2006.04779; IQL ICLR 2022; Decision Transformer NeurIPS 2021 arXiv:2106.01345; d3rlpy arXiv:2111.03788; FinRL arXiv:2011.09607 + 2111.09395; Qlib arXiv:2009.11189; Garcia & Fernández JMLR 2015; Alshiekh shielding AAAI 2018 arXiv:1708.08611; C51 ICML 2017 arXiv:1707.06887; IQN ICML 2018 arXiv:1806.06923; Nevmyvaka ICML 2006; Kolm & Ritter JFDS 2019).
+- **RL-on-NEPSE: EXISTS.** TUCL 2022 thesis applying Double DQN to four NEPSE-listed commercial banks [L01]; ResearchGate deep-RL trading paper on Nepali BFIs [L02] (provenance to confirm). The earlier "no paper found in this pass" note is superseded.
+- NEPSE market-studies literature now verified: weak-form **inefficiency** (multiple: L09 SEBON-hosted, L10, L11, L08), ML forecasting (L03–L07 incl. Malla 2026 XGBoost walk-forward arXiv:2601.08896 and Pokhrel 2022 cited-by-65), herding (L12, L13 SAGE 2025), GARCH volatility (L14–L16 incl. NRB-hosted), calendar anomalies (L17 Joshi 2005, NRB-hosted), China retail/price-limit analogs (L32–L34).
 
 ## E. Architecture inputs — documented in architecture/architecture_constraints.md and decisions/decisions.md (derived from contract + findings above; no external facts required).
