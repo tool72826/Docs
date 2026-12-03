@@ -1,24 +1,25 @@
 # NEPSE Cost & Tax Model — Gate 000
 
-Last updated: 2026-12-03. All rates are effective-dated; the engine MUST load these from `configs/costs.yaml` (effective-dated), never hard-code. Statuses reference source_register.csv.
+Last updated: 2026-12-03 (verification pass 10:36–10:45 UTC; C-02 and C-07 resolved). All rates are effective-dated; the engine MUST load these from `configs/costs.yaml` (effective-dated), never hard-code. Statuses reference source_register.csv.
 
 ## 1. Per-transaction fee stack (secondary market, ordinary equity trades)
 
 ### 1.1 Both sides (buy and sell)
 
-**Broker commission** (ceiling schedule set by SEBON; brokers may charge less):
-- Applied to the **whole turnover at the rate of the slab the total falls into** (not marginal) [B04].
-- **CONFLICTED (C-02) — two candidate schedules:**
-  - Schedule A (Jestha 2081, effective 2024-05-14; multi-source) [B09, B10, B11]:
-    | Turnover (Rs) | Rate |
-    | --- | --- |
-    | ≤ 2,500 | flat Rs 10 |
-    | 2,500 – 50,000 | 0.40% |
-    | 50,000 – 500,000 | 0.37% |
-    | > 500,000 | 0.34% |
-  - Schedule B (per ICE, checked 2026-08-19) [B04]: 0.36% at Rs 50,000; 0.33% at Rs 50,001+ (slab boundaries per Schedule A, each 0.03–0.04 pp lower; top slab unverified).
-- Internal split of the paid commission (informational; no extra investor cost): **79.4% broker / 20% NEPSE exchange fee / 0.6% SEBON** [B05, B06].
-- Interim default: **AS-0001 — model Schedule A (higher) until C-02 is resolved.**
+**Broker commission** (ceiling schedule set by SEBON; brokers may charge less) — `SECONDARY_VERIFIED`, **C-02 RESOLVED (2026-12-03)**:
+- Applied to the **whole turnover at the rate of the slab the total falls into** (not marginal); minimum commission **Rs 10**. [B04, B09, B24]
+- **Schedule C-2081 (current; effective Jestha 1, 2081 = 2024-05-14, via SEBON's 10% reduction; board decision announced 2024-05-07)** [B24, A45, B31, B04, A46, A47, A48]:
+  | Turnover (Rs) | Rate |
+  | --- | --- |
+  | ≤ 50,000 (flat Rs 10 below ~Rs 2,500 turnover) | 0.36% |
+  | 50,000 – 500,000 | 0.33% |
+  | 500,000 – 2,000,000 | 0.31% |
+  | 2,000,000 – 10,000,000 | 0.27% |
+  | > 10,000,000 | 0.24% |
+- **Schedule PRE-2081 (before 2024-05-14)** [B24 "Earlier Broker Commission Rate"]: 0.40% / 0.37% / 0.34% / 0.30% / 0.27% on the same five boundaries. (The 0.40/0.37/0.34 figures B09/B10/B11 attributed to "Jestha 2081" were this pre-2081 schedule — see conflicts.md C-02.)
+- Internal split of the paid commission (informational; no extra investor cost): **79.4% broker / 20% NEPSE exchange fee / 0.6% SEBON** [B05, B06, A46].
+- **AS-0001 is factually superseded** (the assumed higher schedule overestimated costs ~10%); costs config carries both dated schedules; final ADR-0007/AS-0001 status is the Architect's call (ADR-0008 #3). Residual (Gate 002): SEBON commission directive text (primary).
+- **Non-equity schedules (context; current broker card)** [A45]: government/corporate bonds 0.10% (≤ Rs 500k, min Rs 10) / 0.05% (500k–5M) / 0.02% (> 5M); mutual funds 0.15% / 0.12% / 0.10%; SEBON transaction fee 0.015% equity, 0.010% corporate debentures & MF, 0.005% other securities.
 
 **SEBON transaction fee:** **0.015% of transaction amount, on every buy AND sell** [B04, B05, B07, B08]. `SECONDARY_VERIFIED`
 
@@ -40,30 +41,27 @@ Last updated: 2026-12-03. All rates are effective-dated; the engine MUST load th
 - CGT mechanics marked `SECONDARY_VERIFIED`; IRD confirmation is a Gate 002/003 condition.
 
 ### 1.3 Settlement failure (risk modelling, not baseline cost)
-- Missed EDIS → Short Delivery → close-out penalty **reported as 20% of trade value** (single source; AS-0003 pending approval) [A24]; five-year realized close-out total Rs 486.3M across the market [A25]. Excluded from baseline costs; scenario-only.
+- Missed EDIS → Short Delivery → close-out penalty **20% of total trade value** — `SECONDARY_VERIFIED` across five sources [A24, A50, A51, A52, A53]; EDIS deadline T+1 (~10:00 AM per guides; brokers advise by T+1) [A24, A26, A50, A53]. AS-0003's scenario-only treatment retained pending CDSC bylaw primary text (Gate 002). Five-year realized close-out total Rs 486.3M with FY-wise breakdown [A25]; Auto-EDIS feasibility study with SEBON (Nov 2026, initially secondary-market purchases only) [A25].
 
 ## 2. Account-level (annual/one-off) — context for strategy sizing, not per-trade costs
-- Demat opening: Rs 50–150 one-time; demat maintenance: Rs 100/yr; MeroShare: Rs 50/yr; pledge (rokka): Rs 50/company; max 2 demat accounts per citizen [A24]. `SECONDARY` (single detailed source)
+- Demat (BO) account: opening **Rs 50** one-time; annual maintenance **Rs 100**; MeroShare online access **Rs 50/yr**; pledge (rokka) **Rs 50/company**; account freeze Rs 25; on-market transfer Rs 25/BO/stock/settlement ID; max 2 demat accounts per citizen. [A24, A45] `SECONDARY_VERIFIED` (broker rate card + guide)
 
 ## 3. Dividend tax
 - Dividends from resident companies: final withholding **5%** [B18]. `SECONDARY` — confirm against Finance Act 2083 schedule; mutual-fund rates unverified.
 
-## 4. Worked example (round trip, resident individual, post-2026-09-22 rates)
+## 4. Worked example (round trip, resident individual, post-2026-09-22 rates, current commission schedule)
 
-Buy 100 units at Rs 500 (turnover Rs 50,000); sell at Rs 600 (Rs 60,000) within 365 days.
+Buy 100 units at Rs 500 (turnover Rs 50,000); sell at Rs 600 (Rs 60,000) within 365 days. Commission per the resolved Schedule C-2081 [B24, A45]:
+- Buy: commission 0.36% × 50,000 = **Rs 180**; SEBON fee 0.015% = Rs 7.50 → all-in buy cost **Rs 50,187.50** (WACC basis per MeroShare [B04])
+- Sell: commission 0.33% × 60,000 = **Rs 198**; SEBON fee = Rs 9; DP = Rs 25
+- CGT: gain = 60,000 − 50,187.50 = Rs 9,812.50 → 5% (short) = **Rs 490.63** (exactly 490.625)
+- Net proceeds: 60,000 − 198 − 9 − 25 − 490.63 = **Rs 59,277.37**; round-trip PnL **+Rs 9,089.87** (≈ 18.11% on all-in cost; total friction Rs 910.13 ≈ 1.52% of sale value)
+- (Pre-2081 schedule, for reference: buy commission Rs 200, sell Rs 222 — friction ≈ Rs 953; AS-0001's conservative ceiling was ~4.7% higher friction.)
 
-Schedule A (default assumption):
-- Buy: commission 0.40% × 50,000 = Rs 200; SEBON fee 0.015% = Rs 7.50 → all-in buy cost **Rs 50,207.50** (WACC basis per MeroShare [B04])
-- Sell: commission 0.37% × 60,000 = Rs 222; SEBON fee = Rs 9; DP = Rs 25
-- CGT: gain = 60,000 − 50,207.50 = Rs 9,792.50 → 5% (short) = **Rs 489.63**
-- Net proceeds: 60,000 − 222 − 9 − 25 − 489.63 = **Rs 59,254.37**; round-trip PnL **+Rs 9,046.87** (≈ 18.0% on all-in cost; ≈ Rs 953.13 total friction ≈ 1.6% of sale value)
-
-Schedule B (if C-02 resolves that way): buy commission Rs 180; sell commission Rs 198; CGT gain 60,000 − 50,187.50 = 9,812.50 → Rs 490.63; friction ≈ Rs 902.63. Differences are small but systematic — resolve before Gate 003 sign-off.
-
-## 5. Open items (Gate 002/003 conditions)
-1. Primary confirmation of CGT windows (Finance Act 2083, Nepal Gazette Asoj 5 vs Bhadra 31 discrepancy, IRD schedule) — C-01.
-2. Commission schedule resolution (C-02) via SEBON directive + current broker rate cards.
-3. Close-out penalty 20% via CDSC bylaws — C-07 / AS-0003.
+## 5. Open items (Gate 002/003 conditions; updated 2026-12-03)
+1. ~~Commission schedule resolution (C-02)~~ **RESOLVED** — residual: SEBON commission directive text (primary) + second broker rate card verbatim.
+2. Primary confirmation of CGT windows (Finance Act 2083 text; Nepal Gazette Asoj 5 vs Bhadra 31 residual; IRD PDF at ird.gov.np/content/13609 located [B25]) — C-01.
+3. ~~Close-out penalty 20% (C-07)~~ **RESOLVED at secondary level (5 sources)** — residual: CDSC bylaw primary text + the 25% split detail [A52].
 4. Dividend tax FY 2083/84 schedule + mutual-fund dividend rate.
 5. WACC mechanics for bonus/right shares (cost attribution of bonus units) from IRD/MeroShare documentation.
 6. Reconcile model against a real contract note [B23].

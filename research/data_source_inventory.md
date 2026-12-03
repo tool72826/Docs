@@ -1,16 +1,16 @@
 # Data Source Inventory — Gate 000 (pre-audit)
 
-Last updated: 2026-12-03. Status legend: `LOCATED` (URL found, content not yet audited), `PENDING` (search/audit queued — web tool budget exhausted this session), `UNKNOWN`. Full source evidence in source_register.csv. The audit itself (universe/survivorship, price integrity, corporate actions, floorsheet, costs) is **Gate 002** scope; this file only inventories candidates and feasibility signals.
+Last updated: 2026-12-03 (verification pass 10:36–10:45 UTC). Status legend: `LOCATED` (URL found, content not yet audited), `VERIFIED` (page/repo directly read this pass — content claims confirmed), `PENDING` (fetch/audit queued — Gate 002), `UNKNOWN`. Full source evidence in source_register.csv. The audit itself (universe/survivorship, price integrity, corporate actions, floorsheet, costs) is **Gate 002** scope; this file only inventories candidates and feasibility signals.
 
 ## Official (primary) sources
 
 | Source | URL | Coverage | Status | Notes |
 | --- | --- | --- | --- | --- |
-| NEPSE official site | https://www.nepalstock.com | Notices, listed companies, market data, floorsheet, trading calendar | `PENDING` | Fetch attempted this session, blocked by web-tool budget. Must map JSON endpoints (market status, floorsheet, OHLC, notices) at Gate 002. |
-| SEBON official site | https://www.sebon.gov.np | Directives, regulations, IPO application lists, white paper | `LOCATED` | IPO application list FY 2083/84 PDF found [A34]; investor handbook PDF found [A33]; PDF contents not yet retrieved (Gate 002). |
-| CDSC (CDS & Clearing) | https://www.cdsc.com.np | Bylaws (close-out, EDIS), settlement, demat | `PENDING` | Needed for: close-out penalty % (C-07), EDIS deadline confirmation, corporate-action record dates. |
-| Nepal Rastra Bank (NRB) | https://www.nrb.org.np | Macro: rates, liquidity, remittance, CPI | `PENDING` | Required for macro regime features (Gate 004). Endpoint/rate-limit mapping queued. |
-| IRD / MoF / Nepal Gazette | https://ird.gov.np, https://mof.gov.np, https://nepalrajpatra.gov.np | Finance Act 2083 text, CGT schedule, gazette notices | `PENDING` | Required to primary-confirm C-01 (CGT windows) and the 22 Sep 2026 gazette. |
+| NEPSE official site | https://www.nepalstock.com | Notices, listed companies, market data, floorsheet, trading calendar | `VERIFIED` (endpoints) | Notice-file endpoints directly addressable: `nepalstock.com/api/nots/application/fetchFiles?encryptedId=...` (3 scanned notices surfaced: 2026-07-12, 2026-09-13, 2026-11-27) [A56]. Notice content is scanned (OCR needed). JSON endpoint mapping at Gate 002. **NEPSE also operates an official paid, application-based DATA API** (30-day application windows reported) [D11] — separate from the (non-existent) trading API. |
+| SEBON official site | https://www.sebon.gov.np | Directives, regulations, IPO application lists, white paper, hosted research | `VERIFIED` (files) | Investor-handbook PDF reachable; group-classification content surfaced (Group 'G' = listed <2 years) [A55, A33]; **Securities Listing and Trading Rules PDF located** (listing-suspension conditions) [A57]; a weak-form-efficiency study is hosted on sebon.gov.np [L09]. |
+| CDSC (CDS & Clearing) | https://www.cdsc.com.np | Bylaws (close-out, EDIS), settlement, demat | `LOCATED` | Close-out 20% penalty now multi-source corroborated [A24, A50, A51, A52, A53; C-07 RESOLVED at secondary level]; CDSC bylaw primary text still queued for Gate 002. 2026 legal analysis of lock-in/flagging mechanics [A54]. |
+| Nepal Rastra Bank (NRB) | https://www.nrb.org.np | Macro: rates, liquidity, remittance, CPI, forex | `VERIFIED` (endpoints) | **Official FOREX API v1: base `https://www.nrb.org.np/api/forex/v1/`, GET /rates** [D05]. Monthly statistics archive (current: 2083-06 / Mid Oct 2026, pdf 3.83 MB + xlsx) [D06]. NRB Research Dept hosts NEPSE ARIMA/GARCH study [L16] and calendar-anomaly study [L17]. |
+| IRD / MoF / Nepal Gazette | https://ird.gov.np, https://mof.gov.np, https://nepalrajpatra.gov.np | Finance Act 2083 text, CGT schedule, gazette notices | `LOCATED` | **IRD FY 2083/84 rate page for natural persons located** (dated 22 Shrawan 2083; PDF viewer — content retrieval queued) [B25]. Gazette publication of the 50% CGT exemption corroborated [B28, B29]; exact gazette date (Asoj 5 vs Bhadra 31) open. |
 
 ## Market data platforms (secondary)
 
@@ -23,19 +23,32 @@ Last updated: 2026-12-03. Status legend: `LOCATED` (URL found, content not yet a
 | NepseIQ | https://nepseiq.com | Market data/education | `LOCATED` | [A05]. Audit queued. |
 | Practitioner guides | stockyatra.com, nepsense.com, risepaisa.com, stockeducation.nepsetrading.com, calenote.app, icenepal.com | Rules/costs explainers | `LOCATED` | Heavily used this pass (see register); not bulk-data sources. |
 
-## Unofficial APIs / libraries — `PENDING` (verification queries prepared)
+## Unofficial APIs / libraries — verified this pass (previously PENDING)
 
-- **NepseUnofficialApi** (GitHub) — queued search: repo, owner, maintenance status, endpoints, disclaimers, rate limits, terms.
-- **NepseAPI-Unofficial** (GitHub) — same.
-- Both are candidates for the reference/data layer only; must be audited for: data provenance (are they scraping nepalstock.com?), terms-of-use, floorsheet depth, corporate-action adjustment method, survivorship handling, before any engine dependency (Gate 002).
+- **NepseAPI-Unofficial** (github.com/surajrimal07/NepseAPI-Unofficial) — `VERIFIED` [D01]: REST + WebSocket + a Model Context Protocol (MCP) server with 20+ tools; MIT license; 67★ / 32 forks / 302 commits; automated stock-map update as recently as 2026-11-25 (actively maintained); site nepseapi.surajrimal.dev; no API key. **ToS note: "Strictly for educational and non-commercial use"** — Gate 002 must clear licensing before any engine dependency; MCP server is relevant to the LLM-features layer (no auto-trading).
+- **NEPSE-API** (github.com/DiwasKhatri07/NEPSE-API-) — `LOCATED` [D02]: comprehensive unofficial Python API.
+- **api-nepse** (PyPI) — `LOCATED` [D04]: unofficial NEPSE API package.
+- **meroalpha** (github.com/wheregmis/meroalpha) — `LOCATED` [D13]: open-source NEPSE app; data-provenance discussion in issue #8.
+- **zeutonx/NEPSE-Data** (github.com/zeutonx/NEPSE-Data + Kaggle `zeuton/nepse-stock-market-data`) — `VERIFIED` [D03]: daily data — **price history for 655 companies, indices since 1997, NRB forex, dividends and corporate actions; scraped from ShareSansar, updated daily.** Key survivorship-audit artifact: 655 historical companies vs **≈362 currently listed symbols** [D09] → ~290 delisted/merged names — the central Gate 002 survivorship question.
+- All are candidates for the reference/data layer only; must be audited for provenance, ToS, floorsheet depth, corporate-action adjustment method and survivorship handling before any engine dependency (Gate 002).
 
-## Known data risks (from this pass)
-1. **Floorsheet depth:** NEPSE's official floorsheet is published but historical depth/retention is unverified. Broker-number granularity (needed for flow analysis) exists in floorsheet records [A25/A06 context] — audit at Gate 002.
-2. **Survivorship:** delisted/merged companies (e.g., past mergers of finance companies) — no official delisting dataset confirmed yet; ShareSansar/MeroLagani news + NEPSE notices are candidate sources. Audit at Gate 002. Mergers/delistings are active in this market [search pass surfaced merger coverage].
-3. **Corporate actions:** bonus/right/dividend adjustments exist (calculators in wide use [A31]) but the canonical adjustment formula and ex-date rule are `UNKNOWN` (A.10) — Gate 002 blocker for the reference layer.
-4. **No official trading API** [A16]: TMS has no public API; all data comes from web endpoints/scrapers — legality/ToS review is a Gate 002 item (safety/compliance).
-5. **Regulatory churn:** Apr 2026 week/band/CB changes + 2026 tax changes mean any historical dataset must carry regime metadata (see regulatory_timeline.md).
-6. **IPO calendars:** SEBON application lists [A34] + news (ShareSansar) are candidate primary/split sources; lock-in calendar data `UNKNOWN` (A.9).
+## Floorsheet sources — verified this pass
+- **NepseAlpha floorsheet-history** (nepsealpha.com/floorsheet-history) — `VERIFIED` [D07]: historical floorsheet by **stock + broker combination**.
+- **MeroLagani brokerwise floorsheet** (services.merolagani.com/BrokerFloorsheet.aspx?code=) — `VERIFIED` [D08].
+- **NepView** (nepview.com/floorsheet) — `LOCATED` [D09]: aggregator; session 2026-12-02 = 42,086 trades / 362 symbols / 1.25M shares — universe-size datapoint.
+- **NepseUncle** (nepseuncle.com) — `LOCATED` [D10]: floorsheet price history with broker numbers.
+- NEPSE official floorsheet: depth/retention still `PENDING` (Gate 002).
+
+## Licensed commercial providers — located
+- **Source Code** (sourcecode.com.np) — `LOCATED` [D12]: "officially licensed NEPSE Live Data Provider" (real-time market data, company financials, corporate actions APIs) — a licensing-compliant alternative to unofficial APIs; pricing/ToS audit at Gate 002.
+
+## Known data risks (updated 2026-12-03)
+1. **Floorsheet depth:** NEPSE's official floorsheet depth/retention unverified, but broker-number granularity is confirmed available across four independent sources (NepseAlpha, MeroLagani, NepView, NepseUncle) [D07–D10]. Audit at Gate 002.
+2. **Survivorship — now quantified as an audit target:** zeutonx/NEPSE-Data covers 655 historical companies [D03] vs ≈362 currently listed [D09] → ~290 delisted/merged names; no official delisting dataset confirmed yet; ShareSansar/MeroLagani news + NEPSE notices are candidate sources. **The Kaggle dataset's universe list vs the current listed list is the Gate 002 survivorship audit's first artifact.**
+3. **Corporate actions:** bonus/right/dividend data exist in the zeutonx dataset [D03] and adjustment calculators are in wide use [A31], but the **canonical adjustment formula and ex-date rule remain `UNKNOWN` (A.10)** — still the Gate 002 blocker for the reference layer.
+4. **No official trading API** [A16] — refined: an official **paid DATA API exists** [D11] with application windows; all unofficial data comes from web endpoints/scrapers — legality/ToS review (incl. NepseAPI-Unofficial's educational-use clause [D01]) is a Gate 002 item.
+5. **Regulatory churn:** Apr 2026 week/band/CB changes + 2024/2026 tax/commission changes mean any historical dataset must carry regime metadata (see regulatory_timeline.md; commission regime switch at 2024-05-14 now included).
+6. **IPO calendars:** SEBON application lists [A34] + news (ShareSansar) are candidate primary/split sources; lock-in framework corroborated [A27, A28, A54] but durations by category still `UNKNOWN` (A.9).
 
 ## Feasibility verdict (pre-audit)
 Enough official + secondary sources are locatable to make the Gate 002 data audit feasible, but **no data pipeline may be built** until the audit (survivorship, adjustment method, floorsheet depth, ToS) passes. No data source is approved for engine use at this time.
