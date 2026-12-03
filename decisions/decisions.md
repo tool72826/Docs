@@ -25,3 +25,10 @@ Contextual bandit first, then offline constrained RL (BCQ/CQL/IQL/DT family) tra
 - AS-0002: CGT windows per B.1 (5%/3.75% current) for forward modelling; windowed rates for backtests crossing 2026-07-17/2026-09-22.
 - AS-0003: close-out penalty = 20% of trade value, scenario-only, never baseline cost (C-07).
 All three require Architect approval before Gate 003 cost-module sign-off.
+
+## ADR-0008 Workflow Amendment v2.1 — ACCEPTED (USER directive, 2026-12-03, effective immediately)
+1. **Docs push cadence**: push to Docs on EVERY task completion (research deltas, review packs, audit reports, CI evidence, PROJECT_STATE updates) — continuous public audit trail.
+2. **Engine-code gating**: STONK receives engine code only after the Architect verdict APPROVED / APPROVED_WITH_CONDITIONS is relayed by USER. No engine code before approval; no self-approval; no merge on GLM's own verdict.
+3. **Scope authority**: the Architect defines gate scope and numbered required fixes; GLM executes the spec and reports evidence. GLM does not propose or recommend scope for approval.
+4. **Storage**: Google Drive (15 GB) is the primary DVC remote; configure multi-remote (R2/B2/HF) so capacity growth is a config change, not an account migration. Bulk data never enters git.
+Rationale: USER directive (chat, 2026-12-03 ~07:00 UTC / ~12:45 NPT), strengthening audit cadence and engine-code gating; ADR-0001 research-first discipline unchanged. Open dependency: the Drive plugin currently lacks permission scopes (403) — see PROJECT_STATE.md Blockers #4; DVC-remote configuration deferred until scopes are granted.
