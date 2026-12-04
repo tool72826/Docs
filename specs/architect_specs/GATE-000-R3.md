@@ -95,3 +95,25 @@ item. L02 Nepal provenance was inferred, not confirmed -> verify or downgrade.
 When all boxes are ticked: set WAITING_ARCHITECT_REVIEW in PROJECT_STATE.md and
 mirror to Stonk/PROJECT_MEMORY.md. Stop. Do not start Gate 001.
 Drive plugin still 403 - USER must reconnect with all permissions. No Drive ops.
+
+---
+
+## R3.2 CLARIFICATION (architect, binding)
+- TWO separate rows: D15 = Kaggle viking303/nepse-historical-floorsheet
+  (LICENSE CC0; ROLE historical floorsheet BACKFILL).
+  D16 = GitHub viking303/nepse-data (ROLE ongoing DAILY floorsheet + prices).
+- Both pages are public and reachable: FETCH them and use a real verbatim
+  exact_quote. If a fetch fails, exact_quote = "N/A (fetch failed: <reason>)"
+  and status LOCATED. Never invent a quote.
+- Use status SOURCE_CONFIRMED for directly-read repo/platform pages. This tag
+  is formally defined in R3.3; applying it now avoids rework. R3.3 will apply
+  it retroactively to the older rows.
+- Do NOT resolve "Transact. No." == "contractId" now. Record it as an OPEN
+  Gate 002 verification item in the row notes and the inventory section.
+- Inventory: add one section "## viking303 (D15, D16)" covering both roles and
+  ALL mandatory caveats from the R3.2 checklist entry (schema A/B switch
+  2026-07-23; no time-of-day in Kaggle; dedup key open; merolagani provenance).
+
+## R3.4 SCOPE ADDITION (record now, execute at R3.4)
+- Inventory intro must cite BOTH source_register.csv and source_register_part2.csv.
+- Refresh the stale "Known data risks (updated 2026-12-03)" date header.
