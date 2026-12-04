@@ -1,0 +1,97 @@
+# GATE-000-R3 — ARCHITECT SPEC (verbatim; supersedes all chat fragments)
+VERDICT: REVISION_REQUIRED. Gate 000 OPEN. No Gate 001. No engine code.
+
+## STANDING RULES
+- ENGLISH ONLY in every output: repo files, code, comments, commit messages,
+  reports, and chat replies to USER. Internal reasoning may use any language.
+- No fabrication. No self-approval. No scope invention. Execute THIS FILE only.
+- RATIFIED: C-02 commission 0.36/0.33/0.31/0.27/0.24 eff 2024-05-14 (pre-2081
+  0.40/0.37/0.34/0.30/0.27); AS-0001 WITHDRAWN; C-03/C-07 SECONDARY_VERIFIED;
+  R1.6 literature SATISFIED; RL-on-NEPSE L01 accepted.
+
+## SESSION PROTOCOL (mandatory — fixes 3x spec-persistence failure)
+1. FIRST TOOL CALL OF THE SESSION = push this file to
+   specs/architect_specs/GATE-000-R3.md. NO reads, NO fetches, NO searches,
+   NO Drive/Gmail probes, NO PROJECT_STATE read before that push.
+2. If the file already exists: read it, do ONLY the first unchecked item.
+3. ONE item per session. Push the deliverable, then tick the box, push, STOP.
+4. Report in English: item done, commit SHA, next unchecked item.
+5. Never batch items. Never run verification sweeps before step 1.
+
+## CHECKLIST
+
+[ ] R3.1 ShareHub. Append rows D14+ to source_register_part2.csv (REPO ROOT,
+not research/) AND add a ShareHub section to research/data_source_inventory.md.
+Bases: https://live.nepsesharehub.com/v1 (alias
+https://sharehubnepal.com/live/api/v1); https://sharehubnepal.com/live/api/v2;
+https://sharehubnepal.com/data/api/v1; https://sharehubnepal.com/account/api/v1
+Endpoints: /daily-graph/candle-chart/history;
+/price-history/graph/candle/{symbol}?time=1W|1M|3M|6M|1Y|5Y|ALL;
+/floorsheet/bulk-transactions; /dividend; /security/mini-screener;
+/fundamental/values/{symbol}; /nepselive/market-status;
+/nepselive/home-page-data; /announcement; /khula-manch/post;
+/sector/instruments; /candle-chart/list
+auth: none. source_type=user_provided_inventory (USER endpoint file 2026-06-30).
+status LOCATED; audit PENDING Gate 002. ROLE: primary daily SPINE.
+MANDATORY CAVEATS in both files: isAdjust NON-FUNCTIONAL -> prices UNADJUSTED;
+time=ALL returns MONTHLY bars (stocks to 2012, index to 1997), time=5Y is max
+DAILY (~1156 bars); stock intraday time = unix MILLISECONDS, index ticks = unix
+SECONDS; mini-screener = 918 securities incl. promoter -> snapshot daily as
+point-in-time, never overwrite.
+
+[ ] R3.2 viking303. Append rows D15+ (next free IDs) to source_register_part2.csv
+AND add to research/data_source_inventory.md.
+Kaggle https://www.kaggle.com/datasets/viking303/nepse-historical-floorsheet :
+2014-05-05..2026-04-21, 5.74 GB, 2678 daily CSVs by year,
+YYYY_MM_DD_floorsheet.csv, LICENSE CC0, source merolagani.com. Columns: #,
+Transact. No., Symbol, Buyer, Seller, Quantity, Rate, Amount, Page, Date.
+Broker numbers 1-101. ROLE: historical floorsheet BACKFILL.
+GitHub https://github.com/viking303/nepse-data :
+daily_price_data/data_YYYY-MM-DD_todays_price.csv +
+nepse_daily_floorsheet/floorsheet_YYYY-MM-DD.csv; weekdays ~15:15 NPT via
+Actions; source merolagani. ROLE: ongoing DAILY floorsheet + prices.
+MANDATORY CAVEATS: price schema CHANGED 2026-07-23 (A <=2026-07-22: Date,#,
+Symbol,LTP,%Change,High,Low,Open,Qty,Turnover; B >=2026-07-23 adds Conf,Close,
+VWAP,Prev Close,Trans,Diff,Range,120/180-day MA,52wk H/L) - handle both;
+Kaggle floorsheet has NO time-of-day (daily grain only) - intraday timing from
+ShareHub/NEPSE only; VERIFY whether "Transact. No." == NEPSE "contractId" for
+cross-source dedup, else define a composite key; merolagani provenance ->
+completeness audit vs official at Gate 002.
+
+[ ] R3.3 Tag audit. PRIMARY_CONFIRMED = official NEPSE/SEBON/IRD/MoF/NRB/CDSC
+text ACTUALLY FETCHED and quoted. Add SOURCE_CONFIRMED = repo/platform/paper
+page directly read, first-party for its OWN content only. Re-tag affected rows
+(D01,D03,D07,D08,L04-L29 and any similar). Republish counts in
+research/verified_facts.md and PROJECT_STATE.md. State plainly: ZERO
+build-critical regulatory facts are PRIMARY_CONFIRMED (week/band/CB/CGT/
+commission/close-out all remain SECONDARY_VERIFIED).
+
+[ ] R3.4 Records. (a) Correct row/tag counts everywhere after R3.3.
+(b) Create review/gate-000/verification_log.md: read-back method, slips found
+and fixed across d13-d22, raw-URL verification procedure.
+(c) Add ADR-0009 to decisions/decisions.md recording R2/R3, this durable-spec
+session protocol, and the ENGLISH-ONLY rule.
+(d) Update RESEARCH_LOCK.md to the current verdict and outstanding items.
+
+[ ] R3.5a Official texts. Fetch and quote: NEPSE Apr-2026 week/band/CB notice
+(scanned PDFs via the A56 endpoint - OCR if needed); SEBON Aug-2026 AI-order
+directive; SEBON commission directive; CDSC close-out bylaw. Register new rows.
+If genuinely inaccessible: mark UNKNOWN with attempt evidence and propose a
+config-driven assumption FOR ARCHITECT APPROVAL. Never self-approve.
+
+[ ] R3.5b CGT primary. Retrieve IRD FY2083/84 PDF (B25) + Nepal Gazette text.
+Settle Asoj 5 vs Bhadra 31, 2083 AND the 2026-09-22 source showing 10%/7.5% on
+the same date window 3 claims 5%/3.75%. Update research/conflicts.md C-01.
+
+[ ] R3.5c Corporate-action adjustment formula + ex-date rule (A.10/A31 UNKNOWN).
+Retrieve NEPSE's official methodology. State the formula explicitly or mark
+UNKNOWN with a concrete fetch plan. NO implementation.
+
+[ ] R3.6 RECORD ONLY, do not resolve: universe-size discrepancy 362 (NepView
+D09) vs 918 (ShareHub mini-screener) vs ~272 listed equities -> Gate 002 audit
+item. L02 Nepal provenance was inferred, not confirmed -> verify or downgrade.
+
+## END CONDITION
+When all boxes are ticked: set WAITING_ARCHITECT_REVIEW in PROJECT_STATE.md and
+mirror to Stonk/PROJECT_MEMORY.md. Stop. Do not start Gate 001.
+Drive plugin still 403 - USER must reconnect with all permissions. No Drive ops.
