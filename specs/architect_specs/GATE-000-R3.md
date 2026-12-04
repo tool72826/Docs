@@ -20,7 +20,7 @@ VERDICT: REVISION_REQUIRED. Gate 000 OPEN. No Gate 001. No engine code.
 
 ## CHECKLIST
 
-[ ] R3.1 ShareHub. Append rows D14+ to source_register_part2.csv (REPO ROOT,
+[x] R3.1 ShareHub. Append rows D14+ to source_register_part2.csv (REPO ROOT,
 not research/) AND add a ShareHub section to research/data_source_inventory.md.
 Bases: https://live.nepsesharehub.com/v1 (alias
 https://sharehubnepal.com/live/api/v1); https://sharehubnepal.com/live/api/v2;
