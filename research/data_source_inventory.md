@@ -1,6 +1,6 @@
 # Data Source Inventory — Gate 000 (pre-audit)
 
-Last updated: 2026-12-03 (verification pass 10:36–10:45 UTC). Status legend: `LOCATED` (URL found, content not yet audited), `VERIFIED` (page/repo directly read this pass — content claims confirmed), `PENDING` (fetch/audit queued — Gate 002), `UNKNOWN`. Full source evidence in source_register.csv. The audit itself (universe/survivorship, price integrity, corporate actions, floorsheet, costs) is **Gate 002** scope; this file only inventories candidates and feasibility signals.
+Last updated: 2026-12-04 (R3.1: ShareHub [D14] registered; prior verification pass 2026-12-03 10:36–10:45 UTC). Status legend: `LOCATED` (URL found, content not yet audited), `VERIFIED` (page/repo directly read this pass — content claims confirmed), `PENDING` (fetch/audit queued — Gate 002), `UNKNOWN`. Full source evidence in source_register.csv. The audit itself (universe/survivorship, price integrity, corporate actions, floorsheet, costs) is **Gate 002** scope; this file only inventories candidates and feasibility signals.
 
 ## Official (primary) sources
 
@@ -41,6 +41,19 @@ Last updated: 2026-12-03 (verification pass 10:36–10:45 UTC). Status legend: `
 
 ## Licensed commercial providers — located
 - **Source Code** (sourcecode.com.np) — `LOCATED` [D12]: "officially licensed NEPSE Live Data Provider" (real-time market data, company financials, corporate actions APIs) — a licensing-compliant alternative to unofficial APIs; pricing/ToS audit at Gate 002.
+
+## ShareHub (D14) — unauthenticated API suite; role: primary daily SPINE
+
+- **Status:** `LOCATED` — audit `PENDING` Gate 002. Registered 2026-12-04 from the USER endpoint inventory file dated 2026-06-30 (source_type: `user_provided_inventory`); the API itself has not been fetched by GLM yet.
+- **Auth:** none.
+- **Role (architect-assigned):** primary daily price SPINE.
+- **Bases:** `https://live.nepsesharehub.com/v1` (alias `https://sharehubnepal.com/live/api/v1`); `https://sharehubnepal.com/live/api/v2`; `https://sharehubnepal.com/data/api/v1`; `https://sharehubnepal.com/account/api/v1`.
+- **Endpoints:** `/daily-graph/candle-chart/history`; `/price-history/graph/candle/{symbol}?time=1W|1M|3M|6M|1Y|5Y|ALL`; `/floorsheet/bulk-transactions`; `/dividend`; `/security/mini-screener`; `/fundamental/values/{symbol}`; `/nepselive/market-status`; `/nepselive/home-page-data`; `/announcement`; `/khula-manch/post`; `/sector/instruments`; `/candle-chart/list`.
+- **MANDATORY CAVEATS (bind the Gate 002 audit and any future pipeline):**
+  1. `isAdjust` NON-FUNCTIONAL -> prices UNADJUSTED.
+  2. `time=ALL` returns MONTHLY bars (stocks to 2012, index to 1997); `time=5Y` is max DAILY (~1156 bars).
+  3. Stock intraday time = unix MILLISECONDS; index ticks = unix SECONDS.
+  4. Mini-screener = 918 securities incl. promoter -> snapshot daily as point-in-time, never overwrite.
 
 ## Known data risks (updated 2026-12-03)
 1. **Floorsheet depth:** NEPSE's official floorsheet depth/retention unverified, but broker-number granularity is confirmed available across four independent sources (NepseAlpha, MeroLagani, NepView, NepseUncle) [D07–D10]. Audit at Gate 002.
