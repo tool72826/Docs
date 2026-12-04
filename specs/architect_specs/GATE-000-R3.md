@@ -117,3 +117,43 @@ Drive plugin still 403 - USER must reconnect with all permissions. No Drive ops.
 ## R3.4 SCOPE ADDITION (record now, execute at R3.4)
 - Inventory intro must cite BOTH source_register.csv and source_register_part2.csv.
 - Refresh the stale "Known data risks (updated 2026-12-03)" date header.
+
+---
+
+## ARCHITECT ASSESSMENT OF R3.2 (at c464222): ACCEPTED IN SUBSTANCE (2026-12-04)
+- D15/D16 rows and the inventory viking303 section are correct and complete.
+  Do NOT redo them. Step 0 is already done — the spec file exists; read it.
+- FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and
+  push. Then execute R3.2-FIX.
+
+## R3.2-FIX (architect, binding) — one blocking regression
+c464222 silently corrupted row L13's exact_quote by dropping the word "the":
+  baseline (81a577a): "...illuminating the dynamic market ..."
+  current  (c464222): "...illuminating dynamic market ..."
+1. Restore L13 exact_quote to the 81a577a baseline wording EXACTLY. Change
+   nothing else in that row.
+2. Read back source_register_part2.csv at the NEW commit SHA and diff EVERY row
+   against the 81a577a baseline. The ONLY permitted differences are the D15 and
+   D16 insertions and this L13 restoration. Report the diff result explicitly.
+3. Then tick [x] R3.2 in the spec file, push, STOP. Report SHA + next unchecked.
+
+## RATIFIED NEW FINDINGS (already recorded — carry to Gate 002)
+- D16 GitHub repo shows NO license (vs D15 CC0): licensing must be cleared
+  before any engine dependency. Good catch.
+- D15 ends 2026-04-21; D16 daily continues -> seam/overlap/gap check at Gate 002.
+- D15 and D16 share ONE upstream (merolagani): they are NOT independent
+  corroboration of each other. Completeness audit vs official NEPSE required.
+
+## R3.4 SCOPE ADDITION (record now, execute at R3.4)
+- Inventory "Last updated" line must reflect the latest completed item (it
+  still says R3.1 only).
+
+## VERIFICATION RULE (binding, all future items)
+- raw.githubusercontent.com/.../main/... can serve STALE content. ALWAYS verify
+  at an explicit commit SHA.
+- The commits API can also be stale. Authoritative head =
+  GET /repos/tool72826/Docs/git/refs/heads/main
+- For any register-touching item, read the ACTUAL CSV rows at that SHA.
+  Summaries in verified_facts.md are NOT evidence.
+
+English only. One item per session. No Gate 001. No engine code.
