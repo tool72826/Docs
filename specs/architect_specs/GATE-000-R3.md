@@ -39,7 +39,7 @@ DAILY (~1156 bars); stock intraday time = unix MILLISECONDS, index ticks = unix
 SECONDS; mini-screener = 918 securities incl. promoter -> snapshot daily as
 point-in-time, never overwrite.
 
-[ ] R3.2 viking303. Append rows D15+ (next free IDs) to source_register_part2.csv
+[x] R3.2 viking303. Append rows D15+ (next free IDs) to source_register_part2.csv
 AND add to research/data_source_inventory.md.
 Kaggle https://www.kaggle.com/datasets/viking303/nepse-historical-floorsheet :
 2014-05-05..2026-04-21, 5.74 GB, 2678 daily CSVs by year,
