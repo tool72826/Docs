@@ -1,8 +1,28 @@
 # Verified Facts — Gate 000 Research Pass
 
-Last updated: 2026-12-03 (research session 03:46–05:10 UTC; verification pass 10:36–10:45 UTC / 16:21–16:30 NPT — rows A38–A57, B24–B32, D01–D13, L01–L34)
-Tags: `PRIMARY_CONFIRMED` (official source, fetched) | `SECONDARY_VERIFIED` (2+ independent sources) | `SECONDARY` (single credible source) | `CONFLICTED` (sources disagree — see conflicts.md) | `UNKNOWN` (not established) | `ASSUMPTION` (proposed, awaiting Architect approval)
+Last updated: 2026-12-04 (R3.3 tag audit; prior passes: research session 2026-12-03 03:46–05:10 UTC; verification pass 10:36–10:45 UTC / 16:21–16:30 NPT — rows A38–A57, B24–B32, D01–D13, L01–L34)
+Tags (R3.3 taxonomy — exactly ONE status per row): `PRIMARY_CONFIRMED` (official NEPSE/SEBON/IRD/MoF/NRB/CDSC text, actually fetched and quoted verbatim; regulatory authority only) | `SOURCE_CONFIRMED` (first-party page — code repo, commercial platform, academic paper, broker rate card — directly read and quoted; authoritative ONLY for its own content, never for a regulatory fact) | `SECONDARY_VERIFIED` (claim corroborated by 2+ independent non-authority sources) | `SECONDARY` (single credible non-authority source) | `PRIMARY_PENDING` (official source located, content not yet retrieved) | `CONFLICTED` (sources disagree — see conflicts.md) | `UNKNOWN` (not established) | `ASSUMPTION` (proposed, awaiting Architect approval)
 Every fact cites source IDs from [source_register.csv](../source_register.csv). Quotes in the register are verbatim from the cited pages as accessed on the access date.
+
+Register status counts (R3.3 tag audit, 2026-12-04 — computed by parsing [source_register.csv](../source_register.csv) and [source_register_part2.csv](../source_register_part2.csv) at this update):
+
+| Status | Part 1 | Part 2 | Total |
+| --- | --- | --- | --- |
+| PRIMARY_CONFIRMED | 0 | 2 | 2 |
+| SOURCE_CONFIRMED | 0 | 25 | 25 |
+| SECONDARY_VERIFIED | 28 | 6 | 34 |
+| SECONDARY | 21 | 44 | 65 |
+| PRIMARY_PENDING | 3 | 1 | 4 |
+| CONFLICTED | 5 | 0 | 5 |
+| UNKNOWN | 3 | 0 | 3 |
+| LOCATED | 0 | 1 | 1 |
+| **Total data rows** | **60** | **79** | **139** |
+
+`ASSUMPTION`: 0 rows in both parts (tag defined in the taxonomy, not yet used).
+
+R3.3 re-tags (23 rows, all in part 2): D01, D03, D07, D08, L04, L05, L06, L09, L13, L16, L17, L18, L19, L21, L22, L23, L24, L25, L26, L27, L28, L29, L31 — `PRIMARY_CONFIRMED` -> `SOURCE_CONFIRMED` (directly-read first-party repo / platform / paper pages, authoritative for their own content only). D05, D06 remain `PRIMARY_CONFIRMED` (official NRB pages actually fetched and quoted; data-source facts, not regulatory facts). Part 1 contains no `PRIMARY_CONFIRMED` rows.
+
+ZERO build-critical regulatory facts are PRIMARY_CONFIRMED: trading week, price band, circuit breakers, CGT, commission and close-out penalty all remain SECONDARY_VERIFIED pending official texts.
 
 ## A. NEPSE trading rules
 
