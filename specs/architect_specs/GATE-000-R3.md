@@ -157,3 +157,65 @@ c464222 silently corrupted row L13's exact_quote by dropping the word "the":
   Summaries in verified_facts.md are NOT evidence.
 
 English only. One item per session. No Gate 001. No engine code.
+
+---
+
+## ARCHITECT ASSESSMENT OF R3.2 CLOSURE (at 9ad82d6): CLOSED AND ACCEPTED (2026-12-04)
+R3.2 CLOSED AND ACCEPTED. Verified at 9ad82d6: R3.1 [x], R3.2 [x], R3.3-R3.6 [ ].
+22c7754 changed exactly one line (L13 restored). 9ad82d6 changed exactly one line
+(R3.2 tick). Register = 60 + 79 = 139 rows. Good work.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+Then execute R3.3 in the same session.
+
+## R3.3 CLARIFICATION (architect, binding)
+
+TAXONOMY — exactly ONE status per row:
+- PRIMARY_CONFIRMED = official NEPSE / SEBON / IRD / MoF / NRB / CDSC text,
+  ACTUALLY FETCHED and quoted verbatim. Regulatory authority only.
+- SOURCE_CONFIRMED = a first-party page (code repo, commercial platform, academic
+  paper, broker rate card) DIRECTLY READ and quoted. Authoritative ONLY for its
+  own content — NEVER for a regulatory fact.
+- SECONDARY_VERIFIED = claim corroborated by 2+ independent non-authority sources.
+- SECONDARY = single credible non-authority source.
+- PRIMARY_PENDING = official source located, content NOT yet retrieved.
+- CONFLICTED / UNKNOWN / ASSUMPTION unchanged.
+
+SCOPE — MINIMAL DIFF. Re-tag ONLY rows currently MISUSING PRIMARY_CONFIRMED.
+Do NOT touch rows correctly tagged SECONDARY, SECONDARY_VERIFIED, PRIMARY_PENDING,
+CONFLICTED or UNKNOWN. Do NOT rewrite the whole file.
+Expected re-tags — verify each against the actual row, do not assume:
+- D01, D03, D07, D08 -> SOURCE_CONFIRMED (repo / commercial platform pages).
+- L04, L05, L06, L13, L18, L19, L21, L22, L23, L24, L25, L26, L27, L28, L29, L31
+  -> SOURCE_CONFIRMED (paper pages; first-party for their own content only).
+- D05, D06 -> KEEP PRIMARY_CONFIRMED only if the official NRB page was actually
+  fetched and quoted. These are data-source facts, not regulatory facts.
+- L09, L16, L17 -> regulator/central-bank-HOSTED ACADEMIC papers are NOT regulatory
+  text. If the page/PDF was directly read -> SOURCE_CONFIRMED. If only a search
+  snippet was seen -> SECONDARY, or PRIMARY_PENDING if the PDF is still unfetched.
+  Decide per row from the evidence and state which applied.
+- D15, D16 already SOURCE_CONFIRMED — leave unchanged.
+Record corroboration counts in the notes field; never encode them in the status.
+
+REQUIRED OUTPUTS
+1. source_register_part2.csv (and part 1 ONLY if a misused tag exists there):
+   the re-tagged rows. Minimal diff.
+2. research/verified_facts.md: add the taxonomy definitions above; replace the
+   tag-count block with counts COMPUTED BY PARSING THE CSV FILES (not from memory);
+   and add this sentence verbatim:
+   "ZERO build-critical regulatory facts are PRIMARY_CONFIRMED: trading week, price
+   band, circuit breakers, CGT, commission and close-out penalty all remain
+   SECONDARY_VERIFIED pending official texts."
+3. In your chat report: a per-row change list (row_id: OLD -> NEW), the
+   before/after tag-count table, and the parsed total row count.
+
+DO NOT edit PROJECT_STATE.md in this item. Its count corrections and full rewrite
+belong to R3.4 (already in scope). Avoid double-editing.
+
+## VERIFICATION RULE REFINEMENT (binding)
+git/refs/heads/main can ALSO serve stale content through the fetch layer.
+Authoritative head = the push_files response or the AUTHENTICATED API. Cross-check
+by fetching the claimed commit SHA directly and confirming its parent chain reaches
+the previous known commit. ALWAYS read file content at an explicit SHA, never main.
+
+Then: push deliverables, tick [x] R3.3, push, STOP. English only. No Gate 001.
