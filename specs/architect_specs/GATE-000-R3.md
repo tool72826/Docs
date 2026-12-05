@@ -66,12 +66,18 @@ research/verified_facts.md and PROJECT_STATE.md. State plainly: ZERO
 build-critical regulatory facts are PRIMARY_CONFIRMED (week/band/CB/CGT/
 commission/close-out all remain SECONDARY_VERIFIED).
 
-[ ] R3.4 Records. (a) Correct row/tag counts everywhere after R3.3.
+[ ] R3.4a — PROJECT_STATE.md rewrite + Stonk mirror. (a) Correct row/tag counts
+everywhere after R3.3.
+[ ] R3.4b — review/gate-000/verification_log.md + ADR-0009.
 (b) Create review/gate-000/verification_log.md: read-back method, slips found
 and fixed across d13-d22, raw-URL verification procedure.
 (c) Add ADR-0009 to decisions/decisions.md recording R2/R3, this durable-spec
 session protocol, and the ENGLISH-ONLY rule.
+[ ] R3.4c — RESEARCH_LOCK.md update + inventory hygiene + LOCATED taxonomy.
 (d) Update RESEARCH_LOCK.md to the current verdict and outstanding items.
+Binding: the existing R3.4 SCOPE ADDITION blocks above (both-CSV intro citation;
+"Known data risks" date header refresh; inventory "Last updated" line) belong
+to R3.4c.
 
 [ ] R3.5a Official texts. Fetch and quote: NEPSE Apr-2026 week/band/CB notice
 (scanned PDFs via the A56 endpoint - OCR if needed); SEBON Aug-2026 AI-order
