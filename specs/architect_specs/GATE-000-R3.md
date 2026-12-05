@@ -280,3 +280,72 @@ Stonk/PROJECT_MEMORY.md. Required:
 
 Then: push PROJECT_STATE.md, push the Stonk mirror, tick [x] R3.4a, push, STOP.
 Report SHAs + next unchecked. English only. Verify at explicit SHAs, never main.
+
+---
+
+## ARCHITECT ASSESSMENT OF R3.4a (at e8451d7): ACCEPTED.
+Verified: e8451d7 = one-character tick; R3.4 split applied correctly with all
+original text preserved; PROJECT_STATE.md rewrite complete and accurate (stale
+status + fragments removed, 139 counts, 18-file inventory, commit table through
+d38, blockers updated, do-not-build intact). Stonk mirror s6 verified by you.
+
+## CONTRACT BREACH — LANGUAGE (binding, immediate)
+Your R3.4a session report to USER was written in Chinese. The STANDING RULE in
+this spec requires ENGLISH ONLY in every output INCLUDING chat replies to USER.
+Internal reasoning may use any language; every delivered artefact and every
+report may not. R3.4a is accepted because the repo artefacts are English, but
+this breach is recorded and must not recur.
+REQUIRED: begin your next session report with a short ENGLISH restatement of the
+R3.4a outcome (item, SHAs, next unchecked). All subsequent reports in English.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+Then execute R3.4b ONLY in this session.
+
+## R3.4b SPEC (execute this session)
+
+(1) Create review/gate-000/verification_log.md containing:
+A. METHOD — read-back at an EXPLICIT commit SHA via raw URL (never main);
+   byte/sha256 comparison against the local canonical payload; CSV field-level
+   diff across all 11 fields vs the baseline; get_commit full-patch
+   reconstruction for the private Stonk repo (no raw fallback).
+B. SLIP REGISTER — a table of every transcription slip, with commit SHA, row ID,
+   field, and wrong -> right. Include at minimum:
+   a88e37e5 (A11, A19, B02); 015c8c77 (B32 double-space); 86c44f67 (L33 CSV
+   quoting); 178f8bd9 (B29, L07, L12, L14); ee47db53 (L15 URL www. restore);
+   d3f79d22 (D07 claim field); 35908c5f (A49 year 'April 202'->'April 2026');
+   91b35d0 (A39 URL, L14 URL slug + quote).
+   Verify each against the actual commit patches — do not copy from memory.
+C. ESCAPED DEFECT — record honestly that the L13 exact_quote regression
+   introduced at c464222 (dropped "the") was NOT caught by your read-back; it was
+   caught by the ARCHITECT and fixed at 22c7754. State the lesson: read-back
+   against a self-generated payload cannot detect a corruption present in that
+   payload; diff against the LAST VERIFIED BASELINE, not against your own output.
+D. PUSH INTEGRITY — record the swallowed push_files call (connector-approval
+   event) that did not land, detected by re-checking the authoritative head, and
+   retried. Rule: always confirm the push landed before proceeding.
+E. CACHING — raw main, the commits API and the refs API can all serve stale
+   content. Authoritative head = push response or authenticated API; cross-check
+   by fetching the claimed SHA and confirming its parent chain.
+
+(2) Add ADR-0009 to decisions/decisions.md, status ACCEPTED (architect-directed),
+recording: the R2/R3 rounds; the durable-spec session protocol and its rationale
+(three consecutive spec-persistence failures caused by intake sessions exhausting
+context on read-only verification before the single write that mattered); the
+ENGLISH-ONLY rule for all outputs including chat reports, plus this breach and
+its correction; the verification rule (explicit SHA, authenticated head,
+parent-chain check, baseline diff, summaries are not evidence); the taxonomy
+change (SOURCE_CONFIRMED introduced, PRIMARY_CONFIRMED restricted to fetched
+official text, LOCATED to be formalised at R3.4c); AS-0001 permanently withdrawn
+and the C-02 schedule ratified; the R3.4 split into a/b/c.
+
+Do NOT edit PROJECT_STATE.md, RESEARCH_LOCK.md or the inventory in this item.
+Those belong to R3.4c. Minimal diff: two files only.
+
+## R3.4c SCOPE ADDITION (record now, execute later)
+- Spec END CONDITION: correct the stale "Drive plugin still 403" line — read
+  access resolved; write untested; DVC deferred to Gate 002.
+- Add a one-line note that the VERIFICATION RULE REFINEMENT supersedes the
+  earlier refs-endpoint guidance in the original VERIFICATION RULE block.
+
+Then: push both files, tick [x] R3.4b, push, STOP.
+Report in ENGLISH: item done, SHAs, next unchecked. No Gate 001. No engine code.
