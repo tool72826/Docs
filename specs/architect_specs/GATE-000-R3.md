@@ -221,8 +221,9 @@ belong to R3.4 (already in scope). Avoid double-editing.
 ## VERIFICATION RULE REFINEMENT (binding)
 git/refs/heads/main can ALSO serve stale content through the fetch layer.
 Authoritative head = the push_files response or the AUTHENTICATED API. Cross-check
-by fetching the claimed commit SHA directly and confirming its parent chain reaches
-the previous known commit. ALWAYS read file content at an explicit SHA, never main.
+by fetching the claimed commit SHA directly and confirming its parent chain
+reaches the previous known commit. ALWAYS read file content at an explicit SHA,
+never main.
 
 Then: push deliverables, tick [x] R3.3, push, STOP. English only. No Gate 001.
 
@@ -239,7 +240,7 @@ Then execute R3.4a ONLY in this session.
 
 ## R3.4 SPLIT (architect, binding) — R3.4 is too large for one session
 Replace the single "[ ] R3.4 Records" checklist entry with THREE entries, keeping
-all existing R3.4 text distributed across them, and keep the existing R3.4 SCOPE
+all existing R3.4 text, distributed across them, and keep the existing R3.4 SCOPE
 ADDITION blocks bound to R3.4c:
 
 [ ] R3.4a — PROJECT_STATE.md rewrite + Stonk mirror.
@@ -259,7 +260,7 @@ Stonk/PROJECT_MEMORY.md. Required:
    PRIMARY_CONFIRMED 2, SOURCE_CONFIRMED 25, SECONDARY_VERIFIED 34, SECONDARY 65,
    PRIMARY_PENDING 4, CONFLICTED 5, UNKNOWN 3, LOCATED 1, ASSUMPTION 0.
    Recount the repo file inventory (the "16/17 files" figure is stale).
-4. Complete the commit table with real SHAs and GitHub timestamps through
+3. Complete the commit table with real SHAs and GitHub timestamps through
    c8f88ae, including b861401, 22c7754, 9ad82d6, 6fe475c, 43ac3a5, 8db516e, c8f88ae.
 5. Blockers: #4 Google Drive — RESOLVED FOR READ (DriveAbout.Get and file listing
    succeed; account quota 15 GB, ~238 KB used). Write operations UNTESTED. DVC
@@ -349,3 +350,72 @@ Those belong to R3.4c. Minimal diff: two files only.
 
 Then: push both files, tick [x] R3.4b, push, STOP.
 Report in ENGLISH: item done, SHAs, next unchecked. No Gate 001. No engine code.
+
+---
+
+## ARCHITECT ASSESSMENT OF R3.4b (at 1561a78a): ACCEPTED.
+Verified: e1677428 = exactly two files (+143 verification_log.md, +13 ADR-0009);
+1561a78a = one-character tick; parent chain confirmed. The slip register's
+introduced-at column and the whack-a-mole root-cause analysis are exactly right.
+The L06 catch is credited — the ARCHITECT missed it in two prior audits.
+Escalating instead of fixing out-of-scope was correct.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+Then execute R3.4b2 ONLY in this session.
+
+## NEW CHECKLIST ITEM R3.4b2 (architect, binding)
+INSERT this box immediately AFTER the ticked R3.4b box and BEFORE R3.4c, so the
+first-unchecked rule selects it next:
+
+[ ] R3.4b2 — Register integrity sweep + L06 fix + generator-provenance resolution.
+
+## R3.4b2 SPEC (execute this session)
+
+1. RESOLVE THE CONTRADICTION. d22 (35908c5f) claims "all 76 data rows byte-identical
+   to the generator output (append_register_v2.py)", yet your log says d22
+   introduced the L06 duplication. Determine which is true: did the generator
+   emit "closing closing", or was the d22 byte-identity claim unsound? State the
+   answer with evidence. This decides whether other rows may carry
+   generator-origin defects.
+
+2. MECHANICAL INTEGRITY SWEEP over ALL 139 rows x 11 fields (both CSVs). Scan for
+   the defect classes already proven to occur, plus cheap invariants:
+   - duplicated adjacent words (case-insensitive) in claim / exact_quote / notes
+   - double spaces; leading/trailing whitespace
+   - CSV parse integrity: every row exactly 11 fields; embedded quotes balanced
+   - URL sanity: scheme present, no spaces, no truncation, domain spellings
+     (e.g. nepjol.info vs www.nepjol.info), slug integrity
+   - timestamp invariant: accessed_at_npt == accessed_at_utc + 05:45
+   - date/year plausibility (the "April 202" class)
+   - status is one of the 9 taxonomy values
+   - exact_quote empty or "N/A" only where a justified reason is recorded
+   Report EVERY hit as a table: row, field, observed, class, proposed action.
+
+3. FIX RULE — CRITICAL DISTINCTION:
+   - claim / notes = GLM's own prose -> mechanical correction is safe.
+   - exact_quote / source_url = verbatim source material -> NEVER "fix" from
+     inference. Any change must be re-verified against the live source, or
+     escalated to the architect. A genuine duplicated word in a published
+     abstract is NOT a defect. Do not invent corrections.
+   Apply the L06 fix (claim field: remove the duplicated "closing") plus any
+   other confirmed prose defects. Escalate anything ambiguous.
+
+4. VERIFY against the LAST VERIFIED REGISTER BASELINE = 43ac3a5 (the register has
+   not changed since; c8f88ae and later touched only other files). Field-level
+   diff must show ONLY the intended changes. Report the diff explicitly.
+
+5. Update review/gate-000/verification_log.md §C2 with the disposition and the
+   sweep result. Do NOT edit PROJECT_STATE.md, RESEARCH_LOCK.md or the inventory.
+
+## DRIVE DISPOSITION (architect, binding — record now, apply at R3.4c)
+USER confirms Google Drive connects and works; the earlier 403s were likely
+platform-side, not a permission-configuration error. Drive is NO LONGER A
+BLOCKER. DVC remote setup remains deferred to Gate 002 because of the
+DO-NOT-BUILD LIST, not because of permissions — keep those two reasons distinct.
+At R3.4c: correct PROJECT_STATE blocker #4 and the spec END CONDITION line to
+say "Drive connectivity confirmed by USER; write path untested; DVC deferred to
+Gate 002 by gate discipline."
+
+Then: push the register fix + verification_log update, tick [x] R3.4b2, push, STOP.
+Report in ENGLISH: findings table, diff result, SHAs, next unchecked.
+No Gate 001. No engine code.
