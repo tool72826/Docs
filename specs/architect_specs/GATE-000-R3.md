@@ -58,7 +58,7 @@ ShareHub/NEPSE only; VERIFY whether "Transact. No." == NEPSE "contractId" for
 cross-source dedup, else define a composite key; merolagani provenance ->
 completeness audit vs official at Gate 002.
 
-[ ] R3.3 Tag audit. PRIMARY_CONFIRMED = official NEPSE/SEBON/IRD/MoF/NRB/CDSC
+[x] R3.3 Tag audit. PRIMARY_CONFIRMED = official NEPSE/SEBON/IRD/MoF/NRB/CDSC
 text ACTUALLY FETCHED and quoted. Add SOURCE_CONFIRMED = repo/platform/paper
 page directly read, first-party for its OWN content only. Re-tag affected rows
 (D01,D03,D07,D08,L04-L29 and any similar). Republish counts in
