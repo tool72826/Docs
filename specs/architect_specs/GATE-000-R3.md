@@ -219,3 +219,58 @@ by fetching the claimed commit SHA directly and confirming its parent chain reac
 the previous known commit. ALWAYS read file content at an explicit SHA, never main.
 
 Then: push deliverables, tick [x] R3.3, push, STOP. English only. No Gate 001.
+
+---
+
+## ARCHITECT ASSESSMENT OF R3.3 CLOSURE (at c8f88ae): ACCEPTED AND CLOSED (2026-12-05)
+R3.3 ACCEPTED AND CLOSED. Verified at c8f88ae: 43ac3a5 = 23 re-tags, status+notes
+only, all other fields byte-identical; 8db516e = taxonomy + parsed counts + ZERO
+sentence; c8f88ae = one-character tick. Counts reconcile: 60 + 79 = 139.
+PRIMARY_CONFIRMED 25->2, SOURCE_CONFIRMED 2->25. Good work.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+Then execute R3.4a ONLY in this session.
+
+## R3.4 SPLIT (architect, binding) — R3.4 is too large for one session
+Replace the single "[ ] R3.4 Records" checklist entry with THREE entries, keeping
+all existing R3.4 text distributed across them, and keep the existing R3.4 SCOPE
+ADDITION blocks bound to R3.4c:
+
+[ ] R3.4a — PROJECT_STATE.md rewrite + Stonk mirror.
+[ ] R3.4b — review/gate-000/verification_log.md + ADR-0009.
+[ ] R3.4c — RESEARCH_LOCK.md update + inventory hygiene + LOCATED taxonomy.
+
+## R3.4a SPEC (execute this session)
+Rewrite PROJECT_STATE.md to the true current state, then mirror to
+Stonk/PROJECT_MEMORY.md. Required:
+1. REMOVE the stale "BLOCKED — WAITING_R3_SPEC" / "spec lost" status and the
+   §R3 fragments section (superseded — the spec file is committed and binding).
+2. Current gate: GATE 000 OPEN, verdict REVISION_REQUIRED, round R3 in progress.
+   Step 0 DONE (669bba4). R3.1 DONE (a5590dc/91b35d0/81a577a).
+   R3.2 DONE (c464222 + 22c7754 L13 fix + 9ad82d6 tick).
+   R3.3 DONE (6fe475c/43ac3a5/8db516e/c8f88ae). Next: R3.4b.
+3. Correct ALL counts: register 139 data rows = 60 (part 1) + 79 (part 2);
+   PRIMARY_CONFIRMED 2, SOURCE_CONFIRMED 25, SECONDARY_VERIFIED 34, SECONDARY 65,
+   PRIMARY_PENDING 4, CONFLICTED 5, UNKNOWN 3, LOCATED 1, ASSUMPTION 0.
+   Recount the repo file inventory (the "16/17 files" figure is stale).
+4. Complete the commit table with real SHAs and GitHub timestamps through
+   c8f88ae, including b861401, 22c7754, 9ad82d6, 6fe475c, 43ac3a5, 8db516e, c8f88ae.
+5. Blockers: #4 Google Drive — RESOLVED FOR READ (DriveAbout.Get and file listing
+   succeed; account quota 15 GB, ~238 KB used). Write operations UNTESTED. DVC
+   remote configuration remains DEFERRED to Gate 002 per the do-not-build list.
+   Mark #3 and #5 (spec loss) RESOLVED by the durable-spec protocol.
+6. Keep the do-not-build list intact. No Gate 001. No engine code.
+7. Mirror the same state to Stonk/PROJECT_MEMORY.md and verify via get_commit
+   full patch (private repo has no raw fallback).
+
+## R3.4c SCOPE (record now, execute later)
+- Formalise LOCATED as a 9th status in the verified_facts.md taxonomy: "source
+  registered (URL or user-provided inventory known), content NOT yet fetched or
+  audited by GLM — the non-authority counterpart to PRIMARY_PENDING." D14 stays
+  LOCATED. Do not re-tag it.
+- Inventory intro must cite BOTH source_register.csv and source_register_part2.csv.
+- Inventory "Last updated" line must reflect the latest completed item.
+- Refresh the stale "Known data risks (updated 2026-12-03)" header.
+
+Then: push PROJECT_STATE.md, push the Stonk mirror, tick [x] R3.4a, push, STOP.
+Report SHAs + next unchecked. English only. Verify at explicit SHAs, never main.
