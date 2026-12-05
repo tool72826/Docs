@@ -221,9 +221,8 @@ belong to R3.4 (already in scope). Avoid double-editing.
 ## VERIFICATION RULE REFINEMENT (binding)
 git/refs/heads/main can ALSO serve stale content through the fetch layer.
 Authoritative head = the push_files response or the AUTHENTICATED API. Cross-check
-by fetching the claimed commit SHA directly and confirming its parent chain
-reaches the previous known commit. ALWAYS read file content at an explicit SHA,
-never main.
+by fetching the claimed commit SHA directly and confirming its parent chain reaches
+the previous known commit. ALWAYS read file content at an explicit SHA, never main.
 
 Then: push deliverables, tick [x] R3.3, push, STOP. English only. No Gate 001.
 
@@ -240,7 +239,7 @@ Then execute R3.4a ONLY in this session.
 
 ## R3.4 SPLIT (architect, binding) — R3.4 is too large for one session
 Replace the single "[ ] R3.4 Records" checklist entry with THREE entries, keeping
-all existing R3.4 text, distributed across them, and keep the existing R3.4 SCOPE
+all existing R3.4 text distributed across them, and keep the existing R3.4 SCOPE
 ADDITION blocks bound to R3.4c:
 
 [ ] R3.4a — PROJECT_STATE.md rewrite + Stonk mirror.
@@ -260,7 +259,7 @@ Stonk/PROJECT_MEMORY.md. Required:
    PRIMARY_CONFIRMED 2, SOURCE_CONFIRMED 25, SECONDARY_VERIFIED 34, SECONDARY 65,
    PRIMARY_PENDING 4, CONFLICTED 5, UNKNOWN 3, LOCATED 1, ASSUMPTION 0.
    Recount the repo file inventory (the "16/17 files" figure is stale).
-3. Complete the commit table with real SHAs and GitHub timestamps through
+4. Complete the commit table with real SHAs and GitHub timestamps through
    c8f88ae, including b861401, 22c7754, 9ad82d6, 6fe475c, 43ac3a5, 8db516e, c8f88ae.
 5. Blockers: #4 Google Drive — RESOLVED FOR READ (DriveAbout.Get and file listing
    succeed; account quota 15 GB, ~238 KB used). Write operations UNTESTED. DVC
