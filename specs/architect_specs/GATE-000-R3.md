@@ -207,13 +207,13 @@ Record corroboration counts in the notes field; never encode them in the status.
 
 REQUIRED OUTPUTS
 1. source_register_part2.csv (and part 1 ONLY if a misused tag exists there):
-   the re-tagged rows. Minimal diff.
+  the re-tagged rows. Minimal diff.
 2. research/verified_facts.md: add the taxonomy definitions above; replace the
-   tag-count block with counts COMPUTED BY PARSING THE CSV FILES (not from memory);
-   and add this sentence verbatim:
-   "ZERO build-critical regulatory facts are PRIMARY_CONFIRMED: trading week, price
-   band, circuit breakers, CGT, commission and close-out penalty all remain
-   SECONDARY_VERIFIED pending official texts."
+  tag-count block with counts COMPUTED BY PARSING THE CSV FILES (not from memory);
+  and add this sentence verbatim:
+  "ZERO build-critical regulatory facts are PRIMARY_CONFIRMED: trading week, price
+  band, circuit breakers, CGT, commission and close-out penalty all remain
+  SECONDARY_VERIFIED pending official texts."
 3. In your chat report: a per-row change list (row_id: OLD -> NEW), the
    before/after tag-count table, and the parsed total row count.
 
@@ -312,10 +312,10 @@ A. METHOD — read-back at an EXPLICIT commit SHA via raw URL (never main);
    reconstruction for the private Stonk repo (no raw fallback).
 B. SLIP REGISTER — a table of every transcription slip, with commit SHA, row ID,
    field, and wrong -> right. Include at minimum:
-   a88e37e5 (A11, A19, B02); 015c8c77 (B32 double-space); 86c44f67 (L33 CSV
-   quoting); 178f8bd9 (B29, L07, L12, L14); ee47db53 (L15 URL www. restore);
-   d3f79d22 (D07 claim field); 35908c5f (A49 year 'April 202'->'April 2026');
-   91b35d0 (A39 URL, L14 URL slug + quote).
+  a88e37e5 (A11, A19, B02); 015c8c77 (B32 double-space); 86c44f67 (L33 CSV
+  quoting); 178f8bd9 (B29, L07, L12, L14); ee47db53 (L15 URL www. restore);
+  d3f79d22 (D07 claim field); 35908c5f (A49 year 'April 202'->'April 2026');
+  91b35d0 (A39 URL, L14 URL slug + quote).
    Verify each against the actual commit patches — do not copy from memory.
 C. ESCAPED DEFECT — record honestly that the L13 exact_quote regression
    introduced at c464222 (dropped "the") was NOT caught by your read-back; it was
@@ -469,7 +469,7 @@ artifacts are integrity incidents, not style issues.
    payload); (b) field-level diff vs 43ac3a5 == exactly one changed field
    (L06.claim); (c) L14.exact_quote byte-identical to the 43ac3a5 baseline.
 4. Deliver the missing verification_log.md §C2 update as a SEPARATE commit:
-   the generator-provenance resolution, the 139x11 sweep result with the six
+  the generator-provenance resolution, the 139x11 sweep result with the six
    cleared URL candidates, the L06 fix record, a NEW INTEGRITY INCIDENT
    entry for 2a9ec4a8/6fa47c26 (false commit-message claims; the log omitted
    by both commits while claimed delivered; corrected facts recorded, the
@@ -497,3 +497,60 @@ programmatic, full-file verification after the push.
 Then: push CSV, push log, tick [x] R3.4b2, push, STOP.
 Report in ENGLISH: the three verification results, both file SHAs, next
 unchecked. No Gate 001. No engine code.
+---
+
+## ARCHITECT ASSESSMENT OF R3.4b2-FIX (at 1a2e0030): ACCEPTED AND CLOSED. (2026-12-06)
+Independently verified: 54a012a8 patch changes ONLY L14 (NEPSE -> NEPAL), L06
+untouched, so the register = 43ac3a5 baseline + exactly one field (L06.claim).
+5aa36b0f ACTUALLY delivered verification_log.md (+83/-15) with the §C2
+disposition and the new §C3 integrity incident. 1a2e0030 = one-line tick.
+Chain confirmed. All three prior defects closed. Commit-message hygiene rule
+respected across all four commits. Good work.
+
+## REPEAT LANGUAGE BREACH (binding, structural fix)
+Your R3.4b2-FIX report ended with a Chinese sentence. This is the SECOND breach
+of the ENGLISH-ONLY standing rule (first: R3.4a). A reminder already failed, so
+the fix is structural, not exhortative:
+MANDATORY REPORT TEMPLATE — fixed English headings, nothing after the last line:
+  ITEM: <id>
+  STATUS: DONE | BLOCKED
+  COMMITS: <sha> — <files> — <+A/-D>
+  VERIFICATION: <explicit results>
+  NEXT UNCHECKED: <id>
+No free-form closing paragraph in any language. Record this repeat breach in
+verification_log.md during R3.4b3.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+Then execute R3.4b3 ONLY in this session.
+
+## R3.4b3 SPEC (execute this session)
+Baseline = 54a012a8 (last verified register state). Baseline-derived construction
+applies: build the new file from those bytes by a DECLARED MECHANICAL
+TRANSFORMATION of exactly one field in exactly 76 rows. Do not re-emit rows.
+
+1. TARGET SET: the 76 generator-origin part-2 rows whose accessed_at_npt fails
+   the same-instant invariant. EXCLUDE part 1 (all 60 rows, verified correct)
+   and EXCLUDE D14/D15/D16 (verified correct). Identify the set programmatically
+   by the invariant, not by a hardcoded row list.
+2. TRANSFORMATION: add exactly 5 hours to the TIME-OF-DAY of accessed_at_npt.
+   Preserve the "+05:45" offset label. Preserve accessed_at_utc unchanged.
+   Preserve seconds. Change no other field.
+   DATE-ROLL GUARD: the expected utc range is ~03:46-10:45, so npt goes
+   ~09:31-16:30 and no date should roll. If ANY row would roll its date, STOP
+   and report it rather than changing the date silently.
+3. VERIFY at the new explicit SHA and report all four:
+   (a) sha256(pushed) == sha256(locally constructed baseline+transformation)
+   (b) field-level diff vs 54a012a8: exactly 76 rows changed, exactly ONE field
+       each (accessed_at_npt); the other 63 rows byte-identical; no other field
+       anywhere changed
+   (c) invariant: ALL 139 rows now satisfy
+       instant(accessed_at_npt) == instant(accessed_at_utc)
+   (d) three sample rows before/after (e.g. L06, A45, B24)
+4. SECOND COMMIT (separate): update review/gate-000/verification_log.md —
+   record the R3.4b3 repair, the four verification results, and the REPEAT
+   language breach + the mandatory report template. Confirm BOTH files landed
+   by checking each commit's file list.
+5. Do NOT touch PROJECT_STATE.md, RESEARCH_LOCK.md, the inventory, or part 1.
+
+Then: push CSV, push log, tick [x] R3.4b3, push, STOP.
+Use the mandatory report template. No Gate 001. No engine code.
