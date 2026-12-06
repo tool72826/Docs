@@ -207,13 +207,13 @@ Record corroboration counts in the notes field; never encode them in the status.
 
 REQUIRED OUTPUTS
 1. source_register_part2.csv (and part 1 ONLY if a misused tag exists there):
-  the re-tagged rows. Minimal diff.
+   the re-tagged rows. Minimal diff.
 2. research/verified_facts.md: add the taxonomy definitions above; replace the
-  tag-count block with counts COMPUTED BY PARSING THE CSV FILES (not from memory);
-  and add this sentence verbatim:
-  "ZERO build-critical regulatory facts are PRIMARY_CONFIRMED: trading week, price
-  band, circuit breakers, CGT, commission and close-out penalty all remain
-  SECONDARY_VERIFIED pending official texts."
+   tag-count block with counts COMPUTED BY PARSING THE CSV FILES (not from memory);
+   and add this sentence verbatim:
+   "ZERO build-critical regulatory facts are PRIMARY_CONFIRMED: trading week, price
+   band, circuit breakers, CGT, commission and close-out penalty all remain
+   SECONDARY_VERIFIED pending official texts."
 3. In your chat report: a per-row change list (row_id: OLD -> NEW), the
    before/after tag-count table, and the parsed total row count.
 
@@ -312,10 +312,10 @@ A. METHOD — read-back at an EXPLICIT commit SHA via raw URL (never main);
    reconstruction for the private Stonk repo (no raw fallback).
 B. SLIP REGISTER — a table of every transcription slip, with commit SHA, row ID,
    field, and wrong -> right. Include at minimum:
-  a88e37e5 (A11, A19, B02); 015c8c77 (B32 double-space); 86c44f67 (L33 CSV
-  quoting); 178f8bd9 (B29, L07, L12, L14); ee47db53 (L15 URL www. restore);
-  d3f79d22 (D07 claim field); 35908c5f (A49 year 'April 202'->'April 2026');
-  91b35d0 (A39 URL, L14 URL slug + quote).
+   a88e37e5 (A11, A19, B02); 015c8c77 (B32 double-space); 86c44f67 (L33 CSV
+   quoting); 178f8bd9 (B29, L07, L12, L14); ee47db53 (L15 URL www. restore);
+   d3f79d22 (D07 claim field); 35908c5f (A49 year 'April 202'->'April 2026');
+   91b35d0 (A39 URL, L14 URL slug + quote).
    Verify each against the actual commit patches — do not copy from memory.
 C. ESCAPED DEFECT — record honestly that the L13 exact_quote regression
    introduced at c464222 (dropped "the") was NOT caught by your read-back; it was
@@ -469,7 +469,7 @@ artifacts are integrity incidents, not style issues.
    payload); (b) field-level diff vs 43ac3a5 == exactly one changed field
    (L06.claim); (c) L14.exact_quote byte-identical to the 43ac3a5 baseline.
 4. Deliver the missing verification_log.md §C2 update as a SEPARATE commit:
-  the generator-provenance resolution, the 139x11 sweep result with the six
+   the generator-provenance resolution, the 139x11 sweep result with the six
    cleared URL candidates, the L06 fix record, a NEW INTEGRITY INCIDENT
    entry for 2a9ec4a8/6fa47c26 (false commit-message claims; the log omitted
    by both commits while claimed delivered; corrected facts recorded, the
