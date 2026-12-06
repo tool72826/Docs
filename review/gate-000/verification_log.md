@@ -160,6 +160,46 @@ slips were introduced (d31 verified clean vs the 81a577a baseline; d34
    payload, the commit message, and the "verification" claims. Both rules
    govern all register work from now on.
 
+4. **NPT timezone repair — R3.4b3 disposition (2026-12-06).** The 76
+   generator-origin part-2 rows (entry 2) carried accessed_at_npt generated as
+   UTC + 00:45 in the time-of-day while labelled +05:45, denoting an instant
+   five hours earlier than accessed_at_utc. Repaired per the R3.4b3 spec from
+   the 54a012a8 baseline by the declared mechanical transformation: exactly
+   5 hours added to the accessed_at_npt time-of-day (byte-level timestamp
+   splice per target row on the baseline bytes; no row re-emission); the
+   "+05:45" label, dates, seconds, accessed_at_utc and all other fields
+   unchanged; part 1 (source_register.csv) and D14/D15/D16 untouched. Guards
+   applied before the push: target set identified programmatically by the
+   invariant (exactly 76 failing rows; the 3 invariant-OK rows are precisely
+   D14/D15/D16; no hardcoded row list); every target's pre-fix delta
+   instant(utc) - instant(npt) = exactly 5h; each old timestamp string unique
+   within its line; date-roll guard passed (resulting npt times-of-day
+   09:31-16:30 on the same date; zero rolls). Verification at the register
+   commit `3ca7cbf6` (all four pass): (a) sha256(pushed) ==
+   sha256(baseline+transformation) = 96ef4ad3... (54665 bytes); (b)
+   field-level diff vs 54a012a8 = exactly 76 rows changed, exactly one field
+   each (accessed_at_npt); header + D14/D15/D16 lines byte-identical; part 1
+   byte-identical to its 54a012a8 state; (c) ALL 139 rows now satisfy
+   instant(accessed_at_npt) == instant(accessed_at_utc) — part 2: 0
+   violations, part 1: 0 violations; (d) sample rows before -> after: L06
+   11:27:00+05:45 -> 16:27:00+05:45 (utc 10:42:00Z), A45 11:23:00+05:45 ->
+   16:23:00+05:45 (utc 10:38:00Z), B24 11:23:00+05:45 -> 16:23:00+05:45
+   (utc 10:38:00Z); accessed_at_utc unchanged in all samples.
+
+5. **REPEAT LANGUAGE BREACH + MANDATORY REPORT TEMPLATE (binding,
+   2026-12-06).** The R3.4b2-FIX session report to USER ended with a
+   free-form Chinese closing sentence — the SECOND breach of the
+   ENGLISH-ONLY standing rule (first: R3.4a, recorded in the spec's CONTRACT
+   BREACH — LANGUAGE block). A reminder already failed to prevent
+   recurrence, so the architect's fix is structural, not exhortative:
+   MANDATORY REPORT TEMPLATE with fixed English headings (ITEM / STATUS /
+   COMMITS / VERIFICATION / NEXT UNCHECKED), nothing after the last template
+   line, no free-form closing paragraph in any language. The template rule
+   block (REPEAT LANGUAGE BREACH, appended verbatim per architect input) was
+   pushed to specs/architect_specs/GATE-000-R3.md this session as the FIRST
+   ACTION (commit chain below). This entry is the required breach record.
+   All subsequent session reports use the template.
+
 ## D. PUSH INTEGRITY
 
 Recorded per the architect's R3.4b directive: during the R3 rounds one
@@ -209,3 +249,24 @@ baseline; part-2 NPT violators = 76, part-1 = 0; parent `956000f0`).
 Integrity-incident evidence: the 2a9ec4a8 and 6fa47c26 .patch artifacts
 (each changed only source_register_part2.csv) and the refs comparison for
 this log (unchanged from `e1677428` through `54a012a8`).
+
+R3.4b3 evidence anchors (2026-12-06): FIRST-ACTION spec-append chain —
+be4cdf88 (architect block appended: assessment of R3.4b2-FIX ACCEPTED AND
+CLOSED at 1a2e0030 + REPEAT LANGUAGE BREACH + R3.4b3 spec; single file) and
+corrective f065e3e8 (the be4cdf88 push emission rendered 2-space indentation
+on 11 lines where the intended payload has 3 spaces — one byte each, caught
+by the mandatory sha256 read-back at the explicit SHA; 11 lines restored; no
+history rewrite, be4cdf88 stands as evidence; read-back sha256 407cc381... ==
+locally constructed payload, 31866 bytes; parent chain 1a2e0030 -> be4cdf88 ->
+f065e3e8); register repair `3ca7cbf6` (single file, +76/-76; the four
+verification results of entry 4; parent f065e3e8; part 1 untouched).
+Staging-layer catch: while preparing the register push, a Write-then-cmp
+pre-check of the transcription against the locally constructed payload
+caught one L14 "NEPSE" for "NEPAL" emission slip BEFORE any push (the same
+token-normalisation class as slip register entries #9/#15 and the
+2a9ec4a8/6fa47c26 incident); the slip never left the sandbox and the pushed
+register landed sha256-clean on the first attempt. This log update is the
+separate second commit of R3.4b3; both files' landing confirmed by each
+commit's file list (3ca7cbf6: source_register_part2.csv only; this commit:
+review/gate-000/verification_log.md only). Sections A/B/D/E and entries 1-3
+byte-identical outside the inserted C4/C5 region and the appended tail.
