@@ -75,11 +75,29 @@ and fixed across d13-d22, raw-URL verification procedure.
 session protocol, and the ENGLISH-ONLY rule.
 [x] R3.4b2 — Register integrity sweep + L06 fix + generator-provenance resolution.
 [x] R3.4b3 — NPT timezone repair (76 generator-origin rows, part 2 only).
-[ ] R3.4c — RESEARCH_LOCK.md update + inventory hygiene + LOCATED taxonomy.
-(d) Update RESEARCH_LOCK.md to the current verdict and outstanding items.
-Binding: the existing R3.4 SCOPE ADDITION blocks above (both-CSV intro citation;
-"Known data risks" date header refresh; inventory "Last updated" line) belong
-to R3.4c.
+[ ] R3.4c1 — Hygiene + taxonomy + log corrections (4 files):
+    1. research/data_source_inventory.md: intro must cite BOTH source_register.csv
+       and source_register_part2.csv; "Last updated" line must reflect the latest
+       completed item; refresh the stale "Known data risks (updated 2026-12-03)"
+       header.
+    2. source_register.csv: correct the stale part-1 preamble ("136 rows" wording)
+       to the true 60 part-1 / 79 part-2 / 139 total. DATA ROWS UNTOUCHED —
+       preamble comment lines only, baseline-derived.
+    3. research/verified_facts.md: formalise LOCATED as the 9th status — "source
+       registered (URL or user-provided inventory known), content NOT yet fetched
+       or audited by GLM; the non-authority counterpart to PRIMARY_PENDING."
+       D14 stays LOCATED. Do not re-tag any row. Do not change the counts.
+    4. review/gate-000/verification_log.md: corrections (a) and (b) above.
+
+[ ] R3.4c2 — RESEARCH_LOCK.md + spec corrections (2 files):
+    1. RESEARCH_LOCK.md: update to the current verdict and outstanding items
+       (R3.1-R3.4c1 done; R3.5a/b/c and R3.6 outstanding; zero build-critical
+       regulatory facts PRIMARY_CONFIRMED; do-not-build list intact).
+    2. specs/architect_specs/GATE-000-R3.md: correct the stale END CONDITION line
+       "Drive plugin still 403" -> Drive connectivity confirmed by USER; write
+       path untested; DVC deferred to Gate 002 by gate discipline. Add a one-line
+       note that the VERIFICATION RULE REFINEMENT supersedes the earlier
+       refs-endpoint guidance.
 
 [ ] R3.5a Official texts. Fetch and quote: NEPSE Apr-2026 week/band/CB notice
 (scanned PDFs via the A56 endpoint - OCR if needed); SEBON Aug-2026 AI-order
