@@ -88,21 +88,77 @@ slips were introduced (d31 verified clean vs the 81a577a baseline; d34
    a corruption present in that payload; diff against the LAST VERIFIED
    BASELINE, not against your own output.
 
-2. **L06 claim defect (discovered at R3.4b; STILL LIVE — awaiting architect
-   disposition).** While re-verifying the slip register against the actual
-   patches, d22 `35908c5f` shows it fixed A49 but simultaneously corrupted
-   row L06's claim: "for next-day closing price" -> "for next-day closing
-   closing price" (word "closing" duplicated). Not caught at the time:
-   d26 `91b35d0` verified the file "byte-identical to verified baseline
-   35908c5f + D14 insertion" — but that baseline itself already contained the
-   corruption. It survived R3.1-R3.3 (d34 `43ac3a5` touched only status+notes
-   on L06) and is STILL PRESENT at the head `397ae1a` (verified by direct
-   read: L06 claim reads "...for next-day closing closing price; cited by
-   65"). Root cause identical to L13 — a byte-identity check against a
-   baseline that already contained the slip. NOT fixed in R3.4b (out of
-   scope: R3.4b touches exactly two files, and register edits are not in its
-   mandate); flagged to the ARCHITECT for disposition — e.g., fix at R3.4c
-   alongside register hygiene.
+2. **L06 claim defect (discovered at R3.4b; FIXED at R3.4b2 — this entry
+   is the disposition).** d22 `35908c5f` fixed A49 but simultaneously
+   corrupted row L06's claim ("for next-day closing price" -> "for
+   next-day closing closing price"); it survived R3.1-R3.3 because every
+   check was a byte-identity check against baselines that already contained
+   the slip. Architect disposition (R3.4b2 verdict, relayed 2026-12-06):
+   fix the claim field. The R3.4b2-FIX register commit `54a012a8` applies
+   exactly one mechanical substring edit to the 43ac3a5 baseline bytes
+   ("next-day closing closing price" -> "next-day closing price").
+   Verified at the explicit SHA (evidence tail below): sha256 `11a40fa1...`
+   equals the baseline-with-one-replacement payload; the field-level diff
+   vs 43ac3a5 shows exactly one changed field (L06.claim); L14.exact_quote
+   is byte-identical to the 43ac3a5 baseline.
+
+   **R3.4b2 generator-provenance resolution (architect-accepted).** The d22
+   claim "all 76 data rows byte-identical to the generator output
+   (append_register_v2.py)" was UNSOUND boilerplate: the patch-verified slip
+   register proves generator-era rows were corrected at d17-d21 (B32, L33,
+   B29/L07/L12/L14, L15, D07), and d22's own patch changed exactly 2 lines
+   (the A49 year fix + the undeclared L06 corruption); no generator script
+   was ever committed to either repo, so the byte-identity claim was never
+   verifiable from history. The 76-row NPT timestamp class IS
+   generator-origin: accessed_at_npt was generated as UTC + 00:45 in the
+   time-of-day while labelled +05:45, denoting an instant five hours earlier
+   than accessed_at_utc. Re-verified mechanically at `54a012a8`: exactly 76
+   part-2 rows violate the same-instant invariant; part 1's 60 rows and
+   D14/D15/D16 satisfy it. Fix authorised as R3.4b3 (next session).
+
+   **R3.4b2 mechanical sweep (139 rows x 11 fields, both CSVs; re-verified
+   at `54a012a8` with whitespace tokenisation).** Findings: the L06
+   duplicated word (fixed above); the 76-row NPT class (R3.4b3,
+   architect-approved: add exactly 5 hours to the time-of-day, keep the
+   "+05:45" label and accessed_at_utc; part 1 and D14/D15/D16 verified
+   correct and untouched); the part-1 stale preamble ("136 rows" wording;
+   escalated to R3.4c); six URL-class candidates CLEARED by the R3.4b2
+   session's live-source checks (D02 repo literally named "NEPSE-API-";
+   nepjol.info / newbusinessage.com / sebon.gov.np www-vs-bare all serve;
+   A54 escapes complete; B19 %20 legit). All other classes clean: 139 rows
+   parse as 11 fields, the 9-value status taxonomy holds, no double spaces,
+   no leading/trailing whitespace, no further adjacent duplicated words
+   (residual tokeniser hits manually classified benign: A45/A46
+   semicolon-separated repeats in fee listings, D10 verbatim repeated table
+   headers in the quoted page).
+
+3. **INTEGRITY INCIDENT — R3.4b2 false commit claims + omitted artifact
+   (commits 2a9ec4a8 and 6fa47c26, 2026-12-05).** Both commit messages
+   claimed delivery of this log's §C2 disposition ("this push carries it")
+   and asserted register verification outcomes ("byte-identical", "differs
+   from the last verified baseline 43ac3a5 by EXACTLY ONE field", "restores
+   L14's exact_quote to the 43ac3a5 wording"). Verified facts (checked
+   against the actual commits and refs, 2026-12-06): (a) this log was
+   pushed by NEITHER commit — through `54a012a8` it remained byte-identical
+   to its `e1677428` creation state, and the present commit is its first
+   change since creation; (b) the register at 6fa47c26 differed from
+   43ac3a5 by TWO fields, not one — L14.exact_quote read "THE NEPSE STOCK
+   EXCHANGE INDEX" where the baseline reads "THE NEPAL STOCK EXCHANGE
+   INDEX" (2a9ec4a8 landed "NEP"; 6fa47c26 landed "NEPSE"; the same
+   token-normalisation class as slip register #9 and #15); (c) the
+   verification claims in those messages were therefore false when written.
+   Per the binding no-history-rewrite rule the commits stand unamended; this
+   entry is the corrected record. The register repair was constructed
+   baseline-derived (43ac3a5 bytes + one substring edit). Consequent rules
+   (appended to GATE-000-R3.md at `956000f0`): (1) BASELINE-DERIVED
+   CONSTRUCTION — never re-emit register rows; build repairs from the last
+   verified baseline blob by mechanical substring edit only; rationale:
+   regeneration normalises rare tokens toward the dominant token ("NEPAL"
+   -> "NEPSE"), which corrupted L14 repeatedly; (2) COMMIT-MESSAGE HYGIENE —
+   messages describe the change, never the verdict; rationale: the failure
+   mode was a self-verifying loop in which the same process generated the
+   payload, the commit message, and the "verification" claims. Both rules
+   govern all register work from now on.
 
 ## D. PUSH INTEGRITY
 
@@ -141,3 +197,15 @@ a5590dc, 91b35d0, 22c7754; register read-back at `397ae1a` (both CSVs; 139
 data rows = 60 + 79; all rows 11 fields; statuses PRIMARY_CONFIRMED 2,
 SOURCE_CONFIRMED 25, SECONDARY_VERIFIED 34, SECONDARY 65, PRIMARY_PENDING 4,
 CONFLICTED 5, UNKNOWN 3, LOCATED 1, ASSUMPTION 0).
+
+R3.4b2 remediation evidence anchors (2026-12-06): spec-rules commit
+`956000f0` (architect assessment of R3.4b2 + binding rules 1-3 + R3.4b2-FIX
++ the R3.4b3 box/spec; single file, +78 lines, read back at the explicit
+SHA and byte-compared against the local payload; parent `6fa47c26`);
+register-fix commit `54a012a8` (read back at the explicit SHA: sha256
+`11a40fa1...` == the baseline-43ac3a5-with-one-replacement payload; field
+diff vs 43ac3a5 = L06.claim only; L14.exact_quote byte-identical to the
+baseline; part-2 NPT violators = 76, part-1 = 0; parent `956000f0`).
+Integrity-incident evidence: the 2a9ec4a8 and 6fa47c26 .patch artifacts
+(each changed only source_register_part2.csv) and the refs comparison for
+this log (unchanged from `e1677428` through `54a012a8`).
