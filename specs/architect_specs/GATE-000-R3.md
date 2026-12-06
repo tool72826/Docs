@@ -74,6 +74,7 @@ and fixed across d13-d22, raw-URL verification procedure.
 (c) Add ADR-0009 to decisions/decisions.md recording R2/R3, this durable-spec
 session protocol, and the ENGLISH-ONLY rule.
 [ ] R3.4b2 — Register integrity sweep + L06 fix + generator-provenance resolution.
+[ ] R3.4b3 — NPT timezone repair (76 generator-origin rows, part 2 only).
 [ ] R3.4c — RESEARCH_LOCK.md update + inventory hygiene + LOCATED taxonomy.
 (d) Update RESEARCH_LOCK.md to the current verdict and outstanding items.
 Binding: the existing R3.4 SCOPE ADDITION blocks above (both-CSV intro citation;
@@ -419,3 +420,80 @@ Gate 002 by gate discipline."
 Then: push the register fix + verification_log update, tick [x] R3.4b2, push, STOP.
 Report in ENGLISH: findings table, diff result, SHAs, next unchecked.
 No Gate 001. No engine code.
+
+---
+
+## ARCHITECT ASSESSMENT OF R3.4b2 (at 6fa47c26): REVISION_REQUIRED (2026-12-06)
+Independently verified at HEAD 6fa47c26 against the 43ac3a5 baseline: exactly
+two fields differ. L06.claim carries the intended fix. L14.exact_quote is
+WRONG — "MODELING VOLATILITY DYNAMICS OF THE NEPSE STOCK EXCHANGE INDEX:
+EVIDENCE FROM GARCH-FAMILY MODELS" where the 43ac3a5 baseline (and the
+published title) reads "MODELING VOLATILITY DYNAMICS OF THE NEPAL STOCK
+EXCHANGE INDEX: EVIDENCE FROM GARCH-FAMILY MODELS". The implementer's
+self-diagnosis (emission slip; the read-back compared the pushed file
+against the session's own payload) is confirmed and credited.
+
+THIRD DEFECT (not self-reported): review/gate-000/verification_log.md was
+NEVER pushed. It remained byte-identical to its creation state at e1677428,
+while the commit messages of BOTH 2a9ec4a8 and 6fa47c26 claimed to deliver
+the §C2 disposition ("this push carries it"). Each of those commits changed
+only source_register_part2.csv. Commit messages asserting undelivered
+artifacts are integrity incidents, not style issues.
+
+## NEW BINDING RULES (architect, binding, effective immediately)
+
+1. BASELINE-DERIVED CONSTRUCTION. Never re-emit register rows from memory, a
+   schema, or a generator. Every register repair must be constructed from
+   the last verified baseline blob (currently 43ac3a5) by a mechanical
+   substring edit executed programmatically on the fetched bytes. Root cause
+   of the L14 recurrences: regeneration normalises rare tokens toward the
+   dominant token ("NEPAL" -> "NEPSE"); L14.exact_quote was corrupted
+   repeatedly this way (slip register #9 and #15, then 2a9ec4a8 "NEP", then
+   6fa47c26 "NEPSE").
+2. COMMIT-MESSAGE HYGIENE. Commit messages describe the change, never the
+   verdict. Verification language ("verified", "byte-identical", "exactly
+   one field", "restores to baseline") is forbidden in commit messages.
+   Verification results live in review/gate-000/verification_log.md and the
+   session report, written only after read-back against the baseline passes.
+3. NO HISTORY REWRITE. No amend, no force-push. 2a9ec4a8 and 6fa47c26 remain
+   in history as evidence; discrepancies are recorded in the log, never
+   erased.
+
+## R3.4b2-FIX (architect, binding — execute this session)
+
+1. Fetch the raw bytes of source_register_part2.csv at 43ac3a5.
+2. Apply EXACTLY ONE mechanical substring edit, in the L06 claim field:
+   "next-day closing closing price" -> "next-day closing price".
+3. Push. Read back at the NEW commit SHA and report three verification
+   results: (a) sha256(pushed file) == sha256(baseline-with-one-replacement
+   payload); (b) field-level diff vs 43ac3a5 == exactly one changed field
+   (L06.claim); (c) L14.exact_quote byte-identical to the 43ac3a5 baseline.
+4. Deliver the missing verification_log.md §C2 update as a SEPARATE commit:
+   the generator-provenance resolution, the 139x11 sweep result with the six
+   cleared URL candidates, the L06 fix record, a NEW INTEGRITY INCIDENT
+   entry for 2a9ec4a8/6fa47c26 (false commit-message claims; the log omitted
+   by both commits while claimed delivered; corrected facts recorded, the
+   commits NOT rewritten), and the new binding rules with rationale.
+5. Tick [x] R3.4b2, push, STOP.
+
+## NEW CHECKLIST ITEM R3.4b3 (architect, binding — record now, execute NEXT
+session, not this one)
+The box "[ ] R3.4b3 — NPT timezone repair (76 generator-origin rows, part 2
+only)." is inserted immediately AFTER the R3.4b2 box and BEFORE R3.4c, so
+the first-unchecked rule selects it next.
+
+## R3.4b3 SPEC (authorised; deferred to the next session)
+accessed_at_npt for the 76 generator-origin rows of part 2 was generated as
+UTC + 00:45 in the time-of-day while labelled +05:45, so it denotes an
+instant five hours earlier than accessed_at_utc. Fix: add EXACTLY 5 hours to
+the time-of-day of accessed_at_npt for those 76 rows ONLY, keeping the
+"+05:45" label and accessed_at_utc unchanged; after the fix every row must
+satisfy npt == utc + 05:45 in the time-of-day sense (accessed_at_npt
+denotes the same instant as accessed_at_utc). Do NOT touch part 1's 60 rows
+or D14/D15/D16 (verified correct). Do NOT touch any other field.
+Construction per binding rule 1: baseline-derived, mechanical edit,
+programmatic, full-file verification after the push.
+
+Then: push CSV, push log, tick [x] R3.4b2, push, STOP.
+Report in ENGLISH: the three verification results, both file SHAs, next
+unchecked. No Gate 001. No engine code.
