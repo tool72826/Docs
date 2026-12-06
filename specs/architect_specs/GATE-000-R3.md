@@ -75,7 +75,7 @@ and fixed across d13-d22, raw-URL verification procedure.
 session protocol, and the ENGLISH-ONLY rule.
 [x] R3.4b2 — Register integrity sweep + L06 fix + generator-provenance resolution.
 [x] R3.4b3 — NPT timezone repair (76 generator-origin rows, part 2 only).
-[ ] R3.4c1 — Hygiene + taxonomy + log corrections (4 files):
+[x] R3.4c1 — Hygiene + taxonomy + log corrections (4 files):
     1. research/data_source_inventory.md: intro must cite BOTH source_register.csv
        and source_register_part2.csv; "Last updated" line must reflect the latest
        completed item; refresh the stale "Known data risks (updated 2026-12-03)"
