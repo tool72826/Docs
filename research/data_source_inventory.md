@@ -1,6 +1,6 @@
 # Data Source Inventory — Gate 000 (pre-audit)
 
-Last updated: 2026-12-04 (R3.1: ShareHub [D14] registered; prior verification pass 2026-12-03 10:36–10:45 UTC). Status legend: `LOCATED` (URL found, content not yet audited), `VERIFIED` (page/repo directly read this pass — content claims confirmed), `PENDING` (fetch/audit queued — Gate 002), `UNKNOWN`. Full source evidence in source_register.csv. The audit itself (universe/survivorship, price integrity, corporate actions, floorsheet, costs) is **Gate 002** scope; this file only inventories candidates and feasibility signals.
+Last updated: 2026-12-06 (R3.4c1: intro now cites both register CSVs; "Known data risks" header date refreshed. Prior: R3.2 viking303 D15/D16 sections and R3.1 ShareHub [D14] section, both 2026-12-04; verification pass 2026-12-03 10:36–10:45 UTC). Status legend: `LOCATED` (URL found, content not yet audited), `VERIFIED` (page/repo directly read this pass — content claims confirmed), `PENDING` (fetch/audit queued — Gate 002), `UNKNOWN`. Full source evidence in source_register.csv and source_register_part2.csv (139 data rows = 60 part 1 + 79 part 2). The audit itself (universe/survivorship, price integrity, corporate actions, floorsheet, costs) is **Gate 002** scope; this file only inventories candidates and feasibility signals.
 
 ## Official (primary) sources
 
@@ -66,7 +66,7 @@ Last updated: 2026-12-04 (R3.1: ShareHub [D14] registered; prior verification pa
   3. Dedup key OPEN (Gate 002 verification item, unresolved by architect order): VERIFY whether Kaggle floorsheet `Transact. No.` == NEPSE/ShareHub `contractId` — do NOT assume equality; else define a composite key.
   4. merolagani.com provenance for BOTH D15 and D16 — single-upstream concentration; floorsheet completeness audit vs official NEPSE floorsheet at Gate 002.
 
-## Known data risks (updated 2026-12-03)
+## Known data risks (updated 2026-12-06)
 1. **Floorsheet depth:** NEPSE's official floorsheet depth/retention unverified, but broker-number granularity is confirmed available across four independent sources (NepseAlpha, MeroLagani, NepView, NepseUncle) [D07–D10]. Audit at Gate 002.
 2. **Survivorship — now quantified as an audit target:** zeutonx/NEPSE-Data covers 655 historical companies [D03] vs ≈362 currently listed [D09] → ~290 delisted/merged names; no official delisting dataset confirmed yet; ShareSansar/MeroLagani news + NEPSE notices are candidate sources. **The Kaggle dataset's universe list vs the current listed list is the Gate 002 survivorship audit's first artifact.**
 3. **Corporate actions:** bonus/right/dividend data exist in the zeutonx dataset [D03] and adjustment calculators are in wide use [A31], but the **canonical adjustment formula and ex-date rule remain `UNKNOWN` (A.10)** — still the Gate 002 blocker for the reference layer.

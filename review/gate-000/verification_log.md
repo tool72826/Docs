@@ -200,6 +200,18 @@ slips were introduced (d31 verified clean vs the 81a577a baseline; d34
    ACTION (commit chain below). This entry is the required breach record.
    All subsequent session reports use the template.
 
+6. **R3.4b3 SESSION REPORT LABEL ERROR (corrected at R3.4c1, 2026-12-06).**
+   The R3.4b3 session report to USER called the unchanged rows "the other 63
+   part-2 rows". WRONG LABEL: part 2 has 79 rows, of which 76 changed => 3
+   unchanged (D14/D15/D16); 63 is the total unchanged across BOTH files (60
+   part-1 rows + 3 part-2 rows). Entry 4's verification facts and the
+   3ca7cbf6 patch (+76/-76, source_register_part2.csv only) were correct;
+   only the report label was wrong. This entry is correction (a) of the
+   architect assessment of R3.4b3 (TWO CORRECTIONS REQUIRED). Correction (b)
+   of that assessment — the be4cdf88/f065e3e8 11-line indentation incident —
+   was checked and is ALREADY recorded in the R3.4b3 evidence anchors above
+   (corrective f065e3e8 entry); no addition was needed.
+
 ## D. PUSH INTEGRITY
 
 Recorded per the architect's R3.4b directive: during the R3 rounds one
