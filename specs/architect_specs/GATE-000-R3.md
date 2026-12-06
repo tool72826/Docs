@@ -73,7 +73,7 @@ everywhere after R3.3.
 and fixed across d13-d22, raw-URL verification procedure.
 (c) Add ADR-0009 to decisions/decisions.md recording R2/R3, this durable-spec
 session protocol, and the ENGLISH-ONLY rule.
-[ ] R3.4b2 — Register integrity sweep + L06 fix + generator-provenance resolution.
+[x] R3.4b2 — Register integrity sweep + L06 fix + generator-provenance resolution.
 [ ] R3.4b3 — NPT timezone repair (76 generator-origin rows, part 2 only).
 [ ] R3.4c — RESEARCH_LOCK.md update + inventory hygiene + LOCATED taxonomy.
 (d) Update RESEARCH_LOCK.md to the current verdict and outstanding items.
