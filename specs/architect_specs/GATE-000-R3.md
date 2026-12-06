@@ -554,3 +554,65 @@ TRANSFORMATION of exactly one field in exactly 76 rows. Do not re-emit rows.
 
 Then: push CSV, push log, tick [x] R3.4b3, push, STOP.
 Use the mandatory report template. No Gate 001. No engine code.
+---
+
+## ARCHITECT ASSESSMENT OF R3.4b3 (at e8de8f92): ACCEPTED.
+Independently verified row-by-row on the live file: all 76 generator-origin rows
+now satisfy npt == utc + 05:45 (A38-A57, B24-B32, D01-D13, L01-L34); D14/D15/D16
+unchanged and correct; no date rollovers; seconds and accessed_at_utc preserved;
+L06.claim, L13 and L14 wording all correct. 3ca7cbf6 = CSV only +76/-76;
+e8de8f92 = one-line tick. Report template respected, full English. Good work.
+
+TWO CORRECTIONS REQUIRED (fold into R3.4c1):
+(a) Your report said "the other 63 part-2 rows". WRONG LABEL: part 2 has 79 rows,
+    76 changed => 3 unchanged (D14/D15/D16). 63 = total unchanged across BOTH
+    files (60 part-1 + 3 part-2). Correct this in verification_log.md.
+(b) be4cdf88 emitted 2-space instead of 3-space indentation on 11 lines of the
+    architect-quoted block; f065e3e8 restored them. Confirm this incident is
+    recorded in verification_log.md; if not, add it.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+Then execute R3.4c1 ONLY in this session.
+
+## BINDING RULE EXTENSION (permanent, all file writes)
+BASELINE-DERIVED CONSTRUCTION now applies to EVERY file write, not just register
+rows. For an append: fetch the current file bytes at the last verified SHA,
+concatenate the new block bytes, push. NEVER re-emit existing content. Rationale:
+be4cdf88's whitespace drift had the same root cause as the L14 token drift —
+regeneration of content that should have been copied. Copying makes drift
+impossible by construction.
+
+## R3.4c SPLIT (architect, binding)
+Replace the single "[ ] R3.4c" box with TWO boxes, distributing all existing
+R3.4c text and every accumulated R3.4c SCOPE ADDITION between them:
+
+[ ] R3.4c1 — Hygiene + taxonomy + log corrections (4 files):
+    1. research/data_source_inventory.md: intro must cite BOTH source_register.csv
+       and source_register_part2.csv; "Last updated" line must reflect the latest
+       completed item; refresh the stale "Known data risks (updated 2026-12-03)"
+       header.
+    2. source_register.csv: correct the stale part-1 preamble ("136 rows" wording)
+       to the true 60 part-1 / 79 part-2 / 139 total. DATA ROWS UNTOUCHED —
+       preamble comment lines only, baseline-derived.
+    3. research/verified_facts.md: formalise LOCATED as the 9th status — "source
+       registered (URL or user-provided inventory known), content NOT yet fetched
+       or audited by GLM; the non-authority counterpart to PRIMARY_PENDING."
+       D14 stays LOCATED. Do not re-tag any row. Do not change the counts.
+    4. review/gate-000/verification_log.md: corrections (a) and (b) above.
+
+[ ] R3.4c2 — RESEARCH_LOCK.md + spec corrections (2 files):
+    1. RESEARCH_LOCK.md: update to the current verdict and outstanding items
+       (R3.1-R3.4c1 done; R3.5a/b/c and R3.6 outstanding; zero build-critical
+       regulatory facts PRIMARY_CONFIRMED; do-not-build list intact).
+    2. specs/architect_specs/GATE-000-R3.md: correct the stale END CONDITION line
+       "Drive plugin still 403" -> Drive connectivity confirmed by USER; write
+       path untested; DVC deferred to Gate 002 by gate discipline. Add a one-line
+       note that the VERIFICATION RULE REFINEMENT supersedes the earlier
+       refs-endpoint guidance.
+
+Do NOT touch PROJECT_STATE.md in R3.4c1/c2 beyond what R3.4a already set; its
+commit-table backfill is ordinary memory hygiene at session start.
+Do NOT touch the register data rows. No Gate 001. No engine code.
+
+Then: push the four files, tick [x] R3.4c1, push, STOP.
+Use the mandatory report template. English only.
