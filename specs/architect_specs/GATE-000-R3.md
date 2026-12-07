@@ -89,7 +89,7 @@ session protocol, and the ENGLISH-ONLY rule.
        D14 stays LOCATED. Do not re-tag any row. Do not change the counts.
     4. review/gate-000/verification_log.md: corrections (a) and (b) above.
 
-[ ] R3.4c2 — RESEARCH_LOCK.md + spec corrections (2 files):
+[x] R3.4c2 — RESEARCH_LOCK.md + spec corrections (2 files):
     1. RESEARCH_LOCK.md: update to the current verdict and outstanding items
        (R3.1-R3.4c1 done; R3.5a/b/c and R3.6 outstanding; zero build-critical
        regulatory facts PRIMARY_CONFIRMED; do-not-build list intact).
