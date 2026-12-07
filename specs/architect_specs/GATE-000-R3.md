@@ -384,8 +384,8 @@ FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push
 Then execute R3.4b2 ONLY in this session.
 
 ## NEW CHECKLIST ITEM R3.4b2 (architect, binding)
-INSERT this box immediately AFTER the ticked R3.4b box and BEFORE R3.4c, so
-the first-unchecked rule selects it next:
+INSERT this box immediately AFTER the ticked R3.4b box and BEFORE R3.4c, so the
+first-unchecked rule selects it next:
 
 [ ] R3.4b2 — Register integrity sweep + L06 fix + generator-provenance resolution.
 
