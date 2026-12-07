@@ -322,7 +322,6 @@ FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push
 Then execute R3.4b ONLY in this session.
 
 ## R3.4b SPEC (execute this session)
-
 (1) Create review/gate-000/verification_log.md containing:
 A. METHOD — read-back at an EXPLICIT commit SHA via raw URL (never main);
    byte/sha256 comparison against the local canonical payload; CSV field-level
@@ -504,7 +503,7 @@ the first-unchecked rule selects it next.
 accessed_at_npt for the 76 generator-origin rows of part 2 was generated as
 UTC + 00:45 in the time-of-day while labelled +05:45, so it denotes an
 instant five hours earlier than accessed_at_utc. Fix: add EXACTLY 5 hours to
-the time-of-day of accessed_at_npt for those 76 rows ONLY, keeping the
+the TIME-OF-DAY of accessed_at_npt for those 76 rows ONLY, keeping the
 "+05:45" label and accessed_at_utc unchanged; after the fix every row must
 satisfy npt == utc + 05:45 in the time-of-day sense (accessed_at_npt
 denotes the same instant as accessed_at_utc). Do NOT touch part 1's 60 rows
@@ -634,3 +633,53 @@ Do NOT touch the register data rows. No Gate 001. No engine code.
 
 Then: push the four files, tick [x] R3.4c1, push, STOP.
 Use the mandatory report template. English only.
+---
+
+## ARCHITECT ASSESSMENT OF R3.4c1 (at 1999ace1): ACCEPTED.
+Verified: 1a5660d2 = exactly 4 files +17/-5; inventory intro cites both CSVs with
+139 = 60 + 79 and refreshed dates; source_register.csv changed ONLY preamble
+comment lines (header + 60 data rows untouched); verified_facts.md taxonomy line
+only, LOCATED formalised, counts unchanged; verification_log.md §C entry 6
+records both corrections. 8917196a split applied cleanly. 1999ace1 = one-line
+tick with the architect SPLIT copy correctly left untouched. Good work.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+Then execute R3.4c2 ONLY in this session.
+
+## R3.4c2 SCOPE ADDITION (architect, binding — third file)
+research/verified_facts.md carries the same staleness just fixed in the inventory:
+  - "Last updated: 2026-12-04 (R3.3 tag audit; ...)" -> refresh to reflect R3.4c1
+    (LOCATED formalised) and R3.4c2, keeping the prior-pass history.
+  - "Every fact cites source IDs from source_register.csv." -> must cite BOTH
+    source_register.csv and source_register_part2.csv.
+Change those two lines ONLY. Do NOT touch the taxonomy line, the counts table,
+the ZERO sentence, or any fact section. Baseline-derived construction.
+
+## R3.4c2 SPEC (execute this session — 3 files)
+1. RESEARCH_LOCK.md: update to the true current state.
+   - Verdict: Gate 000 OPEN, REVISION_REQUIRED, round R3 in progress.
+   - Done: Step 0, R3.1, R3.2, R3.3, R3.4a, R3.4b, R3.4b2, R3.4b3, R3.4c1, R3.4c2.
+   - Outstanding: R3.5a, R3.5b, R3.5c, R3.6 (record only).
+   - Build-critical facts table: state plainly that ZERO build-critical regulatory
+     facts are PRIMARY_CONFIRMED (week/band/CB/CGT/commission/close-out all remain
+     SECONDARY_VERIFIED pending R3.5a/R3.5b official texts).
+   - Register: 139 rows = 60 + 79; status counts PRIMARY_CONFIRMED 2,
+     SOURCE_CONFIRMED 25, SECONDARY_VERIFIED 34, SECONDARY 65, PRIMARY_PENDING 4,
+     CONFLICTED 5, UNKNOWN 3, LOCATED 1, ASSUMPTION 0.
+   - Do-not-build list INTACT and unchanged.
+   - Drive: connectivity confirmed by USER; write path untested; DVC deferred to
+     Gate 002 by gate discipline (not by permissions).
+2. specs/architect_specs/GATE-000-R3.md: correct the stale END CONDITION line
+   "Drive plugin still 403 - USER must reconnect with all permissions" -> Drive
+   connectivity confirmed by USER; write path untested; DVC deferred to Gate 002
+   by gate discipline. Add a one-line note that the VERIFICATION RULE REFINEMENT
+   supersedes the earlier refs-endpoint guidance in the original VERIFICATION
+   RULE block. Change those lines ONLY — do not alter any other architect text.
+3. research/verified_facts.md: the two-line correction above.
+
+Baseline-derived construction for all three files. Do NOT touch the register
+data rows, PROJECT_STATE.md (beyond ordinary session-start commit-table
+backfill), or the inventory.
+
+Then: push the three files, tick [x] R3.4c2, push, STOP.
+Use the mandatory report template. English only. No Gate 001. No engine code.
