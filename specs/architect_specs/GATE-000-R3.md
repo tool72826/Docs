@@ -245,7 +245,7 @@ Authoritative head = the push_files response or the AUTHENTICATED API. Cross-che
 by fetching the claimed commit SHA directly and confirming its parent chain reaches
 the previous known commit. ALWAYS read file content at an explicit SHA, never main.
 
-Then: push deliverables, tick [x] R3.3, push, STOP. English only. No Gate 001.
+Then: push deliverables, tick [x] R3.3, push, STOP. English only. No Gate 001. No engine code.
 
 ---
 
@@ -685,3 +685,73 @@ backfill), or the inventory.
 
 Then: push the three files, tick [x] R3.4c2, push, STOP.
 Use the mandatory report template. English only. No Gate 001. No engine code.
+
+---
+
+## ARCHITECT ASSESSMENT OF R3.4c2 (at 5e969a03): ACCEPTED.
+Verified: 40c45d5e = 3 files +27/-17 (RESEARCH_LOCK refreshed with true state,
+counts, Drive disposition, ZERO sentence, do-not-build intact; verified_facts two
+lines only; spec END CONDITION + supersession note). 5e969a03 = one-line tick,
+SPLIT copy untouched. Good work.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+
+## AUTHORITY AMENDMENT v2.2 (USER directive, binding)
+GLM has FULL autonomous commit authority on both repos. No per-commit USER
+permission is required. Proceed through the remaining checklist without waiting
+for an architect verdict at each item boundary. Report after each item using the
+mandatory template; do not block on a reply.
+UNCHANGED: (1) no engine code before Gate 000 APPROVED — the do-not-build list
+stands; (2) no self-approval — GLM never declares its own work accepted;
+(3) the ARCHITECT reviews before Gate 000 closes.
+
+## NEW BINDING RULE — GENERATED COMMIT TABLES (permanent)
+The R3.4c2 session repeated the d17-d22 whack-a-mole in PROJECT_STATE.md:
+18e3a94d -> 3294fd0a -> fe3d2ba5 -> 01b11e0b -> 276926e4, four corrective pushes
+each introducing new slips, all in hand-typed commit SHAs (8917196a->8917176a,
+d8c510->d8d510, 9ae278012->9ae279012) plus one prose line.
+RULE: commit tables are GENERATED FROM THE GIT API, NEVER TYPED. Take SHA strings
+directly from list_commits/get_commit response objects and format rows
+programmatically. Never transcribe a SHA from context or memory. Validate that
+EVERY SHA in the table resolves to a real commit BEFORE pushing, not after.
+Baseline-derived construction still governs all unchanged content.
+Record this rule and the four-push incident in verification_log.md at the next
+log touch.
+
+## R3.5 SPLIT (architect, binding — pre-issued so no verdict is needed)
+Replace the single "[ ] R3.5a" box with FOUR boxes; keep R3.5b, R3.5c, R3.6 as-is.
+Execute in this order, one item per session, committing autonomously:
+
+[ ] R3.5a1 — NEPSE April-2026 trading-regulation notice (week / ±15% band /
+    5%-8% circuit breakers). Source: the A56 notice endpoint
+    (nepalstock.com/api/nots/application/fetchFiles?encryptedId=...). Notices are
+    SCANNED PDFs — OCR required. Register a new row with the verbatim extracted
+    text. If the notice cannot be retrieved or OCR'd, mark PRIMARY_PENDING /
+    UNKNOWN with the attempt evidence (URLs tried, HTTP status, failure mode).
+[ ] R3.5a2 — SEBON August-2026 directive suspending AI-based order entry.
+    Official sebon.gov.np text. Same evidence rules.
+[ ] R3.5a3 — SEBON broker-commission directive (C-02 primary text), confirming
+    0.36/0.33/0.31/0.27/0.24 effective 2024-05-14 and the pre-2081 schedule.
+[ ] R3.5a4 — CDSC close-out bylaw (C-07 primary text), confirming the 20%
+    penalty and the EDIS deadline.
+[ ] R3.5b — CGT primary: IRD FY2083/84 PDF (B25) + Nepal Gazette 50%-exemption
+    notice. Settle Asoj 5 vs Bhadra 31, 2083 AND the 2026-09-22 sources showing
+    10%/7.5% against the 5%/3.75% window. Update research/conflicts.md C-01.
+[ ] R3.5c — Corporate-action adjustment formula + ex-date rule (A.10/A31
+    UNKNOWN). Retrieve NEPSE's official methodology. State the formula
+    explicitly or mark UNKNOWN with a concrete fetch plan. NO implementation.
+[ ] R3.6 — RECORD ONLY: universe-size discrepancy (362 NepView D09 vs 918
+    ShareHub mini-screener vs ~272 listed equities) -> Gate 002 audit item;
+    L02 Nepal provenance inferred -> verify or downgrade.
+
+## EVIDENCE RULE FOR ALL R3.5 ITEMS (binding)
+PRIMARY_CONFIRMED is earned ONLY by official NEPSE/SEBON/IRD/MoF/NRB/CDSC text
+ACTUALLY FETCHED and quoted verbatim. A search snippet, an aggregator restatement,
+or a page you could not open is NOT primary. If you cannot fetch it, say so and
+tag it honestly — UNKNOWN with attempt evidence is a PASS for the item; a
+fabricated PRIMARY_CONFIRMED is a FAIL of the whole gate. Do not invent quotes,
+URLs, dates or document numbers. Never self-approve an assumption.
+
+After R3.6: set WAITING_ARCHITECT_REVIEW in PROJECT_STATE.md, mirror to
+Stonk/PROJECT_MEMORY.md, STOP. Do not start Gate 001.
+English only. Mandatory report template.
