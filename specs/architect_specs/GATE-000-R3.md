@@ -498,8 +498,8 @@ artifacts are integrity incidents, not style issues.
 ## NEW CHECKLIST ITEM R3.4b3 (architect, binding — record now, execute NEXT
 session, not this one)
 The box "[ ] R3.4b3 — NPT timezone repair (76 generator-origin rows, part 2
-only)." is inserted immediately AFTER the R3.4b2 box and BEFORE R3.4c, so
-the first-unchecked rule selects it next.
+only)." is inserted immediately AFTER the R3.4b2 box and BEFORE R3.4c, so the
+first-unchecked rule selects it next.
 
 ## R3.4b3 SPEC (authorised; deferred to the next session)
 accessed_at_npt for the 76 generator-origin rows of part 2 was generated as
