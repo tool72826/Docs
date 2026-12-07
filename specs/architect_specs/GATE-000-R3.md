@@ -99,11 +99,18 @@ session protocol, and the ENGLISH-ONLY rule.
        note that the VERIFICATION RULE REFINEMENT supersedes the earlier
        refs-endpoint guidance.
 
-[ ] R3.5a Official texts. Fetch and quote: NEPSE Apr-2026 week/band/CB notice
-(scanned PDFs via the A56 endpoint - OCR if needed); SEBON Aug-2026 AI-order
-directive; SEBON commission directive; CDSC close-out bylaw. Register new rows.
-If genuinely inaccessible: mark UNKNOWN with attempt evidence and propose a
-config-driven assumption FOR ARCHITECT APPROVAL. Never self-approve.
+[ ] R3.5a1 — NEPSE April-2026 trading-regulation notice (week / ±15% band /
+    5%-8% circuit breakers). Source: the A56 notice endpoint
+    (nepalstock.com/api/nots/application/fetchFiles?encryptedId=...). Notices are
+    SCANNED PDFs — OCR required. Register a new row with the verbatim extracted
+    text. If the notice cannot be retrieved or OCR'd, mark PRIMARY_PENDING /
+    UNKNOWN with the attempt evidence (URLs tried, HTTP status, failure mode).
+[ ] R3.5a2 — SEBON August-2026 directive suspending AI-based order entry.
+    Official sebon.gov.np text. Same evidence rules.
+[ ] R3.5a3 — SEBON broker-commission directive (C-02 primary text), confirming
+    0.36/0.33/0.31/0.27/0.24 effective 2024-05-14 and the pre-2081 schedule.
+[ ] R3.5a4 — CDSC close-out bylaw (C-07 primary text), confirming the 20%
+    penalty and the EDIS deadline.
 
 [ ] R3.5b CGT primary. Retrieve IRD FY2083/84 PDF (B25) + Nepal Gazette text.
 Settle Asoj 5 vs Bhadra 31, 2083 AND the 2026-09-22 source showing 10%/7.5% on
