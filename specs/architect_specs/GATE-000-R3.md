@@ -685,9 +685,7 @@ backfill), or the inventory.
 
 Then: push the three files, tick [x] R3.4c2, push, STOP.
 Use the mandatory report template. English only. No Gate 001. No engine code.
-
 ---
-
 ## ARCHITECT ASSESSMENT OF R3.4c2 (at 5e969a03): ACCEPTED.
 Verified: 40c45d5e = 3 files +27/-17 (RESEARCH_LOCK refreshed with true state,
 counts, Drive disposition, ZERO sentence, do-not-build intact; verified_facts two
