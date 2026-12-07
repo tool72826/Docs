@@ -4,7 +4,7 @@ Last updated: 2026-12-05 (R3.4a session; this update's own commit timestamp is a
 Maintainer: GLM (implementer, GitHub `tool72826`). This file is the cross-session memory; read it first on session start. Mirrored to STONK/PROJECT_MEMORY.md.
 
 ## Current gate
-**GATE 000 (Research Lock)** — research complete, verdict **PASS_WITH_CONDITIONS**; published to both repos on 2026-12-03 (05:12–06:24 UTC / 10:57–12:09 NPT). Gate 000 remains **OPEN**; no Gate 001; no engine code. Current round: **R3** (verdict **REVISION_REQUIRED**, relayed by USER on 2026-12-04 after commit 35908c5f 00:22:31Z) — **IN PROGRESS**. End state after all R3 checklist boxes are ticked: **WAITING_ARCHITECT_REVIEW** (no self-approval: Gate 000 closes only with the Architect's verdict relayed by the user).
+**GATE 000 (Research Lock)** — research complete, verdict **PASS_WITH_CONDITIONS**; published to both repos on 2026-12-03 (05:12–06:24 UTC / 10:57–12:09 NPT). Gate 000 remains **OPEN**; no Gate 001; no engine code. Current round: **R3** (verdict **REVISION_REQUIRED**, relayed by USER on 2026-12-04 after commit 35908c5f 00:22:31Z) — **IN PROGRESS**. End state after all R3 checklist boxes are ticked: **WAITING_ARCHITECT_REVIEW** (no self-approval: Gate 000 closes only on the Architect's verdict relayed by the user).
 
 **R3 protocol (durable spec)**: the R3 verdict is committed VERBATIM as `specs/architect_specs/GATE-000-R3.md` (Step 0, 669bba4, 2026-12-04T03:20:25Z). All R3 execution reads that file only, never chat context; one item per session; push after each item; check off each completed item in the spec file and push; architect assessment blocks are appended to that file verbatim and executed from there.
 
@@ -84,7 +84,7 @@ C-02 commission schedule RESOLVED (accepted in R3); C-03 pre-Apr-2026 circuit br
 | d16 | Docs | `6c65882fbb5d67bbfc97d681d83d10428f71ee9bfe56dd92a463593e0810bb36` | source_register_part2.csv +76 rows (A38–A57, B24–B32, D01–D13, L01–L34) — 2026-12-03T16:16:41Z |
 | d17 | Docs | `015c8c77e7f2625e333f59b03759ea9bb3ba566005d89867d2da886bfb4df83b` | part2 fix B32 double-space — 2026-12-03T16:37:47Z |
 | d18 | Docs | `86c44f673e85992c1fc3a0a00278dd9e236b305d8ca0e3a01edbf33b8453d568` | part2 fix L33 CSV-quoting — 2026-12-03T17:13:52Z |
-| d19 | Docs | `178f8bd934ff5b1f9027580b35d8d510fa69ac5f70e924c937fedc2fc088973e` | part2 fixes B29/L07/L12/L14 — 2026-12-03T17:20:53Z |
+| d19 | Docs | `178f8bd934ff5b1f9027580b35d8c510fa69ac5f70e924c937fedc2fc088973e` | part2 fixes B29/L07/L12/L14 — 2026-12-03T17:20:53Z |
 | d20 | Docs | `ee47db53c7207537d9cdb2ef32202b857d49780bfbd8f6872ed6325fec62817f` | part2 fix L15 URL — 2026-12-03T17:26:36Z |
 | d21 | Docs | `d3f79d229d915a9495e9fb730885a8e761d4edcdbe5d3644d98067189fd83bed` | part2 fix D07 claim field — 2026-12-03T17:30:43Z |
 | d22 | Docs | `35908c5fffe66b94a5b93ae0fc64aeea9e412f39d3af6ff7bb3ceba239b06edb` | part2 fix A49 year; register complete: 136 rows byte-identical to generator — 2026-12-04T00:22:31Z |
@@ -104,7 +104,7 @@ C-02 commission schedule RESOLVED (accepted in R3); C-03 pre-Apr-2026 circuit br
 | d35 | Docs | `8db516eb71f9d72b5762aa6dc77085a98079bced0be6e6b51a5e51199de196da` | R3.3 — verified_facts.md 8-status taxonomy + parsed counts (139 = 60 + 79) + ZERO sentence — 2026-12-04T17:30:12Z |
 | d36 | Docs | `c8f88ae82a413d0f6760334b0659536ab7c362b6699a25736e33fefd9d6581b7` | R3.3 done — tick R3.3 (one character) — 2026-12-05T01:21:57Z |
 | d37 | Docs | `09213444cbdc1fc70ddfeea63b27b1b19166f9f4532c5d48b12cf850b1cd1380` | GATE-000-R3 — append architect assessment of R3.3 closure (ACCEPTED AND CLOSED) verbatim — 2026-12-05T01:43:35Z |
-| d38 | Docs | `765e659c9ae279012e9881c4ff783749f87b8d4922810facaa5ae5e551415c5e` | GATE-000-R3 — apply R3.4 split (checklist R3.4a/R3.4b/R3.4c; scope additions bound to R3.4c) — 2026-12-05T01:46:10Z |
+| d38 | Docs | `765e659c9ae278012e9881c4ff783749f87b8d4922810facaa5ae5e551415c5e` | GATE-000-R3 — apply R3.4 split (checklist R3.4a/R3.4b/R3.4c; scope additions bound to R3.4c) — 2026-12-05T01:46:10Z |
 | d39 | Docs | `ff240a33ff8258e214cbb02053ac90ad264acfa129d464fbbfb1e71f6206d7f2` | PROJECT_STATE.md rewrite (R3.4a): stale BLOCKED/WAITING_R3_SPEC status and §R3 fragments removed; counts corrected; commit table completed — 2026-12-05T02:27:18Z |
 | s6 | Stonk | `471c1da8a2006628ea9f646fe7ee315496cdcbf560e9925018e243c8831abd53` | PROJECT_MEMORY.md mirror catch-up (R3.4a state) — 2026-12-05T02:31:18Z |
 | d40 | Docs | `e8451d7bca669ba90332ac1a14efe0d7e8a27c239b417aab22647115025d6fcb` | GATE-000-R3 — tick [x] R3.4a — 2026-12-05T02:36:30Z |
