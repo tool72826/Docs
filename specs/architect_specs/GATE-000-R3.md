@@ -245,7 +245,7 @@ Authoritative head = the push_files response or the AUTHENTICATED API. Cross-che
 by fetching the claimed commit SHA directly and confirming its parent chain reaches
 the previous known commit. ALWAYS read file content at an explicit SHA, never main.
 
-Then: push deliverables, tick [x] R3.3, push, STOP. English only. No Gate 001. No engine code.
+Then: push deliverables, tick [x] R3.3, push, STOP. English only. No Gate 001.
 
 ---
 
