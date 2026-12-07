@@ -322,6 +322,7 @@ FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push
 Then execute R3.4b ONLY in this session.
 
 ## R3.4b SPEC (execute this session)
+
 (1) Create review/gate-000/verification_log.md containing:
 A. METHOD — read-back at an EXPLICIT commit SHA via raw URL (never main);
    byte/sha256 comparison against the local canonical payload; CSV field-level
@@ -503,7 +504,7 @@ the first-unchecked rule selects it next.
 accessed_at_npt for the 76 generator-origin rows of part 2 was generated as
 UTC + 00:45 in the time-of-day while labelled +05:45, so it denotes an
 instant five hours earlier than accessed_at_utc. Fix: add EXACTLY 5 hours to
-the TIME-OF-DAY of accessed_at_npt for those 76 rows ONLY, keeping the
+the time-of-day of accessed_at_npt for those 76 rows ONLY, keeping the
 "+05:45" label and accessed_at_utc unchanged; after the fix every row must
 satisfy npt == utc + 05:45 in the time-of-day sense (accessed_at_npt
 denotes the same instant as accessed_at_utc). Do NOT touch part 1's 60 rows
