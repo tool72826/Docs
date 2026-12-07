@@ -120,7 +120,7 @@ item. L02 Nepal provenance was inferred, not confirmed -> verify or downgrade.
 ## END CONDITION
 When all boxes are ticked: set WAITING_ARCHITECT_REVIEW in PROJECT_STATE.md and
 mirror to Stonk/PROJECT_MEMORY.md. Stop. Do not start Gate 001.
-Drive plugin still 403 - USER must reconnect with all permissions. No Drive ops.
+Drive connectivity confirmed by USER; write path untested; DVC deferred to Gate 002 by gate discipline.
 
 ---
 
@@ -181,6 +181,7 @@ c464222 silently corrupted row L13's exact_quote by dropping the word "the":
   GET /repos/tool72826/Docs/git/refs/heads/main
 - For any register-touching item, read the ACTUAL CSV rows at that SHA.
   Summaries in verified_facts.md are NOT evidence.
+- NOTE (added at R3.4c2): the VERIFICATION RULE REFINEMENT below supersedes the refs-endpoint guidance above.
 
 English only. One item per session. No Gate 001. No engine code.
 
