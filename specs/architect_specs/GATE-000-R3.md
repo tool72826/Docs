@@ -384,8 +384,8 @@ FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push
 Then execute R3.4b2 ONLY in this session.
 
 ## NEW CHECKLIST ITEM R3.4b2 (architect, binding)
-INSERT this box immediately AFTER the ticked R3.4b box and BEFORE R3.4c, so the
-first-unchecked rule selects it next:
+INSERT this box immediately AFTER the ticked R3.4b box and BEFORE R3.4c, so
+the first-unchecked rule selects it next:
 
 [ ] R3.4b2 — Register integrity sweep + L06 fix + generator-provenance resolution.
 
@@ -498,8 +498,8 @@ artifacts are integrity incidents, not style issues.
 ## NEW CHECKLIST ITEM R3.4b3 (architect, binding — record now, execute NEXT
 session, not this one)
 The box "[ ] R3.4b3 — NPT timezone repair (76 generator-origin rows, part 2
-only)." is inserted immediately AFTER the R3.4b2 box and BEFORE R3.4c, so the
-first-unchecked rule selects it next.
+only)." is inserted immediately AFTER the R3.4b2 box and BEFORE R3.4c, so
+the first-unchecked rule selects it next.
 
 ## R3.4b3 SPEC (authorised; deferred to the next session)
 accessed_at_npt for the 76 generator-origin rows of part 2 was generated as
