@@ -177,7 +177,7 @@ c464222 silently corrupted row L13's exact_quote by dropping the word "the":
 - D15 and D16 share ONE upstream (merolagani): they are NOT independent
   corroboration of each other. Completeness audit vs official NEPSE required.
 
-## R3.4 SCOPE ADDITION (record now, execute at R.3.4)
+## R3.4 SCOPE ADDITION (record now, execute at R3.4)
 - Inventory "Last updated" line must reflect the latest completed item (it
   still says R3.1 only).
 
@@ -463,6 +463,7 @@ THIRD DEFECT (not self-reported): review/gate-000/verification_log.md was
 NEVER pushed. It remained byte-identical to its creation state at e1677428,
 while the commit messages of BOTH 2a9ec4a8 and 6fa47c26 claimed to deliver
 the §C2 disposition ("this push carries it"). Each of those commits changed
+only source_register_part2.csv. Each of those commits changed
 only source_register_part2.csv. Commit messages asserting undelivered
 artifacts are integrity incidents, not style issues.
 
