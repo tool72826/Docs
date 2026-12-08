@@ -457,7 +457,7 @@ credentials; the public surface is the fetchFiles family
 (/api/nots/application/fetchFiles?encryptedId=... and
 /api/nots/security/fetchFiles?fileLocation=...); (3) WebFetch of the A56
 URL reached the server but its layer dropped the query string (server
-replied: Required String parameter encryptedId is not present); (4)
+replied: Required String parameter 'encryptedId' is not present); (4)
 web-indexed fetchFiles URLs (both families) were searched; several
 April-2026 official files are indexed (e.g. nabaraj_listing/2026-04-16/
 notice 3_1776336032038.pdf) but NOT the trading-regulation notice; (5)
@@ -518,7 +518,7 @@ garbled), the date field (OCR "2053/04/08" - corroborated as 2083/05/09
 by the listing title and the upload path; secondary coverage A13
 evening 2026-08-25 / A14 2026-08-26; the 2026-08-26 date in the R3.5a2
 spec and A14's URL is the ARTICLE date, not necessarily the letter
-date), and the signatory name (विनयदेव आचार्य, कार्यकारी निर्देशक -
+date), and the signatory name (विनयदेव आचार्य, कार्यकारी निर्देक -
 OCR-read, uncorroborated). Identity cross-corroboration: point 4
 matches A13's wording exactly; points 1 (TMS IT Audit/VAPT), 11 (daily
 15% band / circuit-breaker review) and 19 (T+1/T+2 funds availability)
