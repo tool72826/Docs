@@ -518,7 +518,7 @@ garbled), the date field (OCR "2053/04/08" - corroborated as 2083/05/09
 by the listing title and the upload path; secondary coverage A13
 evening 2026-08-25 / A14 2026-08-26; the 2026-08-26 date in the R3.5a2
 spec and A14's URL is the ARTICLE date, not necessarily the letter
-date), and the signatory name (विनयदेव आचार्य, कार्यकारी निर्देक -
+date), and the signatory name (विनयदेव आचार्य, कार्यकारी निर्देशक -
 OCR-read, uncorroborated). Identity cross-corroboration: point 4
 matches A13's wording exactly; points 1 (TMS IT Audit/VAPT), 11 (daily
 15% band / circuit-breaker review) and 19 (T+1/T+2 funds availability)
