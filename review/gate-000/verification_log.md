@@ -63,6 +63,8 @@ re-verified at R3.4b against the actual commit patches.
 | 14 | d26 `91b35d0` | L14 | source_url | "..._NEPSE_STOCK_..." -> "..._NEPAL_STOCK_..." | d25 `a5590dc` |
 | 15 | d26 `91b35d0` | L14 | exact_quote | "NEPSE STOCK EXCHANGE" -> "NEPAL STOCK EXCHANGE" (recurred) | d25 `a5590dc` |
 | 16 | d31 `22c7754` | L13 | exact_quote | "illuminating dynamic market" -> "illuminating the dynamic market" | d29 `c464222` (D15/D16 insertion) — caught by the ARCHITECT, not by GLM's read-back (see C1) |
+| 17 | R3.5a1 corrective `3f910aed` | A54 | source_url | URL truncated in emission (dropped the `%E2%80%91cdsc%E2%80%91flagging%E2%80%91mechanism` percent-encoded segment, -48 bytes) -> full URL restored | d-rows push `301d52f3` (the R3.5a1 +2-row insertion) |
+| 18 | R3.5a1 corrective `3f910aed` | L10 | source_url | `https://www.nepjol.info/...` -> `https://nepjol.info/...` (an UNAUTHORISED www. prefix ADDED in emission; the inverse of slip #10) | d-rows push `301d52f3` |
 
 **Pattern (patch-verified):** six consecutive corrective pushes each introduced
 a new slip while fixing the previous one — d17 fixed B32 but broke L33; d18
@@ -73,6 +75,11 @@ payload instead of the last verified baseline. After the baseline-diff rule
 was adopted (R3.2-FIX, 2026-12-04, architect input b861401), no new register
 slips were introduced (d31 verified clean vs the 81a577a baseline; d34
 `43ac3a5` re-tags verified status+notes only, all other fields byte-identical).
+The R3.5a1 pair (entries 17-18) shows the class recurring on full-file
+emission even under the baseline-diff rule: the sha256 read-back caught both
+on the same day they were introduced, and the corrective `3f910aed` landed
+byte-identical to the locally constructed payload (register = 3ca7cbf6
+baseline + exactly two series-grouped insertions A58/D17).
 
 ## C. ESCAPED DEFECTS
 
@@ -212,6 +219,71 @@ slips were introduced (d31 verified clean vs the 81a577a baseline; d34
    was checked and is ALREADY recorded in the R3.4b3 evidence anchors above
    (corrective f065e3e8 entry); no addition was needed.
 
+7. **GENERATED COMMIT TABLES - PROJECT_STATE.md four-corrective chain
+   (R3.4c2 session, 2026-12-05; recorded 2026-12-07 per the architect
+   directive appended to the spec at e28f41db).** The R3.4c2 session's
+   commit-table backfill chain 18e3a94d -> 3294fd0a -> fe3d2ba5 ->
+   01b11e0b -> 276926e4 repeated the d17-d22 whack-a-mole pattern of
+   slip-register B inside PROJECT_STATE.md: four corrective pushes, each
+   fixing the previous hand-typed-commit-SHA slips while introducing new
+   ones (8917196a -> 8917176a; d8c510 -> d8d510; 9ae278012 ->
+   9ae279012; plus the d11-row wording and the line-7 prose slips), all
+   caught by the sha256 read-backs of the respective correctives. Root
+   cause identical to B/C3: SHAs re-emitted from context instead of
+   taken from the git API. ARCHITECT REMEDY (binding, NEW BINDING RULE
+   - GENERATED COMMIT TABLES): commit tables are GENERATED FROM THE GIT
+   API, NEVER TYPED; SHA strings are taken directly from
+   list_commits/get_commit response objects and formatted
+   programmatically; never transcribe a SHA from context or memory;
+   validate that EVERY SHA in the table resolves to a real commit BEFORE
+   pushing, not after. COMPLIANCE: this session's PROJECT_STATE.md
+   commit-table rows were generated from a list_commits API response and
+   validated against the local git object store (git cat-file -t = commit
+   for every row) before the push.
+
+8. **R3.5a1 FIRST-ACTION SPEC-APPEND EMISSION INCIDENT (2026-12-07;
+   nine-push chain; one residual byte DISCLOSED for architect ruling).**
+   Appending the architect's 2026-12-07 input (assessment of R3.4c2 +
+   AUTHORITY AMENDMENT v2.2 + GENERATED COMMIT TABLES + R3.5 SPLIT +
+   evidence rule) to specs/architect_specs/GATE-000-R3.md took nine
+   pushes: e28f41db (initial append; the sha256 read-back caught 17
+   bytes of emission drift: the phrase " No engine code." added to the
+   R3.3-closing architect line - token normalisation toward the file's
+   dominant closing pattern, the L14 "NEPAL"->"NEPSE" class - plus a
+   stray blank line at the baseline/separator junction), then
+   correctives 29704c7f (phrase restored; junction blank remained),
+   1b81c4d1 (over-removal: both junction blanks dropped), 3609ec64
+   (blank re-inserted BEFORE the separator while restoring the one after
+   it), 0ee24302 (empty-diff; content unchanged), 3135dd57 (new slip:
+   the 501/502 line wrap reflowed "so the"/"the first-unchecked"),
+   bfffb268 (reflow flip-flopped to 387/388 - the file contains the
+   same sentence with OPPOSITE wraps at the two sites), d888d765 (wraps
+   restored; junction blank returned), a2aebb7b (empty-diff; content
+   identical). Every bad state was caught by the mandatory sha256
+   read-back at the explicit commit SHA; no history rewrite; all commits
+   stand as evidence. ROOT CAUSE: the target junction form "text line /
+   --- / blank / header" (the file's standard appended-block separator,
+   e.g. lines 637-640) proved UNREACHABLE through full-file emission in
+   eight consecutive attempts - the emission channel normalises the
+   junction to the markdown thematic-break form "text / blank / --- /
+   blank" (the half-state never landed; only the fully-trimmed form
+   landed once, at 1b81c4d1). DISPOSITION: byte-chasing correctives were
+   STOPPED (the whack-a-mole the GENERATED COMMIT TABLES rule prohibits)
+   and the residual deviation is DISCLOSED here: at HEAD the file
+   carries exactly ONE extra newline (a blank line) between the 5e969a03
+   baseline's last line and the appended block's '---' separator.
+   Mitigating context: (a) rendering-neutral; (b) the appended architect
+   text is byte-verbatim (every other byte of the 44,101-byte file
+   matches the constructed payload); (c) the ratified file already
+   contains this separator style at the END CONDITION block ("...gate
+   discipline." / blank / --- / blank / "## R3.2 CLARIFICATION", lines
+   123-125); (d) the deviation is STABLE - the next full-file spec push
+   (the R3.5 SPLIT, 278a6b1c) reproduced the current junction form
+   byte-identically on the first attempt (sha256-verified), so future
+   spec pushes converge on this form. ARCHITECT OPTIONS: ratify the
+   stable form, or direct a byte-level repair mechanism outside GLM's
+   emission channel (e.g., a USER-applied local edit).
+
 ## D. PUSH INTEGRITY
 
 Recorded per the architect's R3.4b directive: during the R3 rounds one
@@ -282,3 +354,54 @@ separate second commit of R3.4b3; both files' landing confirmed by each
 commit's file list (3ca7cbf6: source_register_part2.csv only; this commit:
 review/gate-000/verification_log.md only). Sections A/B/D/E and entries 1-3
 byte-identical outside the inserted C4/C5 region and the appended tail.
+
+R3.5a1 evidence anchors (2026-12-07): FIRST-ACTION chain as entry 8;
+R3.5 SPLIT commit 278a6b1c (the single R3.5a checklist box replaced by
+the four pre-issued boxes R3.5a1-a4; read-back at the explicit SHA
+byte-identical to the locally constructed payload, sha256 0cd8a13a...,
+44,579 bytes; R3.5b/R3.5c/R3.6 untouched). NEPSE endpoint tests
+(sandbox curl with a browser User-Agent): (1) the A56 fetchFiles URL
+(encryptedId=f12cb4...) fetched over HTTP/1.1: HTTP 200, 671,340 bytes,
+PDF 1.3, 1 page, CamScanner metadata "27-11-2026 09.04" (matching A56's
+exact_quote); a plain HTTP/2 request to the same URL dies with
+PROTOCOL_ERROR (stream not closed cleanly); (2) notice-listing endpoints
+ALL return 401 "WARNING: UNAUTHORIZED ACCESS" without the SPA session
+token: new domain /api/nots/market/notices, /api/nots/notices,
+/api/nots/market/notice, /api/nots/application/notices; old domain
+nepalstock.com.np /api/nots/market/notices + 2 siblings; the SPA bundle
+main.6ca32ef2df433b06ed55.js attaches an Authorization header from
+currentUser().accessToken, so the listing cannot be enumerated without
+credentials; the public surface is the fetchFiles family
+(/api/nots/application/fetchFiles?encryptedId=... and
+/api/nots/security/fetchFiles?fileLocation=...); (3) WebFetch of the A56
+URL reached the server but its layer dropped the query string (server
+replied: Required String parameter 'encryptedId' is not present); (4)
+web-indexed fetchFiles URLs (both families) were searched; several
+April-2026 official files are indexed (e.g. nabaraj_listing/2026-04-16/
+notice 3_1776336032038.pdf) but NOT the trading-regulation notice; (5)
+OCR: tesseract 5 with nep (tessdata_fast, downloaded from
+tesseract-ocr/tessdata_fast) + eng at 300 DPI (pdftoppm raster); the A56
+PDF has NO text layer (pdftotext empty); the extracted text identifies
+an Upakar Laghubitta Bittiya Sanstha Ltd CEO-appointment notice (subject
+line quoted verbatim in row D17; appointment of Bimal Khanal as CEO per
+the 118th board-meeting decision) - NOT the April-2026
+trading-regulation notice; the full OCR transcript and the original PDF
+are retained in session staging (not committed; bulk-data ban); (6)
+secondary corroboration of the regulation content (NOT primary): The
+Himalayan Times ("Securities Trading Operation (Fourth Amendment)
+Regulations, 2082", board approval Baisakh 3 2083, effective Baisakh 7
+2083, pre-open +/-5% of previous close, continuous-session +/-3%,
+5%-within-first-two-hours -> 15-minute halt, 8% -> day close), Fiscal
+Nepal (2026-04-17), bfisnews (bylaw "धितोपत्र कारोबार सञ्चालन
+विनियमावली, २०७५" fourth amendment, with Nepali provision quotes),
+NEPSEdata and NepseIQ explainers - all consistent with register rows
+A38-A41. Register: +2 rows (A58 PRIMARY_PENDING - the April-2026
+trading-regulation notice with attempt evidence; D17 PRIMARY_CONFIRMED
+- the A56-endpoint retrieval + OCR test); 141 data rows = 60 (part 1) +
+81 (part 2); parsed status counts: PRIMARY_CONFIRMED 3,
+SOURCE_CONFIRMED 25, SECONDARY_VERIFIED 34, SECONDARY 65,
+PRIMARY_PENDING 5, CONFLICTED 5, UNKNOWN 3, LOCATED 1, ASSUMPTION 0.
+The "ZERO build-critical regulatory facts are PRIMARY_CONFIRMED"
+statement REMAINS TRUE: A58 keeps the week/band/CB notice
+PRIMARY_PENDING, and D17's fetched text is a company disclosure, not
+regulatory text.
