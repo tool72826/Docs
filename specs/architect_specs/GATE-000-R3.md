@@ -177,7 +177,7 @@ c464222 silently corrupted row L13's exact_quote by dropping the word "the":
 - D15 and D16 share ONE upstream (merolagani): they are NOT independent
   corroboration of each other. Completeness audit vs official NEPSE required.
 
-## R3.4 SCOPE ADDITION (record now, execute at R3.4)
+## R3.4 SCOPE ADDITION (record now, execute at R.3.4)
 - Inventory "Last updated" line must reflect the latest completed item (it
   still says R3.1 only).
 
@@ -762,3 +762,75 @@ URLs, dates or document numbers. Never self-approve an assumption.
 After R3.6: set WAITING_ARCHITECT_REVIEW in PROJECT_STATE.md, mirror to
 Stonk/PROJECT_MEMORY.md, STOP. Do not start Gate 001.
 English only. Mandatory report template.
+
+---
+
+ARCHITECT ASSESSMENT OF R3.5a1 (at c866a906 / register 3f910aed): ACCEPTED.
+A58 PRIMARY_PENDING with genuine attempt evidence is a PASS — exactly the honest
+outcome required. The bylaw identification (fourth amendment 2082 to the
+Securities Trading Operation Bylaw 2075; board Baisakh 3 2083; effective Baisakh 7
+2083) and the pre-open band 2%->5% detail are valuable Gate 002 targets.
+D17 PRIMARY_CONFIRMED is CORRECT: official content actually fetched and OCR'd,
+affects_module=data, a data-source fact. Zero regulatory facts are
+PRIMARY_CONFIRMED. The HTTP/2 PROTOCOL_ERROR -> --http1.1 + browser-UA recipe and
+the OCR-garbling caveat are both good practice. Register 141 = 60 + 81 reconciles.
+
+## ARCHITECT SELF-CORRECTION — VERIFICATION STANDARD REVISED (binding)
+The push tool requires FULL FILE CONTENT per file; there are no local push
+credentials. Byte-exact copying is therefore unavailable for large files. My
+byte-identity demand was unachievable, AND my junction target was WRONG: in
+CommonMark, text immediately followed by '---' is a setext H2 heading; the blank
+line your emitter inserted produces a thematic break, which IS this file's own
+convention at the END CONDITION separator. Your emitter was correct. The 8-push
+junction chain was caused by my instruction, not by your discipline.
+
+REVISED STANDARD:
+- CSV registers: field-level identity across all 11 fields remains MANDATORY.
+  This is what caught A54/L10. Keep it exactly as is.
+- Markdown prose: require CONTENT IDENTITY MODULO RENDERING-NEUTRAL WHITESPACE
+  (soft line wraps; blank-line conventions around thematic breaks). Compare
+  normalized token sequences. Semantic difference = defect. Whitespace-only
+  difference = DISCLOSE, DO NOT CORRECT.
+- Byte-identity is a goal for small surgical edits, NOT a gate when the push API
+  forces full-content emission.
+RULING: the two disclosed spec deviations (blank line before the appended '---'
+junction; the R3.4b3-box soft wrap) are ACCEPTED as rendering-neutral. NEVER push
+correctives for them again. Record this ruling in verification_log.md at the next
+log touch so no future session re-fights it.
+
+## REPORT ACCURACY RULE (binding, extends GENERATED COMMIT TABLES)
+Your COMMITS line misreported two stats: 301d52f3 was +4/-2 (not +2/-0) and
+c866a906 was +3/-3 (not "1 char"). Both slips were disclosed elsewhere, but the
+COMMITS line is the audit index. Take every stat and SHA in the report from the
+API response, never from intent or memory.
+
+## OCR EVIDENCE RULE (binding)
+An OCR-derived exact_quote must state in notes that it is OCR-derived, with the
+engine/language/DPI. Any DATE, NUMBER or NAME extracted by OCR must be
+cross-corroborated before being used as a fact; OCR-garbled fields stay flagged.
+D17 already complies — apply the same discipline to all R3.5 OCR items.
+
+## LANGUAGE — THIRD BREACH (structural fix)
+The final report was English and used the template correctly. The streaming
+narration was again largely Chinese. The rule covers ALL chat output. FIX:
+suppress intermediate narration entirely. Emit ONLY the mandatory template
+report. If a status line is unavoidable, it is English.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+Then execute R3.5a2 ONLY.
+
+## R3.5a2 — SEBON August-2026 AI-order directive
+Target: the official SEBON directive of 2026-08-26 suspending AI-based order
+entry in TMS and directing NEPSE to identify/prevent such orders.
+- Prefer sebon.gov.np primary text (notices/circulars/press-releases sections).
+  A registered candidate exists: sharesansar newsdetail 2026-08-26 [A14] and
+  risingnepaldaily 85495 [A13] — these are SECONDARY; use them only to LOCATE the
+  official document, never as the primary quote.
+- If the official text is retrieved: register a new row, PRIMARY_CONFIRMED,
+  verbatim quote, affects_module=compliance+execution.
+- If not retrievable: PRIMARY_PENDING with attempt evidence (URLs tried, HTTP
+  statuses, gating). That is a PASS. Do NOT fabricate a directive number or date.
+- Also record at the next log touch: this architect self-correction and ruling,
+  the two report-stat misreports, and the third language breach.
+Do NOT touch the register data rows other than the new insertion. No Gate 001.
+Then: push, tick [x] R3.5a2, push, STOP. Mandatory template. English only.
