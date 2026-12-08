@@ -65,6 +65,7 @@ re-verified at R3.4b against the actual commit patches.
 | 16 | d31 `22c7754` | L13 | exact_quote | "illuminating dynamic market" -> "illuminating the dynamic market" | d29 `c464222` (D15/D16 insertion) — caught by the ARCHITECT, not by GLM's read-back (see C1) |
 | 17 | R3.5a1 corrective `3f910aed` | A54 | source_url | URL truncated in emission (dropped the `%E2%80%91cdsc%E2%80%91flagging%E2%80%91mechanism` percent-encoded segment, -48 bytes) -> full URL restored | d-rows push `301d52f3` (the R3.5a1 +2-row insertion) |
 | 18 | R3.5a1 corrective `3f910aed` | L10 | source_url | `https://www.nepjol.info/...` -> `https://nepjol.info/...` (an UNAUTHORISED www. prefix ADDED in emission; the inverse of slip #10) | d-rows push `301d52f3` |
+| 19 | R3.5a2 corrective `a6c6bcbb` | L14 | exact_quote | "NEPSE STOCK EXCHANGE" -> "NEPAL STOCK EXCHANGE" (FIFTH occurrence of the #9/#15 class; introduced on the A59-insertion push) | d-rows push `2e591dd8` (the R3.5a2 +1-row insertion) |
 
 **Pattern (patch-verified):** six consecutive corrective pushes each introduced
 a new slip while fixing the previous one — d17 fixed B32 but broke L33; d18
@@ -80,6 +81,18 @@ emission even under the baseline-diff rule: the sha256 read-back caught both
 on the same day they were introduced, and the corrective `3f910aed` landed
 byte-identical to the locally constructed payload (register = 3ca7cbf6
 baseline + exactly two series-grouped insertions A58/D17).
+
+The R3.5a2 session (2026-12-08) repeated the class THREE more times on
+full-file emission - twice in the spec file and once in the register - all
+caught same-day by the mandatory sha256 read-back at the explicit SHA and
+all fixed same-session (see C13 and the R3.5a2 evidence anchors): the
+register fix `a6c6bcbb` landed byte-identical to the locally constructed
+payload and the field-level diff vs the 3f910aed baseline shows exactly one
+new row (A59) and zero changed rows. Root cause unchanged and now
+architect-confirmed (C9): the failure surface is the EMISSION CHANNEL (the
+push tool's full-content requirement), not the baseline-derived
+construction - every local construction was correct; every slip appeared
+only in the emitted bytes.
 
 ## C. ESCAPED DEFECTS
 
@@ -284,6 +297,75 @@ baseline + exactly two series-grouped insertions A58/D17).
    stable form, or direct a byte-level repair mechanism outside GLM's
    emission channel (e.g., a USER-applied local edit).
 
+9. **ARCHITECT SELF-CORRECTION - VERIFICATION STANDARD REVISED + RULING ON
+   THE TWO DISCLOSED SPEC DEVIATIONS (architect input 2026-12-08, appended
+   verbatim to specs/architect_specs/GATE-000-R3.md; recorded here at the
+   next log touch per the directive).** REVISED STANDARD: (a) CSV
+   registers - field-level identity across all 11 fields remains MANDATORY
+   (this is what caught A54/L10); (b) Markdown prose - require CONTENT
+   IDENTITY MODULO RENDERING-NEUTRAL WHITESPACE (soft line wraps;
+   blank-line conventions around thematic breaks; normalized
+   token-sequence comparison): semantic difference = defect,
+   whitespace-only difference = DISCLOSE, DO NOT CORRECT; (c)
+   byte-identity is a goal for small surgical edits, NOT a gate when the
+   push API forces full-content emission. RULING: the two disclosed spec
+   deviations (the extra blank line before the appended '---' junction;
+   the R3.4b3-box soft wrap) are ACCEPTED as rendering-neutral - NEVER
+   push correctives for them again. This closes entry 8's ARCHITECT
+   OPTIONS question: the stable form is ratified. The R3.5a2 session
+   complied - the spec append and both correctives left both sites
+   untouched and no corrective was pushed for them.
+
+10. **REPORT ACCURACY RULE (binding, extends GENERATED COMMIT TABLES) +
+    the two R3.5a1 report-stat misreports (architect input 2026-12-08).**
+    The R3.5a1 session's COMMITS line misreported two stats: `301d52f3`
+    was +4/-2 (reported +2/-0) and `c866a906` was +3/-3 (reported "1
+    char"); both slips had been disclosed elsewhere, but the COMMITS line
+    is the audit index. RULE: take every stat and SHA in the session
+    report from the API response (get_commit stats / the push response),
+    never from intent or memory. The R3.5a2 session report follows this
+    rule (its stats are get_commit values).
+
+11. **THIRD LANGUAGE BREACH - STRUCTURAL FIX (architect input
+    2026-12-08).** The R3.5a1 session's final report was English and
+    template-correct, but the streaming narration was again largely
+    Chinese (breach history: R3.4a, R3.4b2-FIX, R3.5a1). The ENGLISH-ONLY
+    standing rule covers ALL chat output. FIX (binding): suppress
+    intermediate narration entirely; emit ONLY the mandatory template
+    report; if a status line is unavoidable, it is English. Recorded here
+    per the architect directive.
+
+12. **d87 `439f8d6e` INACCURATE CORRECTIVE MESSAGE (R3.5a1 tick chain;
+    recorded at this log touch per PROJECT_STATE next-steps).** The d87
+    commit message claims to restore the 508/509 line wrap ("so the" ends
+    line 508), but the commit was an EMPTY-DIFF - the blob is unchanged
+    from the c866a906 tick and the R3.4b3-box wrap deviation remains in
+    the file (line 508 ends "so the"). The message, not the file, is
+    wrong; history not rewritten. Per the architect's 2026-12-08 ruling
+    (entry 9) that wrap deviation is ACCEPTED as rendering-neutral and
+    will never be corrected.
+
+13. **R3.5a2 FIRST-ACTION SPEC-APPEND EMISSION INCIDENT (2026-12-08; two
+    slips, both fixed same-session; NO residual deviation).** Appending
+    the architect's 2026-12-08 input (assessment of R3.5a1 + ARCHITECT
+    SELF-CORRECTION + REVISED STANDARD/RULING + REPORT ACCURACY RULE + OCR
+    EVIDENCE RULE + LANGUAGE third-breach fix + R3.5a2 spec) to
+    specs/architect_specs/GATE-000-R3.md took three pushes: `62d0087e`
+    (the append; the sha256 read-back at the explicit SHA caught ONE
+    semantic slip in the re-emitted pre-existing body - the line-180
+    heading gained a stray dot, "execute at R3.4" -> "execute at R.3.4"),
+    corrective `a59a8326` (dot removed; the read-back then caught a SECOND
+    slip introduced by that corrective - a duplicated two-line sentence in
+    the ARCHITECT ASSESSMENT OF R3.4b2 block, "Each of those commits
+    changed / only source_register_part2.csv." twice), corrective
+    `292383ef` (duplicate removed). Final state verified at the explicit
+    SHA: sha256-identical to the locally constructed payload (baseline
+    209ead65 + the verbatim append; 48,918 bytes) and a zero-changed-lines
+    diff vs the baseline (72 lines added, 0 removed/changed). Both
+    architect-ratified rendering-neutral deviations were left untouched
+    (entry 9); no corrective was pushed for them. No history rewrite; all
+    three commits stand as evidence.
+
 ## D. PUSH INTEGRITY
 
 Recorded per the architect's R3.4b directive: during the R3 rounds one
@@ -375,7 +457,7 @@ credentials; the public surface is the fetchFiles family
 (/api/nots/application/fetchFiles?encryptedId=... and
 /api/nots/security/fetchFiles?fileLocation=...); (3) WebFetch of the A56
 URL reached the server but its layer dropped the query string (server
-replied: Required String parameter 'encryptedId' is not present); (4)
+replied: Required String parameter encryptedId is not present); (4)
 web-indexed fetchFiles URLs (both families) were searched; several
 April-2026 official files are indexed (e.g. nabaraj_listing/2026-04-16/
 notice 3_1776336032038.pdf) but NOT the trading-regulation notice; (5)
@@ -405,3 +487,58 @@ The "ZERO build-critical regulatory facts are PRIMARY_CONFIRMED"
 statement REMAINS TRUE: A58 keeps the week/band/CB notice
 PRIMARY_PENDING, and D17's fetched text is a company disclosure, not
 regulatory text.
+
+R3.5a2 evidence anchors (2026-12-08): FIRST-ACTION chain as entry 13
+(final state `292383ef`). SEBON primary retrieval (sandbox curl
+--http1.1 + browser UA): (1) section probes all HTTP 200 -
+https://www.sebon.gov.np/circulars, /notices, /press-releases; the
+circulars listing (page 1) shows "Circular to Nepse (2083/05/09)"
+uploaded 2026-08-25, one of five same-day circulars (also to all stock
+brokers, all merchant bankers, all listed companies, and CDS and
+Clearing Ltd - matching the "broad directives" secondary coverage
+[A13-A17]); the A13/A14 leads were used only to identify the target,
+never quoted; (2) the official PDF fetched
+(uploads/2026/08/25/sRiEGYvrrOxSRsLAgKi8ojGTWVCT15m6EUSKtOyd.pdf; HTTP
+200, 1,556,330 bytes; PDF 1.4, 3 pages, no text layer - pdftotext
+returns 3 bytes); (3) OCR per the OCR EVIDENCE RULE: tesseract 5 with
+nep (tessdata_fast, downloaded from tesseract-ocr/tessdata_fast) + eng
+at 300 DPI (pdftoppm raster; psm 6 + psm 4 cross-checks). Letter
+identity: to Nepal Stock Exchange Ltd, Singha Durbar Plaza, Kathmandu;
+subject निर्देशन सम्बन्धमा; 19 numbered directive points issued under
+धितोपत्र सम्बन्धी ऐन, २०६३ को दफा ८४ को उपदफा (१); point 4 (quoted
+verbatim in row A59) = identify and STOP orders entered into trading
+through AI-based technologies in ALL TMS connected to the trading
+system until alternative arrangements exist, and publish an investor
+notice; the AI-trading-study point (OCR number garbled as २, likely ३)
+= study international practices, Nepal's requirements, NEPSE
+infrastructure and the necessary legal and other arrangements, then
+submit a report. OCR-garbled fields stay flagged (rule-compliant):
+letter number (धि.व.सि.धि.व्य.नि. 2083/84 series, exact number
+garbled), the date field (OCR "2053/04/08" - corroborated as 2083/05/09
+by the listing title and the upload path; secondary coverage A13
+evening 2026-08-25 / A14 2026-08-26; the 2026-08-26 date in the R3.5a2
+spec and A14's URL is the ARTICLE date, not necessarily the letter
+date), and the signatory name (विनयदेव आचार्य, कार्यकारी निर्देशक -
+OCR-read, uncorroborated). Identity cross-corroboration: point 4
+matches A13's wording exactly; points 1 (TMS IT Audit/VAPT), 11 (daily
+15% band / circuit-breaker review) and 19 (T+1/T+2 funds availability)
+internally corroborate the April-2026 package [A58]. Full OCR
+transcript + original PDF retained in session staging (not committed;
+bulk-data ban). REGISTER: +1 series-grouped row (A59 after A58;
+PRIMARY_CONFIRMED, affects_module=compliance+execution); the insertion
+push `2e591dd8` carried one old-row emission slip (L14 NEPAL->NEPSE,
+slip register entry 19) fixed at `a6c6bcbb`, which landed
+byte-identical to the locally constructed payload (sha256 9eb8e5b9...);
+field-level diff vs the 3f910aed baseline = exactly one new row (A59),
+zero changed rows; npt == utc+05:45 holds for all 142 rows; 142 data
+rows = 60 (part 1) + 82 (part 2); parsed status counts:
+PRIMARY_CONFIRMED 4 (D05, D06, D17 - data-source facts - plus A59, the
+FIRST regulatory text to reach PRIMARY_CONFIRMED), SOURCE_CONFIRMED 25,
+SECONDARY_VERIFIED 34, SECONDARY 65, PRIMARY_PENDING 5, CONFLICTED 5,
+UNKNOWN 3, LOCATED 1, ASSUMPTION 0. The "ZERO build-critical regulatory
+facts are PRIMARY_CONFIRMED" sentence remains true for its enumerated
+scope (trading week, price band, circuit breakers, CGT, commission,
+close-out - all still SECONDARY_VERIFIED / PRIMARY_PENDING); A59
+confirms the AI-order prohibition, which the contract already encodes
+as policy (decision-support only, no auto orders, LLM never the
+trader).
