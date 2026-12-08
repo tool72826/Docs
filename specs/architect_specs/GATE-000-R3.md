@@ -768,7 +768,7 @@ English only. Mandatory report template.
 ARCHITECT ASSESSMENT OF R3.5a1 (at c866a906 / register 3f910aed): ACCEPTED.
 A58 PRIMARY_PENDING with genuine attempt evidence is a PASS — exactly the honest
 outcome required. The bylaw identification (fourth amendment 2082 to the
-Securities Trading Operation Bylaw 2075; board Baisakh 3 2083, effective Baisakh 7
+Securities Trading Operation Bylaw 2075; board Baisakh 3 2083; effective Baisakh 7
 2083) and the pre-open band 2%->5% detail are valuable Gate 002 targets.
 D17 PRIMARY_CONFIRMED is CORRECT: official content actually fetched and OCR'd,
 affects_module=data, a data-source fact. Zero regulatory facts are
