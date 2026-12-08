@@ -95,7 +95,7 @@ C-02 commission schedule RESOLVED (accepted in R3); C-03 pre-Apr-2026 circuit br
 | d17 | Docs | `015c8c77e7f2625e333f59b03759ea9bb3ba566005d89867d2da886bfb4df83b` | part2 fix B32 double-space — 2026-12-03T16:37:47Z |
 | d18 | Docs | `86c44f673e85992c1fc3a0a00278dd9e236b305d8ca0e3a01edbf33b8453d568` | part2 fix L33 CSV-quoting — 2026-12-03T17:13:52Z |
 | d19 | Docs | `178f8bd934ff5b1f9027580b35d8c510fa69ac5f70e924c937fedc2fc088973e` | part2 fixes B29/L07/L12/L14 — 2026-12-03T17:20:53Z |
-| d20 | Docs | `ee47db53c7207537d9cdb2ef32202b857d49780bfbd8f6872ed5325fec62817f` | part2 fix L15 URL — 2026-12-03T17:26:36Z |
+| d20 | Docs | `ee47db53c7207537d9cdb2ef32202b857d49780bfbd8f6872ed6325fec62817f` | part2 fix L15 URL — 2026-12-03T17:26:36Z |
 | d21 | Docs | `d3f79d229d915a9495e9fb730885a8e761d4edcdbe5d3644d98067189fd83bed` | part2 fix D07 claim field — 2026-12-03T17:30:43Z |
 | d22 | Docs | `35908c5fffe66b94a5b93ae0fc64aeea9e412f39d3af6ff7bb3ceba239b06edb` | part2 fix A49 year; register complete: 136 rows byte-identical to generator — 2026-12-04T00:22:31Z |
 | d23 | Docs | `7f8bd54b076f1e044edaf32e1a87cb4241b99cf52a802cfaae2d1d78763c0d24` | PROJECT_STATE.md (R3 intake: WAITING_R3_SPEC; R3 fragments preserved; commit table completed to 35908c5f) — 2026-12-04T02:28:22Z |
@@ -122,7 +122,7 @@ C-02 commission schedule RESOLVED (accepted in R3); C-03 pre-Apr-2026 circuit br
 | d42 | Docs | `e16774288ccbbac04413cf8cbf540d5f2eea398df788da7c0631e73a54b79040` | R3.4b — create review/gate-000/verification_log.md (A–E) + append ADR-0009 to decisions/decisions.md (two files) — 2026-12-05T03:01:07Z |
 | d43 | Docs | `1561a78a633201c247d03d8d34399a5e4e2cdd6813e5ea09d45fc83ef887d8a0` | GATE-000-R3 — tick [x] R3.4b (one character; the R3.4 SPLIT block's verbatim copy left untouched) — 2026-12-05T03:07:25Z |
 | d44 | Docs | `dfb00c7dff8e40708d92f92fbf0d07c48ff3c68093ea0429590a95d9e57353ee` | GATE-000-R3 — append architect assessment of R3.4b (ACCEPTED) + NEW CHECKLIST ITEM R3.4b2 + R3.4b2 spec + DRIVE DISPOSITION (architect input, appended verbatim) — 2026-12-05T04:26:06Z |
-| d45 | Docs | `64338ec2069e4ff171ababd0b9b503a40e26db478716b8e0b710929c17bbe39` | GATE-000-R3 append FIX — correct 3 transcription slips introduced into the pre-existing spec body by dfb00c7d — 2026-12-05T04:29:40Z |
+| d45 | Docs | `64338ec2069e4ff171ababd0b9b503a40e26db4787160b8e0b710929c17bbe39` | GATE-000-R3 append FIX — correct 3 transcription slips introduced into the pre-existing spec body by dfb00c7d — 2026-12-05T04:29:40Z |
 | d46 | Docs | `47915d875ebd3f42b7d11c00b25c2063f5b65c513d6ccbd56b1674d8feea04c6` | GATE-000-R3 — apply NEW CHECKLIST ITEM R3.4b2 (box inserted after R3.4b, before R3.4c; single line added) — 2026-12-05T04:33:17Z |
 | d47 | Docs | `2a9ec4a87acf8cb22d29f0e6affbde7a11ea35c6e5e59bf91f8529b9ee6cb3a6` | R3.4b2 register L06 claim fix attempt — L14 exact_quote corrupted in the push; verification_log §C2 claimed in the message but omitted (§C3 integrity incident; corrected facts recorded at d51) — 2026-12-05T16:44:43Z |
 | d48 | Docs | `6fa47c260463ba8f5fc649ac3f97ec3b0a1ef1169835ba79b9252c9b2900fe89` | R3.4b2 corrective — L14 exact_quote second attempt (landed NEPSE, not the 43ac3a5 NEPAL wording); §C2 log again claimed in the message but omitted (§C3 integrity incident) — 2026-12-05T16:52:37Z |
