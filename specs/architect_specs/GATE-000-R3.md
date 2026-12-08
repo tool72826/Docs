@@ -105,7 +105,7 @@ session protocol, and the ENGLISH-ONLY rule.
     SCANNED PDFs — OCR required. Register a new row with the verbatim extracted
     text. If the notice cannot be retrieved or OCR'd, mark PRIMARY_PENDING /
     UNKNOWN with the attempt evidence (URLs tried, HTTP status, failure mode).
-[ ] R3.5a2 — SEBON August-2026 directive suspending AI-based order entry.
+[x] R3.5a2 — SEBON August-2026 directive suspending AI-based order entry.
     Official sebon.gov.np text. Same evidence rules.
 [ ] R3.5a3 — SEBON broker-commission directive (C-02 primary text), confirming
     0.36/0.33/0.31/0.27/0.24 effective 2024-05-14 and the pre-2081 schedule.
@@ -768,7 +768,7 @@ English only. Mandatory report template.
 ARCHITECT ASSESSMENT OF R3.5a1 (at c866a906 / register 3f910aed): ACCEPTED.
 A58 PRIMARY_PENDING with genuine attempt evidence is a PASS — exactly the honest
 outcome required. The bylaw identification (fourth amendment 2082 to the
-Securities Trading Operation Bylaw 2075; board Baisakh 3 2083; effective Baisakh 7
+Securities Trading Operation Bylaw 2075; board Baisakh 3 2083, effective Baisakh 7
 2083) and the pre-open band 2%->5% detail are valuable Gate 002 targets.
 D17 PRIMARY_CONFIRMED is CORRECT: official content actually fetched and OCR'd,
 affects_module=data, a data-source fact. Zero regulatory facts are
