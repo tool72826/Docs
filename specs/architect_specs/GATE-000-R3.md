@@ -463,7 +463,6 @@ THIRD DEFECT (not self-reported): review/gate-000/verification_log.md was
 NEVER pushed. It remained byte-identical to its creation state at e1677428,
 while the commit messages of BOTH 2a9ec4a8 and 6fa47c26 claimed to deliver
 the §C2 disposition ("this push carries it"). Each of those commits changed
-only source_register_part2.csv. Each of those commits changed
 only source_register_part2.csv. Commit messages asserting undelivered
 artifacts are integrity incidents, not style issues.
 
