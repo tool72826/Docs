@@ -107,6 +107,7 @@ session protocol, and the ENGLISH-ONLY rule.
     UNKNOWN with the attempt evidence (URLs tried, HTTP status, failure mode).
 [x] R3.5a2 — SEBON August-2026 directive suspending AI-based order entry.
     Official sebon.gov.np text. Same evidence rules.
+[ ] R3.5-STRUCT — Emission-surface reduction (kills the drift classes at source).
 [ ] R3.5a3 — SEBON broker-commission directive (C-02 primary text), confirming
     0.36/0.33/0.31/0.27/0.24 effective 2024-05-14 and the pre-2081 schedule.
 [ ] R3.5a4 — CDSC close-out bylaw (C-07 primary text), confirming the 20%
@@ -634,7 +635,7 @@ R3.4c text and every accumulated R3.4c SCOPE ADDITION between them:
        "Drive plugin still 403" -> Drive connectivity confirmed by USER; write
        path untested; DVC deferred to Gate 002 by gate discipline. Add a one-line
        note that the VERIFICATION RULE REFINEMENT supersedes the earlier
-       refs-endpoint guidance.
+       refs-endpoint guidance in the original VERIFICATION RULE block.
 
 Do NOT touch PROJECT_STATE.md in R3.4c1/c2 beyond what R3.4a already set; its
 commit-table backfill is ordinary memory hygiene at session start.
@@ -768,7 +769,7 @@ English only. Mandatory report template.
 ARCHITECT ASSESSMENT OF R3.5a1 (at c866a906 / register 3f910aed): ACCEPTED.
 A58 PRIMARY_PENDING with genuine attempt evidence is a PASS — exactly the honest
 outcome required. The bylaw identification (fourth amendment 2082 to the
-Securities Trading Operation Bylaw 2075; board Baisakh 3 2083; effective Baisakh 7
+Securities Trading Bylaw 2075; board Baisakh 3 2083; effective Baisakh 7
 2083) and the pre-open band 2%->5% detail are valuable Gate 002 targets.
 D17 PRIMARY_CONFIRMED is CORRECT: official content actually fetched and OCR'd,
 affects_module=data, a data-source fact. Zero regulatory facts are
@@ -834,3 +835,40 @@ entry in TMS and directing NEPSE to identify/prevent such orders.
   the two report-stat misreports, and the third language breach.
 Do NOT touch the register data rows other than the new insertion. No Gate 001.
 Then: push, tick [x] R3.5a2, push, STOP. Mandatory template. English only.
+
+---
+
+## NEW CHECKLIST ITEM R3.5-STRUCT (architect, binding)
+INSERT immediately AFTER the ticked R3.5a2 box and BEFORE R3.5a3, so the
+first-unchecked rule selects it next:
+
+[ ] R3.5-STRUCT — Emission-surface reduction (kills the drift classes at source).
+
+RATIONALE (architect's own design error): drift probability scales with emission
+size times high-entropy content. The single 780-line spec file and the SHA-laden
+PROJECT_STATE.md are re-emitted in full on every touch. That, not carelessness,
+produced 20 slips this session and the recurring L14 / junction / wrap / semicolon
+grazes. Shrink both surfaces.
+
+SPEC:
+1. CREATE specs/architect_specs/CHECKLIST.md — the live checklist ONLY (the boxes
+   R3.1 .. R3.6 with their current tick states, copied byte-for-byte from the
+   checklist region of GATE-000-R3.md). ~25 lines. All future ticks edit THIS
+   file only. Add a one-line header pointing to GATE-000-R3.md for the spec text.
+2. FREEZE the checklist region of GATE-000-R3.md: replace the live boxes with a
+   single pointer line to CHECKLIST.md. Do NOT alter any architect-quoted block.
+   The R3.5 SPLIT verbatim copy stays as evidence.
+3. CREATE review/gate-000/commit_ledger.csv — GENERATED from the list_commits API,
+   one row per commit: label,repo,sha,committed_at_utc,summary. Never type a SHA.
+   Validate every SHA resolves BEFORE the push.
+4. STRIP the commit table from PROJECT_STATE.md; replace with a pointer to
+   commit_ledger.csv plus the row count. PROJECT_STATE.md must contain NO 40-hex
+   SHA strings after this item. Mirror to Stonk/PROJECT_MEMORY.md.
+5. ASSESSMENT APPENDS: from now on each architect assessment goes into a NEW file
+   specs/architect_specs/assessments/<item>.md, and GATE-000-R3.md gains only a
+   one-line index entry. Never re-emit the full spec to append.
+6. Record the restructuring and its rationale in verification_log.md.
+
+VERIFY: CHECKLIST.md tick states match the pre-split states exactly; no
+architect-quoted text altered; commit_ledger.csv every SHA resolves; PROJECT_STATE
+contains zero 40-hex strings; mirror byte-copy confirmed by full patch.
