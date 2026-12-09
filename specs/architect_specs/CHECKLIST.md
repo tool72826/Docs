@@ -1,0 +1,106 @@
+# R3 live checklist — tick states only; spec text, architect blocks and history: see GATE-000-R3.md. All ticks are edited in this file only (R3.5-STRUCT item 1).
+
+[x] R3.1 ShareHub. Append rows D14+ to source_register_part2.csv (REPO ROOT,
+not research/) AND add a ShareHub section to research/data_source_inventory.md.
+Bases: https://live.nepsesharehub.com/v1 (alias
+https://sharehubnepal.com/live/api/v1); https://sharehubnepal.com/live/api/v2;
+https://sharehubnepal.com/data/api/v1; https://sharehubnepal.com/account/api/v1
+Endpoints: /daily-graph/candle-chart/history;
+/price-history/graph/candle/{symbol}?time=1W|1M|3M|6M|1Y|5Y|ALL;
+/floorsheet/bulk-transactions; /dividend; /security/mini-screener;
+/fundamental/values/{symbol}; /nepselive/market-status;
+/nepselive/home-page-data; /announcement; /khula-manch/post;
+/sector/instruments; /candle-chart/list
+auth: none. source_type=user_provided_inventory (USER endpoint file 2026-06-30).
+status LOCATED; audit PENDING Gate 002. ROLE: primary daily SPINE.
+MANDATORY CAVEATS in both files: isAdjust NON-FUNCTIONAL -> prices UNADJUSTED;
+time=ALL returns MONTHLY bars (stocks to 2012, index to 1997), time=5Y is max
+DAILY (~1156 bars); stock intraday time = unix MILLISECONDS, index ticks = unix
+SECONDS; mini-screener = 918 securities incl. promoter -> snapshot daily as
+point-in-time, never overwrite.
+
+[x] R3.2 viking303. Append rows D15+ (next free IDs) to source_register_part2.csv
+AND add to research/data_source_inventory.md.
+Kaggle https://www.kaggle.com/datasets/viking303/nepse-historical-floorsheet :
+2014-05-05..2026-04-21, 5.74 GB, 2678 daily CSVs by year,
+YYYY_MM_DD_floorsheet.csv, LICENSE CC0, source merolagani.com. Columns: #,
+Transact. No., Symbol, Buyer, Seller, Quantity, Rate, Amount, Page, Date.
+Broker numbers 1-101. ROLE: historical floorsheet BACKFILL.
+GitHub https://github.com/viking303/nepse-data :
+daily_price_data/data_YYYY-MM-DD_todays_price.csv +
+nepse_daily_floorsheet/floorsheet_YYYY-MM-DD.csv; weekdays ~15:15 NPT via
+Actions; source merolagani. ROLE: ongoing DAILY floorsheet + prices.
+MANDATORY CAVEATS: price schema CHANGED 2026-07-23 (A <=2026-07-22: Date,#,
+Symbol,LTP,%Change,High,Low,Open,Qty,Turnover; B >=2026-07-23 adds Conf,Close,
+VWAP,Prev Close,Trans,Diff,Range,120/180-day MA,52wk H/L) - handle both;
+Kaggle floorsheet has NO time-of-day (daily grain only) - intraday timing from
+ShareHub/NEPSE only; VERIFY whether "Transact. No." == NEPSE "contractId" for
+cross-source dedup, else define a composite key; merolagani provenance ->
+completeness audit vs official at Gate 002.
+
+[x] R3.3 Tag audit. PRIMARY_CONFIRMED = official NEPSE/SEBON/IRD/MoF/NRB/CDSC
+text ACTUALLY FETCHED and quoted. Add SOURCE_CONFIRMED = repo/platform/paper
+page directly read, first-party for its OWN content only. Re-tag affected rows
+(D01,D03,D07,D08,L04-L29 and any similar). Republish counts in
+research/verified_facts.md and PROJECT_STATE.md. State plainly: ZERO
+build-critical regulatory facts are PRIMARY_CONFIRMED (week/band/CB/CGT/
+commission/close-out all remain SECONDARY_VERIFIED).
+
+[x] R3.4a — PROJECT_STATE.md rewrite + Stonk mirror. (a) Correct row/tag counts
+everywhere after R3.3.
+[x] R3.4b — review/gate-000/verification_log.md + ADR-0009.
+(b) Create review/gate-000/verification_log.md: read-back method, slips found
+and fixed across d13-d22, raw-URL verification procedure.
+(c) Add ADR-0009 to decisions/decisions.md recording R2/R3, this durable-spec
+session protocol, and the ENGLISH-ONLY rule.
+[x] R3.4b2 — Register integrity sweep + L06 fix + generator-provenance resolution.
+[x] R3.4b3 — NPT timezone repair (76 generator-origin rows, part 2 only).
+[x] R3.4c1 — Hygiene + taxonomy + log corrections (4 files):
+    1. research/data_source_inventory.md: intro must cite BOTH source_register.csv
+       and source_register_part2.csv; "Last updated" line must reflect the latest
+       completed item; refresh the stale "Known data risks (updated 2026-12-03)"
+       header.
+    2. source_register.csv: correct the stale part-1 preamble ("136 rows" wording)
+       to the true 60 part-1 / 79 part-2 / 139 total. DATA ROWS UNTOUCHED —
+       preamble comment lines only, baseline-derived.
+    3. research/verified_facts.md: formalise LOCATED as the 9th status — "source
+       registered (URL or user-provided inventory known), content NOT yet fetched
+       or audited by GLM; the non-authority counterpart to PRIMARY_PENDING."
+       D14 stays LOCATED. Do not re-tag any row. Do not change the counts.
+    4. review/gate-000/verification_log.md: corrections (a) and (b) above.
+
+[x] R3.4c2 — RESEARCH_LOCK.md + spec corrections (2 files):
+    1. RESEARCH_LOCK.md: update to the current verdict and outstanding items
+       (R3.1-R3.4c1 done; R3.5a/b/c and R3.6 outstanding; zero build-critical
+       regulatory facts PRIMARY_CONFIRMED; do-not-build list intact).
+    2. specs/architect_specs/GATE-000-R3.md: correct the stale END CONDITION line
+       "Drive plugin still 403" -> Drive connectivity confirmed by USER; write
+       path untested; DVC deferred to Gate 002 by gate discipline. Add a one-line
+       note that the VERIFICATION RULE REFINEMENT supersedes the earlier
+       refs-endpoint guidance.
+
+[x] R3.5a1 — NEPSE April-2026 trading-regulation notice (week / ±15% band /
+    5%-8% circuit breakers). Source: the A56 notice endpoint
+    (nepalstock.com/api/nots/application/fetchFiles?encryptedId=...). Notices are
+    SCANNED PDFs — OCR required. Register a new row with the verbatim extracted
+    text. If the notice cannot be retrieved or OCR'd, mark PRIMARY_PENDING /
+    UNKNOWN with the attempt evidence (URLs tried, HTTP status, failure mode).
+[x] R3.5a2 — SEBON August-2026 directive suspending AI-based order entry.
+    Official sebon.gov.np text. Same evidence rules.
+[ ] R3.5-STRUCT — Emission-surface reduction (kills the drift classes at source).
+[ ] R3.5a3 — SEBON broker-commission directive (C-02 primary text), confirming
+    0.36/0.33/0.31/0.27/0.24 effective 2024-05-14 and the pre-2081 schedule.
+[ ] R3.5a4 — CDSC close-out bylaw (C-07 primary text), confirming the 20%
+    penalty and the EDIS deadline.
+
+[ ] R3.5b CGT primary. Retrieve IRD FY2083/84 PDF (B25) + Nepal Gazette text.
+Settle Asoj 5 vs Bhadra 31, 2083 AND the 2026-09-22 source showing 10%/7.5% on
+the same date window 3 claims 5%/3.75%. Update research/conflicts.md C-01.
+
+[ ] R3.5c Corporate-action adjustment formula + ex-date rule (A.10/A31 UNKNOWN).
+Retrieve NEPSE's official methodology. State the formula explicitly or mark
+UNKNOWN with a concrete fetch plan. NO implementation.
+
+[ ] R3.6 RECORD ONLY, do not resolve: universe-size discrepancy 362 (NepView
+D09) vs 918 (ShareHub mini-screener) vs ~272 listed equities -> Gate 002 audit
+item. L02 Nepal provenance was inferred, not confirmed -> verify or downgrade.
