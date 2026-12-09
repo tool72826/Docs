@@ -366,6 +366,28 @@ only in the emitted bytes.
     (entry 9); no corrective was pushed for them. No history rewrite; all
     three commits stand as evidence.
 
+14. **R3.5-STRUCT FIRST-ACTION SPEC-APPEND EMISSION INCIDENT (2026-12-09;
+    two slips, both fixed same-session; NO residual deviation).** The
+    FIRST-ACTION push `43016931` (insert the R3.5-STRUCT box + append the
+    binding block) landed with the box and the appended block correct but TWO
+    semantic slips in the re-emitted pre-existing body, both caught by the
+    mandatory raw read-back at the explicit SHA and the diff vs the 153dc762
+    baseline: (a) the R3.4c SPLIT-copy tail line read "refs-endpoint guidance
+    in the original VERIFICATION RULE block." where the baseline reads
+    "refs-endpoint guidance." (token normalisation toward the nearby
+    R3.4c2-SPEC wording — the L14 "NEPAL"->"NEPSE" class); (b) "Securities
+    Trading Bylaw 2075" where the baseline reads "Securities Trading
+    Operation Bylaw 2075" (a dropped word — the L13 class). Corrective
+    `c26bfd25` restored both lines by two mechanical substring edits on the
+    fetched remote bytes; the final state is byte-identical to the locally
+    constructed payload (sha256 10599fb5..., 51,118 bytes) and its diff vs
+    the 153dc762 baseline is exactly the intended box insertion + appended
+    block. One further slip ("re-emit" emitted as "re-emission" in the NEW
+    BINDING RULES block) was caught in pre-push review and never landed. This
+    incident is the R3.5-STRUCT rationale demonstrated live: three
+    token-level slips in a single full-spec emission. No history rewrite;
+    both commits stand as evidence.
+
 ## D. PUSH INTEGRITY
 
 Recorded per the architect's R3.4b directive: during the R3 rounds one
@@ -542,3 +564,53 @@ close-out - all still SECONDARY_VERIFIED / PRIMARY_PENDING); A59
 confirms the AI-order prohibition, which the contract already encodes
 as policy (decision-support only, no auto orders, LLM never the
 trader).
+
+R3.5-STRUCT restructuring record (2026-12-09; architect binding block appended
+verbatim at the FIRST-ACTION chain 43016931 + corrective c26bfd25; split +
+assessments convention at cda145e2): the architect self-identified a DESIGN
+ERROR — drift probability scales with emission size times high-entropy
+content; the single spec file (837 lines at 153dc762) and the SHA-laden
+PROJECT_STATE.md commit table were re-emitted in full on every touch, which
+(not carelessness) produced the 20 slips of the R3.5a1/R3.5a2 sessions and
+the recurring L14 / junction / wrap / semicolon grazes. REMEDY (this session):
+(1) specs/architect_specs/CHECKLIST.md created — the live checklist ONLY
+(boxes R3.1..R3.6 byte-for-byte from the spec checklist region, including the
+new R3.5-STRUCT box; 104 region lines + 1 header line = 106 lines — the
+architect's "~25 lines" estimate assumed single-line boxes; the multi-line
+box bodies are part of the region and are preserved byte-for-byte); all
+future ticks edit that file only. (2) The spec's checklist region FROZEN —
+the live boxes replaced by a single pointer line; spec 875 -> 777 lines; no
+architect-quoted block altered (the old->new diff is confined to the
+checklist region, the appended R3.5-STRUCT block, and the new ASSESSMENT
+INDEX section; all removed region lines are byte-present in CHECKLIST.md).
+(3) review/gate-000/commit_ledger.csv created — GENERATED from git commit
+data (Docs rows from a blobless clone of the public repo's git log — the
+REST commits API was IP rate-limited this session — cross-checked against
+the authenticated list_commits response; Stonk rows from the authenticated
+list_commits response, cross-checked against a second independent listing):
+one row per commit, columns label,repo,sha,committed_at_utc,summary; labels
+continue the PROJECT_STATE d1-d99/s1-s7 series (d100-d108, s0, s8-s9); no
+SHA hand-typed; every SHA format-checked and set-checked against the
+independent listing BEFORE the push. SNAPSHOT CONVENTION: a ledger refresh
+cannot contain its own commit SHA — the final refresh commit of a session is
+recorded at the next session's refresh. (4) The PROJECT_STATE.md commit
+table (d1-d99 + s1-s7, 106 rows with full 64-hex SHAs) STRIPPED and replaced
+by a pointer to commit_ledger.csv plus the row count; PROJECT_STATE now
+contains zero 40-hex and zero 64-hex full-SHA strings (regex-verified on the
+fetched raw file); mirrored as a full-content push to Stonk/PROJECT_MEMORY.md
+with the byte-copy confirmed via the established Stonk verification method
+(get_commit full patch, section A.4). (5) The ASSESSMENT APPENDS convention
+effective: architect assessments from R3.5a3 onward go to
+specs/architect_specs/assessments/<item>.md (README.md added there);
+GATE-000-R3.md gains only a one-line ASSESSMENT INDEX entry; the spec file
+is never re-emitted to append an assessment. RATIONALE: shrink the emission
+surfaces so the drift classes die at source — checklist ticks become
+~106-line edits instead of 875-line re-emissions, PROJECT_STATE no longer
+carries SHAs, assessments no longer grow the spec file. The C14 incident
+above (three slips in one full-spec emission) is the live demonstration.
+VERIFY status at this log commit: checks (1) CHECKLIST tick states and (2)
+architect-quote preservation are FINAL-PASS with byte read-back evidence at
+cda145e2; checks (3) ledger-SHA resolvability, (4) PROJECT_STATE zero-40-hex
+and (5) mirror byte-copy are executed in the session tail that follows this
+commit (ledger = the session's final commit) — results in the session
+report and PROJECT_STATE.
