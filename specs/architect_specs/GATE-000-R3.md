@@ -635,7 +635,7 @@ R3.4c text and every accumulated R3.4c SCOPE ADDITION between them:
        "Drive plugin still 403" -> Drive connectivity confirmed by USER; write
        path untested; DVC deferred to Gate 002 by gate discipline. Add a one-line
        note that the VERIFICATION RULE REFINEMENT supersedes the earlier
-       refs-endpoint guidance in the original VERIFICATION RULE block.
+       refs-endpoint guidance.
 
 Do NOT touch PROJECT_STATE.md in R3.4c1/c2 beyond what R3.4a already set; its
 commit-table backfill is ordinary memory hygiene at session start.
@@ -769,7 +769,7 @@ English only. Mandatory report template.
 ARCHITECT ASSESSMENT OF R3.5a1 (at c866a906 / register 3f910aed): ACCEPTED.
 A58 PRIMARY_PENDING with genuine attempt evidence is a PASS — exactly the honest
 outcome required. The bylaw identification (fourth amendment 2082 to the
-Securities Trading Bylaw 2075; board Baisakh 3 2083; effective Baisakh 7
+Securities Trading Operation Bylaw 2075; board Baisakh 3 2083; effective Baisakh 7
 2083) and the pre-open band 2%->5% detail are valuable Gate 002 targets.
 D17 PRIMARY_CONFIRMED is CORRECT: official content actually fetched and OCR'd,
 affects_module=data, a data-source fact. Zero regulatory facts are
