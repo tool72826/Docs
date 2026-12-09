@@ -4,8 +4,8 @@ Created at R3.4b per the architect spec (block appended at 397ae1a). This log
 records the verification method used across the R2/R3 documentation rounds,
 every transcription slip found in the source registers (patch-verified wrong ->
 right), the defects that escaped read-back, the push-integrity incident, and
-the caching rules. Every slip entry below was re-verified at R3.4b against the
-ACTUAL commit patches (https://github.com/tool72826/Docs/commit/<sha>.patch),
+the caching rules. Every slip entry below was re-verified at R3.4b against
+the ACTUAL commit patches (https://github.com/tool72826/Docs/commit/<sha>.patch),
 not copied from memory or commit messages.
 
 ## A. METHOD
@@ -433,7 +433,7 @@ SHA and byte-compared against the local payload; parent `6fa47c26`);
 register-fix commit `54a012a8` (read back at the explicit SHA: sha256
 `11a40fa1...` == the baseline-43ac3a5-with-one-replacement payload; field
 diff vs 43ac3a5 = L06.claim only; L14.exact_quote byte-identical to the
-baseline; part-2 NPT violators = 76, part-1 = 0; parent `956000f0`).
+baseline; part-2 NPT violators = 76, part-1 = 0).
 Integrity-incident evidence: the 2a9ec4a8 and 6fa47c26 .patch artifacts
 (each changed only source_register_part2.csv) and the refs comparison for
 this log (unchanged from `e1677428` through `54a012a8`).
@@ -516,8 +516,8 @@ R3.5a2 evidence anchors (2026-12-08): FIRST-ACTION chain as entry 13
 https://www.sebon.gov.np/circulars, /notices, /press-releases; the
 circulars listing (page 1) shows "Circular to Nepse (2083/05/09)"
 uploaded 2026-08-25, one of five same-day circulars (also to all stock
-brokers, all merchant bankers, all listed companies, and CDS and
-Clearing Ltd - matching the "broad directives" secondary coverage
+brokers, all merchant bankers, all listed companies, and CDS and Clearing
+Ltd - matching the "broad directives" secondary coverage
 [A13-A17]); the A13/A14 leads were used only to identify the target,
 never quoted; (2) the official PDF fetched
 (uploads/2026/08/25/sRiEGYvrrOxSRsLAgKi8ojGTWVCT15m6EUSKtOyd.pdf; HTTP
@@ -574,8 +574,8 @@ PROJECT_STATE.md commit table were re-emitted in full on every touch, which
 (not carelessness) produced the 20 slips of the R3.5a1/R3.5a2 sessions and
 the recurring L14 / junction / wrap / semicolon grazes. REMEDY (this session):
 (1) specs/architect_specs/CHECKLIST.md created — the live checklist ONLY
-(boxes R3.1..R3.6 byte-for-byte from the spec checklist region, including the
-new R3.5-STRUCT box; 104 region lines + 1 header line = 106 lines — the
+(boxes R3.1..R3.6 byte-for-byte from the spec checklist region, including
+the new R3.5-STRUCT box; 104 region lines + 1 header line = 106 lines — the
 architect's "~25 lines" estimate assumed single-line boxes; the multi-line
 box bodies are part of the region and are preserved byte-for-byte); all
 future ticks edit that file only. (2) The spec's checklist region FROZEN —
@@ -614,3 +614,118 @@ cda145e2; checks (3) ledger-SHA resolvability, (4) PROJECT_STATE zero-40-hex
 and (5) mirror byte-copy are executed in the session tail that follows this
 commit (ledger = the session's final commit) — results in the session
 report and PROJECT_STATE.
+
+15. **LEDGER SHORT-SHA CONVERSION + R3.5a3 REGISTER EMISSION-SLIP CHAIN (2026-12-09; architect LEDGER RIDER disposition).**
+(a) The three-corrective incident: the R3.5-STRUCT ledger (created at
+8ccd8bc1, 117 rows) required three same-session correctives — 1930aad
+(three emission slips in the emitted rows: a SHA hex-digit substitution in
+d32, an inserted SHA digit in d79, a lowercased summary in d82), d6e1624
+(a hyphen emitted for the space in the d61 summary), 87a8b17 (two further
+SHA emission slips in rows d77/d79) — each caught by the read-back against
+the git log, each corrective being a full 117-row re-emission that itself
+introduced the next slips: the R3.4c2 whack-a-mole physics, now on a
+high-hex CSV. (b) The rider's remedy, executed this session:
+commit_ledger.csv REGENERATED with 12-CHARACTER short SHAs (Docs rows from
+the local clone's git log, every prefix validated via git rev-parse
+--verify <12hex>^{commit}; Stonk rows from the authenticated
+list_commits response, every prefix validated against the returned full
+object IDs), one push. PREMISE NOTE: the rider describes the prior ledger
+as "40-hex"; the actual stored width was 64-hex (the repos use the
+SHA-256 object format — the same property that breaks the
+get_file_contents blob validation); the 12-char conversion applies as
+instructed. STANDING RULE (rider): transport cosmetics — whitespace,
+wraps, hex-length — are settled; only a SEMANTIC defect (altered quote,
+URL, number, date, or an unresolved SHA) warrants a corrective.
+(c) The R3.5a3 register chain (same physics on the 73KB register; every
+deviation below was caught by the mandatory field-level read-back diff vs
+the 9715b7b baseline): the A60/A61 insertion push f6b3b6ff carried one
+altered-quote slip (D17.exact_quote — a virama emitted inside the final
+word of the Nepali phrase; semantic class; corrected at ee06ca9b);
+ee06ca9b introduced two more altered-quote slips (L14.exact_quote
+"NEPAL" -> "NEPSE" — the FOURTH recurrence of the L14 token-normalisation
+class (slip register #9, #15, then 2a9ec4a8, then 6fa47c26, now this) —
+and L16.exact_quote "GARCH (1, 1)" -> "GARCH (1,1)"; semantic class;
+corrected at 1e09324c); 1e09324c introduced two GLM-prose notes-field
+deviations (L25.notes "First-party paper page directly read" emitted as
+"First-party repo/platform page directly read" — boilerplate
+contamination from adjacent repo-type rows; L31.notes "not modelled"
+emitted as "not model modelled" — duplicated-word stutter). Per the
+rider's standing rule the L25/L31 deviations are DISCLOSED, NOT
+CORRECTED: neither is an altered quote/URL/number/date/SHA, the rows'
+source_type/status fields are correct, and each full re-emission of the
+84-row register carries fresh slip opportunities — a fourth pass would
+likely trade two disclosed prose deviations for two fresh undisclosed
+ones (the demonstrated per-pass slip count: 1, 2, 2). Mechanical
+restoration of both notes fields queued for the next register touch
+(baseline-derived substring edits). POST-1e09324c STATE: field-level
+diff vs the 9715b7b baseline = exactly the two intended insertions
+(A60, A61 — byte-identical to the locally constructed payload) plus the
+two disclosed L25/L31 notes deviations; every exact_quote, source_url,
+number, date and status in all 84 rows byte-identical to
+baseline+insertions. (d) Rendering-neutral deviations disclosed, no
+corrective per the REVISED STANDARD: the conflicts.md push (f6b3b6ff)
+joins the C-07 "power-of-/attorney" line-wrap without the space
+("power-of-attorney" — rendered form identical); the spec ASSESSMENT
+INDEX push (9715b7bb) re-wraps one line pair inside the R3.4b2 NEW
+BINDING RULES block ("constructed from / the last verified" ->
+"constructed from the / last verified" — token sequence identical, spec
+778 = 777+1 lines, byte count unchanged).
+
+R3.5a3 evidence anchors (2026-12-09): TARGET = the C-02 commission
+primary text (architect R3.5a3 spec, verbatim in
+specs/architect_specs/assessments/R3.5a3.md). OUTCOME: two official
+texts fetched and registered (A60, A61 — PRIMARY_CONFIRMED, both
+affects_module=costs); the gazette-level instrument (the amendment to
+Schedule 14, presumably the Sixth Amendment Regulation 2081) left
+unretrieved with attempt evidence in the A60 notes. (1) A60 = SEBON
+Annual Report FY 2080/81 (Securities Act 2063 s.26 publication), located
+via the architect lead on the sebon.gov.np/annual-report listing (entry
+dated 2025-06-03), fetched (HTTP 200, 26,773,499 bytes; PDF 1.7, 114
+pages, A4, no text layer — scanned, iLovePDF producer) and OCR'd per the
+OCR EVIDENCE RULE (tesseract 5, nep tessdata_fast + eng @300 DPI, psm 6
+over all 114 pages + psm 4 cross-checks on pp. 6/56/65; the
+'अनुसूची १४' digits re-verified on a binarized 2x crop of p.65).
+Section 4.1.3 (p.65) verbatim in A60.exact_quote: the Board amended
+Schedule 14 of the Broker/Dealer Regulation 2064, cut the equity
+brokerage service fee 10 percent, and established ०.३६/०.३३/०.३१/०.२७/०.२४
+(OCR-read; independently confirmed by the C-02 SECONDARY_VERIFIED rows —
+B24 full table, A45 Nabil rate card, A46 Crystal, B31 nepsense, B04 ICE —
+exact match); foreword (p.6, psm6==psm4) confirms the 10-percent cut.
+RESIDUAL (flagged per the OCR-date rule): the p.56 summary bullet reads
+the fee revision effective from BS 2081.01.23 (Baisakh 23, 2081 =
+2024-05-05, the board-decision Sunday per A47) while the secondary
+consensus is Jestha 1, 2081 (2024-05-14; A47/A48/B24/B31) and section
+4.1.3 itself carries no date; some secondary reports give exact
+10%-reduced values 0.333/0.306/0.243 where the AR prints rounded
+०.३३/०.३१/०.२४. (2) A61 = the Broker/Dealer Regulation 2064
+fifth-amendment consolidated text (sebon.gov.np/regulations, listing
+date 2022-09-14, upload path 2022/09/23), fetched (HTTP 200, 843,987
+bytes; PDF 1.5, 34 pages; text layer present in Preeti legacy font
+encoding). Schedule 14 (p.31, related to rule 32(1)) carries the
+PRE-2081 equity schedule ०.४०/०.३७/०.३४/०.३०/०.२७ + the minimum broker
+service fee Rs 10 (item 4) + the bond schedule (item 2:
+०.१०/०.०५/०.०२) + the 0.6-percent-of-annual-commission regulation fee
+(item 5); the schedule footnote states the rates were set by the Fourth
+Amendment Regulation 2079. Values decoded from the typed Preeti text
+layer (standard glyph mapping; rendered page also OCR'd for the
+Unicode quote — tesseract nep+eng, psm 6 — with its digit garbles
+resolved by the text layer), matching B24's earlier-rate table
+exactly — independent confirmation per the R3.5a3 percentage rule. This
+is the latest pre-2081 version posted on sebon.gov.np — the Jestha-2081
+amendment itself is NOT posted there. (3) Attempt evidence for the
+unretrieved gazette instrument: sebon.gov.np/circulars (all 3 pages,
+listing complete 2018-2026 — no commission circular), /notices
+(procurement only), /press-releases (3 pages; listing gap 2024-11-22 ->
+2024-01-05; no May-2024 commission release), /guidelines (11 entries),
+/bylaws, /compiled-laws, /news checked; nepalrajpatra.gov.np
+unreachable from the sandbox (HTTP 000 connection failure — the C-01
+failure mode); Wayback CDX shows zero sebon.gov.np snapshots
+2024-05..2024-08; NEPSE notice APIs 401-gated per D17; Google/site
+searches located no directive PDF. Gate 002 queue: the gazette
+amendment text for the exact legal effective date and exact tier
+decimals. (4) research/conflicts.md C-02 updated with the primary-text
+outcome block (one bullet inserted after the cost-model impact line).
+REGISTER: 144 data rows = 60 (part 1) + 84 (part 2); A60/A61
+series-grouped after A59; the C-02 SECONDARY_VERIFIED rows untouched.
+Full OCR transcripts + both original PDFs retained in session staging
+(not committed; bulk-data ban).
