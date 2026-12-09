@@ -88,7 +88,7 @@ session protocol, and the ENGLISH-ONLY rule.
 [x] R3.5a2 — SEBON August-2026 directive suspending AI-based order entry.
     Official sebon.gov.np text. Same evidence rules.
 [x] R3.5-STRUCT — Emission-surface reduction (kills the drift classes at source).
-[ ] R3.5a3 — SEBON broker-commission directive (C-02 primary text), confirming
+[x] R3.5a3 — SEBON broker-commission directive (C-02 primary text), confirming
     0.36/0.33/0.31/0.27/0.24 effective 2024-05-14 and the pre-2081 schedule.
 [ ] R3.5a4 — CDSC close-out bylaw (C-07 primary text), confirming the 20%
     penalty and the EDIS deadline.
