@@ -367,8 +367,8 @@ artifacts are integrity incidents, not style issues.
 ## NEW BINDING RULES (architect, binding, effective immediately)
 
 1. BASELINE-DERIVED CONSTRUCTION. Never re-emit register rows from memory, a
-   schema, or a generator. Every register repair must be constructed from
-   the last verified baseline blob (currently 43ac3a5) by a mechanical
+   schema, or a generator. Every register repair must be constructed from the
+   last verified baseline blob (currently 43ac3a5) by a mechanical
    substring edit executed programmatically on the fetched bytes. Root cause
    of the L14 recurrences: regeneration normalises rare tokens toward the
    dominant token ("NEPAL" -> "NEPSE"); L14.exact_quote was corrupted
@@ -775,3 +775,4 @@ contains zero 40-hex strings; mirror byte-copy confirmed by full patch.
 ## ASSESSMENT INDEX
 
 R3.5-STRUCT item 5: architect assessments from R3.5a3 onward live in specs/architect_specs/assessments/<item>.md (convention: assessments/README.md); one line per assessment is indexed here as it arrives — the spec file is never re-emitted to append. Assessments through R3.5a2 predate this convention and remain quoted in this file as evidence.
+R3.5a3 (relayed 2026-12-09): R3.5-STRUCT ACCEPTED; LEDGER RIDER (commit_ledger.csv to 12-char short SHAs, vlog §C15) + R3.5a3 spec (SEBON broker-commission directive, C-02 primary) — verbatim in specs/architect_specs/assessments/R3.5a3.md.
