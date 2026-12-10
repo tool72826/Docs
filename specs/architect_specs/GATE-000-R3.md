@@ -81,7 +81,7 @@ c464222 silently corrupted row L13's exact_quote by dropping the word "the":
 
 ## VERIFICATION RULE (binding, all future items)
 - raw.githubusercontent.com/.../main/... can serve STALE content. ALWAYS verify
-   at an explicit commit SHA.
+  at an explicit commit SHA.
 - The commits API can also be stale. Authoritative head =
   GET /repos/tool72826/Docs/git/refs/heads/main
 - For any register-touching item, read the ACTUAL CSV rows at that SHA.
@@ -366,7 +366,7 @@ artifacts are integrity incidents, not style issues.
 
 ## NEW BINDING RULES (architect, binding, effective immediately)
 
-1. BASELINE-DERIVED CONSTRUCTION. Never re-em register rows from memory, a
+1. BASELINE-DERIVED CONSTRUCTION. Never re-emit register rows from memory, a
    schema, or a generator. Every register repair must be constructed from the
    last verified baseline blob (currently 43ac3a5) by a mechanical
    substring edit executed programmatically on the fetched bytes. Root cause
@@ -520,7 +520,7 @@ R3.4c text and every accumulated R3.4c SCOPE ADDITION between them:
        preamble comment lines only, baseline-derived.
     3. research/verified_facts.md: formalise LOCATED as the 9th status — "source
        registered (URL or user-provided inventory known), content NOT yet fetched
-       or audited by GLM — the non-authority counterpart to PRIMARY_PENDING."
+       or audited by GLM; the non-authority counterpart to PRIMARY_PENDING."
        D14 stays LOCATED. Do not re-tag any row. Do not change the counts.
     4. review/gate-000/verification_log.md: corrections (a) and (b) above.
 
