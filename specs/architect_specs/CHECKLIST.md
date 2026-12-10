@@ -93,7 +93,7 @@ session protocol, and the ENGLISH-ONLY rule.
 [x] R3.5a4 — CDSC close-out bylaw (C-07 primary text), confirming the 20%
     penalty and the EDIS deadline.
 
-[ ] R3.5b CGT primary. Retrieve IRD FY2083/84 PDF (B25) + Nepal Gazette text.
+[x] R3.5b CGT primary. Retrieve IRD FY2083/84 PDF (B25) + Nepal Gazette text.
 Settle Asoj 5 vs Bhadra 31, 2083 AND the 2026-09-22 source showing 10%/7.5% on
 the same date window 3 claims 5%/3.75%. Update research/conflicts.md C-01.
 
