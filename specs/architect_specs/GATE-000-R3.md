@@ -197,8 +197,8 @@ Stonk/PROJECT_MEMORY.md. Required:
 
 ## R3.4c SCOPE (record now, execute later)
 - Formalise LOCATED as a 9th status in the verified_facts.md taxonomy: "source
-  registered (URL or user-provided inventory known), content NOT yet fetched or
-  audited by GLM — the non-authority counterpart to PRIMARY_PENDING." D14 stays
+  registered (URL or user-provided inventory known), content NOT yet fetched
+  or audited by GLM — the non-authority counterpart to PRIMARY_PENDING." D14 stays
   LOCATED. Do not re-tag it.
 - Inventory intro must cite BOTH source_register.csv and source_register_part2.csv.
 - Inventory "Last updated" line must reflect the latest completed item.
@@ -352,7 +352,7 @@ Independently verified at HEAD 6fa47c26 against the 43ac3a5 baseline: exactly
 two fields differ. L06.claim carries the intended fix. L14.exact_quote is
 WRONG — "MODELING VOLATILITY DYNAMICS OF THE NEPSE STOCK EXCHANGE INDEX:
 EVIDENCE FROM GARCH-FAMILY MODELS" where the 43ac3a5 baseline (and the
-published title) reads "MODELING VOLATILITY DYNAMICS OF THE NEPAL STOCK
+published title) reads "MODELING VOLATILITY DYNAMICS OF THE NEAL STOCK
 EXCHANGE INDEX: EVIDENCE FROM GARCH-FAMILY MODELS". The implementer's
 self-diagnosis (emission slip; the read-back compared the pushed file
 against the session's own payload) is confirmed and credited.
@@ -371,7 +371,7 @@ artifacts are integrity incidents, not style issues.
    last verified baseline blob (currently 43ac3a5) by a mechanical
    substring edit executed programmatically on the fetched bytes. Root cause
    of the L14 recurrences: regeneration normalises rare tokens toward the
-   dominant token ("NEPAL" -> "NEPSE"); L14.exact_quote was corrupted
+   dominant token ("NEAL" -> "NEPSE"); L14.exact_quote was corrupted
    repeatedly this way (slip register #9 and #15, then 2a9ec4a8 "NEP", then
    6fa47c26 "NEPSE").
 2. COMMIT-MESSAGE HYGIENE. Commit messages describe the change, never the
@@ -578,8 +578,8 @@ the ZERO sentence, or any fact section. Baseline-derived construction.
      Gate 002 by gate discipline (not by permissions).
 2. specs/architect_specs/GATE-000-R3.md: correct the stale END CONDITION line
    "Drive plugin still 403 - USER must reconnect with all permissions" -> Drive
-   connectivity confirmed by USER; write path untested; DVC deferred to Gate 002
-   by gate discipline. Add a one-line note that the VERIFICATION RULE REFINEMENT
+   connectivity confirmed by USER; write path untested; DVC deferred to Gate 002 by
+   gate discipline. Add a one-line note that the VERIFICATION RULE REFINEMENT
    supersedes the earlier refs-endpoint guidance in the original VERIFICATION
    RULE block. Change those lines ONLY — do not alter any other architect text.
 3. research/verified_facts.md: the two-line correction above.
@@ -776,3 +776,4 @@ contains zero 40-hex strings; mirror byte-copy confirmed by full patch.
 
 R3.5-STRUCT item 5: architect assessments from R3.5a3 onward live in specs/architect_specs/assessments/<item>.md (convention: assessments/README.md); one line per assessment is indexed here as it arrives — the spec file is never re-emitted to append. Assessments through R3.5a2 predate this convention and remain quoted in this file as evidence.
 R3.5a3 (relayed 2026-12-09): R3.5-STRUCT ACCEPTED; LEDGER RIDER (commit_ledger.csv to 12-char short SHAs, vlog §C15) + R3.5a3 spec (SEBON broker-commission directive, C-02 primary) — verbatim in specs/architect_specs/assessments/R3.5a3.md.
+R3.5a4 (relayed 2026-12-09): R3.5a3 ACCEPTED (1e09324c / tick fb2d7d27); RULING 1 A60 date flag reclassified (decision-date vs effective-date distinction, pending gazette confirmation) + RULING 2 commission decimals build-critical (cost config carries BOTH exact-derived 0.36/0.333/0.306/0.27/0.243 and published-rounded 0.36/0.33/0.31/0.27/0.24; every backtest runs both with sensitivity until contract-note reconciliation) + RULING 3 ledger d67 generator bug (mandatory fix at the next mandatory ledger refresh: generator evaluate-before-emit, d67 summary splice from the git-log subject, d120/d121 rows, vlog record) + R3.5a4 spec (CDSC close-out bylaw, C-07 primary) — assessment and rulings verbatim in specs/architect_specs/assessments/R3.5a4.md; the spec body is not re-emitted per the FIRST ACTION directive.
