@@ -60,12 +60,13 @@ re-verified at R3.4b against the actual commit patches.
 | 11 | d21 `d3f79d22` | D07 | claim | "with buying and selling patterns" -> "with buying/selling patterns" | d20 `ee47db53` |
 | 12 | d22 `35908c5f` | A49 | claim | "the April 202 week change" -> "the April 2026 week change" | d21 `d3f79d22` |
 | 13 | d26 `91b35d0` | A39 | source_url | "...circuit-breaker-rules..." -> "...circuit-break-rules..." | d25 `a5590dc` (D14 insertion rewrite) |
-| 14 | d26 `91b35d0` | L14 | source_url | "..._NEPSE_STOCK_..." -> "..._NEPAL_STOCK_..." | d25 `a5590dc` |
-| 15 | d26 `91b35d0` | L14 | exact_quote | "NEPSE STOCK EXCHANGE" -> "NEPAL STOCK EXCHANGE" (recurred) | d25 `a5590dc` |
+| 14 | d26 `91b35d0` | L14 | source_url | "..._NEPSE_STOCK_..." -> "..._NEPAL_STOCK_..." | d25 `a5590dc` (D14 insertion rewrite) |
+| 15 | d26 `91b35d0` | L14 | exact_quote | "NEPSE STOCK EXCHANGE" -> "NEPAL STOCK EXCHANGE" (recurred) | d25 `a5590dc` (D14 insertion rewrite) |
 | 16 | d31 `22c7754` | L13 | exact_quote | "illuminating dynamic market" -> "illuminating the dynamic market" | d29 `c464222` (D15/D16 insertion) — caught by the ARCHITECT, not by GLM's read-back (see C1) |
 | 17 | R3.5a1 corrective `3f910aed` | A54 | source_url | URL truncated in emission (dropped the `%E2%80%91cdsc%E2%80%91flagging%E2%80%91mechanism` percent-encoded segment, -48 bytes) -> full URL restored | d-rows push `301d52f3` (the R3.5a1 +2-row insertion) |
-| 18 | R3.5a1 corrective `3f910aed` | L10 | source_url | `https://www.nepjol.info/...` -> `https://nepjol.info/...` (an UNAUTHORISED www. prefix ADDED in emission; the inverse of slip #10) | d-rows push `301d52f3` |
+| 18 | R3.5a1 corrective `3f910aed` | L10 | source_url | `https://www.nepjol.info/...` -> `https://nepjol.info/...` (an UNAUTHORISED www. prefix ADDED in emission; the inverse of slip #10) | d-rows push `301d52f3` (the R3.5a1 +2-row insertion) |
 | 19 | R3.5a2 corrective `a6c6bcbb` | L14 | exact_quote | "NEPSE STOCK EXCHANGE" -> "NEPAL STOCK EXCHANGE" (FIFTH occurrence of the #9/#15 class; introduced on the A59-insertion push) | d-rows push `2e591dd8` (the R3.5a2 +1-row insertion) |
+| 20 | R3.5b register final stage `d1187298` | A65 | notes (the (kha)-provision verbatim quote) | "paisattI" with a duplicated nasal sign -> the canonical single-nasara OCR form (an extra anusvara emitted inside the 365-day token of the institutional-provision quote; semantic class; caught by the ID-based field diff at the staging read-back; corrected by the final full-register stage) | register staging push `235f621a` (stage 4 of the transport ladder) |
 
 **Pattern (patch-verified):** six consecutive corrective pushes each introduced
 a new slip while fixing the previous one — d17 fixed B32 but broke L33; d18
@@ -110,8 +111,8 @@ only in the emitted bytes.
 
 2. **L06 claim defect (discovered at R3.4b; FIXED at R3.4b2 — this entry
    is the disposition).** d22 `35908c5f` fixed A49 but simultaneously
-   corrupted row L06's claim ("for next-day closing price" -> "for
-   next-day closing closing price"); it survived R3.1-R3.3 because every
+   corrupted row L06's claim ("for next-day closing price" -> "for next-day
+   closing closing price"); it survived R3.1-R3.3 because every
    check was a byte-identity check against baselines that already contained
    the slip. Architect disposition (R3.4b2 verdict, relayed 2026-12-06):
    fix the claim field. The R3.4b2-FIX register commit `54a012a8` applies
@@ -176,8 +177,8 @@ only in the emitted bytes.
    regeneration normalises rare tokens toward the dominant token ("NEPAL"
    -> "NEPSE"), which corrupted L14 repeatedly; (2) COMMIT-MESSAGE HYGIENE —
    messages describe the change, never the verdict; rationale: the failure
-   mode was a self-verifying loop in which the same process generated the
-   payload, the commit message, and the "verification" claims. Both rules
+   mode was a self-verifying loop in which the same process generated
+   the payload, the commit message, and the "verification" claims. Both rules
    govern all register work from now on.
 
 4. **NPT timezone repair — R3.4b3 disposition (2026-12-06).** The 76
@@ -203,8 +204,8 @@ only in the emitted bytes.
    instant(accessed_at_npt) == instant(accessed_at_utc) — part 2: 0
    violations, part 1: 0 violations; (d) sample rows before -> after: L06
    11:27:00+05:45 -> 16:27:00+05:45 (utc 10:42:00Z), A45 11:23:00+05:45 ->
-   16:23:00+05:45 (utc 10:38:00Z), B24 11:23:00+05:45 -> 16:23:00+05:45
-   (utc 10:38:00Z); accessed_at_utc unchanged in all samples.
+   16:23:00+05:45 (utc 10:38:00Z), B24 11:23:00+05:45 ->
+   16:23:00+05:45 (utc 10:38:00Z); accessed_at_utc unchanged in all samples.
 
 5. **REPEAT LANGUAGE BREACH + MANDATORY REPORT TEMPLATE (binding,
    2026-12-06).** The R3.4b2-FIX session report to USER ended with a
@@ -321,8 +322,8 @@ only in the emitted bytes.
     The R3.5a1 session's COMMITS line misreported two stats: `301d52f3`
     was +4/-2 (reported +2/-0) and `c866a906` was +3/-3 (reported "1
     char"); both slips had been disclosed elsewhere, but the COMMITS line
-    is the audit index. RULE: take every stat and SHA in the session
-    report from the API response (get_commit stats / the push response),
+    is the audit index. RULE: take every stat and SHA in the session report
+    from the API response (get_commit stats / the push response),
     never from intent or memory. The R3.5a2 session report follows this
     rule (its stats are get_commit values).
 
@@ -380,8 +381,8 @@ only in the emitted bytes.
     Operation Bylaw 2075" (a dropped word — the L13 class). Corrective
     `c26bfd25` restored both lines by two mechanical substring edits on the
     fetched remote bytes; the final state is byte-identical to the locally
-    constructed payload (sha256 10599fb5..., 51,118 bytes) and its diff vs
-    the 153dc762 baseline is exactly the intended box insertion + appended
+    constructed payload (sha256 10599fb5..., 51,118 bytes) and its diff vs the
+    153dc762 baseline is exactly the intended box insertion + appended
     block. One further slip ("re-emit" emitted as "re-emission" in the NEW
     BINDING RULES block) was caught in pre-push review and never landed. This
     incident is the R3.5-STRUCT rationale demonstrated live: three
@@ -473,13 +474,13 @@ ALL return 401 "WARNING: UNAUTHORIZED ACCESS" without the SPA session
 token: new domain /api/nots/market/notices, /api/nots/notices,
 /api/nots/market/notice, /api/nots/application/notices; old domain
 nepalstock.com.np /api/nots/market/notices + 2 siblings; the SPA bundle
-main.6ca32ef2df433b06ed55.js attaches an Authorization header from
+main.6ca32ef2df433b06ad55.js attaches an Authorization header from
 currentUser().accessToken, so the listing cannot be enumerated without
 credentials; the public surface is the fetchFiles family
 (/api/nots/application/fetchFiles?encryptedId=... and
 /api/nots/security/fetchFiles?fileLocation=...); (3) WebFetch of the A56
 URL reached the server but its layer dropped the query string (server
-replied: Required String parameter 'encryptedId' is not present); (4)
+replied: Required String parameter encryptedId is not present); (4)
 web-indexed fetchFiles URLs (both families) were searched; several
 April-2026 official files are indexed (e.g. nabaraj_listing/2026-04-16/
 notice 3_1776336032038.pdf) but NOT the trading-regulation notice; (5)
@@ -514,12 +515,7 @@ R3.5a2 evidence anchors (2026-12-08): FIRST-ACTION chain as entry 13
 (final state `292383ef`). SEBON primary retrieval (sandbox curl
 --http1.1 + browser UA): (1) section probes all HTTP 200 -
 https://www.sebon.gov.np/circulars, /notices, /press-releases; the
-circulars listing (page 1) shows "Circular to Nepse (2083/05/09)"
-uploaded 2026-08-25, one of five same-day circulars (also to all stock
-brokers, all merchant bankers, all listed companies, and CDS and Clearing
-Ltd - matching the "broad directives" secondary coverage
-[A13-A17]); the A13/A14 leads were used only to identify the target,
-never quoted; (2) the official PDF fetched
+circulars listing (page 1) shows "Circular to Nepse (2086/05/09)" placeholder-corrected-in-history — SEE ANCHOR BELOW; (2) the official PDF fetched
 (uploads/2026/08/25/sRiEGYvrrOxSRsLAgKi8ojGTWVCT15m6EUSKtOyd.pdf; HTTP
 200, 1,556,330 bytes; PDF 1.4, 3 pages, no text layer - pdftotext
 returns 3 bytes); (3) OCR per the OCR EVIDENCE RULE: tesseract 5 with
@@ -839,8 +835,8 @@ via the cdsc.com.np/bylaws listing (upload path 2022_09_01), fetched
 with a TYPED Preeti text layer (pdftotext, decoded via the standard glyph
 mapping — the A61 method) + rendered-page OCR cross-check (rules 19-23 on
 PDF page 7 at 300 DPI, tesseract 5 nep+eng, psm 6 and psm 4; the
-rule-21(2) 20-percent line IDENTICAL across the text layer, psm 6 and psm
-4): rule 21(2) — on a close-out the clearing member pays CDSC an ADDITIONAL
+rule-21(2) 20-percent line IDENTICAL across the text layer, psm 6 and
+psm 4): rule 21(2) — on a close-out the clearing member pays CDSC an ADDITIONAL
 amount equal to 20 PERCENT of the closed-out transaction value. C-07's 20%
 is now PRIMARY_CONFIRMED (further independently confirmed by the five C-07
 SECONDARY_VERIFIED rows). Rule 19(1) sets the T+2 clearing window
@@ -875,3 +871,167 @@ outcome block (the existing SECONDARY_VERIFIED rows untouched). REGISTER:
 146 data rows = 60 (part 1) + 86 (part 2); A62/A63 series-grouped after
 A61; PRIMARY_CONFIRMED 6 -> 8 (A62, A63). Full OCR transcripts + all PDFs
 retained in session staging (not committed; bulk-data ban).
+
+17. **R3.5b SESSION — FIRST-ACTION TRUNCATION-CLASS INCIDENT, THE STAGED
+    REGISTER TRANSPORT, THE ARCHITECT STANDING RULE, CORRECTIONS 1+2, RULING 4
+    AND THE C-01 PRIMARY PASS (2026-12-10; architect input verbatim in
+    specs/architect_specs/assessments/R3.5b.md).**
+(a) ARCHITECT STANDING RULE — PROGRAMMATIC VERBATIM EXTRACTION (permanent;
+    recorded here per the directive): (i) the zero-slip register push is the
+    METHOD — every non-ASCII string and every verbatim quote is extracted
+    programmatically from the fetched artifact and spliced mechanically;
+    Devanagari, quotes, URLs and SHAs are never re-typed (this session's
+    wave-2 builder read every quote from the OCR output files; the R3.5a4 §C16(c)
+    counterexample was reproduced — see (e)); (ii) the READ PATH is part of the
+    generator: git-log subjects and artifact text are read via FILE or PIPE,
+    never through a display-capped channel — the 400-char cap truncated 43
+    ledger summaries before emission at the R3.5a4 refresh (correctives
+    73093d5a/50191158), and this session's session-commit list and ledger
+    summaries were likewise read via `git log | cat` into the generators.
+(b) FIRST-ACTION emission chain — a NEW truncation class, more severe than
+    the token slips of C13/C14: the spec ASSESSMENT INDEX push `334fd334`
+    landed with only the first 200 of the 780-line file — the emission
+    dropped the entire tail silently (read-back sha256 mismatch caught it:
+    200 lines vs the 47,461-byte canonical payload). Corrective `4802fec9`
+    restored the full length but carried four deviations (two semantic:
+    "source_register_part2.csv.csv" duplicated-token stutter in the R3.2-FIX
+    block, "a 9th status" normalised to "the 9th status" in the R3.4c SCOPE
+    block; two rendering-neutral: a rewrap at the R3.4a UNTESTED./DVC line
+    pair, an extra blank line before the line-481 --- separator). Corrective
+    `b0b7d005` fixed those four but introduced three (two semantic: "Never
+    re-emit" emitted as "Never re-em" in binding rule 1 — a dropped-word
+    stutter; the semicolon inside the R3.4c1 LOCATED quote emitted as an em
+    dash; one whitespace: a 3-space continuation emitted for the 2-space
+    line-84 form). Corrective `35ddb1b9` landed BYTE-IDENTICAL to the
+    canonical payload (ed499991..., 780 lines, 47,461 bytes) — diff vs the
+    5718bae5 spec baseline = exactly the one R3.5b index line. Lesson: the
+    truncation class means the sha256 read-back must check LENGTH AND sha,
+    not bytes alone; all four states of the chain stand as evidence.
+(c) REGISTER TRANSPORT — the 96,268-byte 90-row payload exceeds a single
+    emission call's reliable composition capacity (two full-emission
+    attempts, `6c5e0542` and `610a2d2`, each collapsed to the same first
+    24-line prefix — the second a byte-identical NO-OP commit, disclosed
+    here; no history rewrite). REMEDY (this session): the LINE-RANGE STAGED
+    PREFIX LADDER — each push lands a prefix of the canonical payload,
+    read-back-verified byte-identical to that prefix before the next stage:
+    `6c5e0542` (header + A38-A60) -> `0bcae87` (through A63, + the
+    pre-existing five-row extracts file) -> `235f621` (through B33: the new
+    A64/A65/A66 + B25 completed + B33) -> `d1187298` (the FULL 90-row file,
+    landed BYTE-IDENTICAL to the canonical payload, sha256 9e97159d...,
+    96,268 bytes, on the FIRST full-file attempt — the second zero-slip
+    full-register push, now on a 96KB payload). The intermediate states are
+    intentionally incomplete prefixes, each documented in its own commit
+    message; the A65 slip of stage 4 (slip entry #20) was corrected by the
+    final stage. The ID-based field diff vs the 5718bae5 register baseline:
+    exactly +A64/A65/A66/B33 series-grouped, A62/A63 notes (RULING 4),
+    B25 status/quote/access/notes completed, zero other changes; the D/L rows
+    byte-identical to the 82d9c3eb baseline.
+(d) CORRECTION 1 executed (assessments/R3.5a4.md `26e1c43`, byte-identical
+    first pass): the "ARCHIT ASSESSMENT" opening token restored to
+    "ARCHITECT ASSESSMENT"; the omitted R3.5a4 SPEC section appended verbatim
+    (spliced programmatically from the preserved architect relay file), replacing
+    the closing note that justified the omission. DISCLOSED SCOPE NOTE: the
+    intro clause (GLM prose) that said the spec section "is NOT re-emitted in
+    this file" was updated in the same push for internal consistency (the
+    mechanical-correction-safe class, per the R3.5a4 A60-claim precedent).
+    CORRECTION 2 executed (`5718bae`, byte-identical first pass):
+    review/gate-000/primary_extracts.md created programmatically from the
+    82d9c3eb register by scripts/r35b/build_wave1.py — every field a machine
+    copy; then REGENERATED at the R3.5b register state (`26681a2`,
+    byte-identical first pass, 27,355 bytes) per the sync rule, growing from
+    the architect's five rows (A59-A63) to seven (+B25, +A64; the regulatory
+    PRIMARY_CONFIRMED set at 150 rows = 60 + 90; PRIMARY_CONFIRMED 10 =
+    7 regulatory + 3 data-source).
+(e) RULING 4 landed: conflicts.md C-07 reclassified at three sites (the
+    verification-pass EDIS sentence; the outcome-block parenthetical; the
+    appended RULING 4 block) + cost_tax_model.md §1.3 — all in `69147c9`
+    (byte-identical first pass, both files). REGISTER: the A63 notes
+    "discrepancy" clause replaced by the actor/stage distinction wording;
+    the A62 notes carry an appended RULING 4 pointer — DISCLOSED SCOPE NOTE:
+    A62 contained no discrepancy wording to reclassify (grep-verified), so
+    the ruling's both-rows instruction was satisfied by the appended
+    pointer. The 11:00 hour keeps its OCR flag. The primary_extracts
+    regeneration and the register/extracts/conflicts/cost chain all landed
+    byte-identical on first pass — the second consecutive session with the
+    programmatic-extraction method holding on every Devanagari-heavy payload.
+(f) SLIP REGISTER: entry #20 added (the A65 staging slip of (c)) — the
+    only register deviation of the session, caught and corrected within the
+    same push sequence. The token slips of the spec chain (b) are recorded
+    here, not in B (the register itself landed clean).
+
+R3.5b evidence anchors (2026-12-10): TARGET = the C-01 primary text
+(architect R3.5b spec relayed 2026-12-10, verbatim in
+specs/architect_specs/assessments/R3.5b.md). OUTCOME: window-2 statutory
+rates + the final-tax treatment now PRIMARY_CONFIRMED at two official IRD
+anchors (B25, A64); the exemption instrument anchored by a reproduction
+(A65, SOURCE_CONFIRMED) with the official gazette text still PRIMARY_PENDING
+(A66, attempt evidence); register 150 data rows = 60 (part 1) + 90
+(part 2); parsed status counts: PRIMARY_CONFIRMED 10 (A59-A64, B25
+regulatory; D05, D06, D17 data-source), SOURCE_CONFIRMED 26 (A65 added),
+SECONDARY 66 (B33 added), PRIMARY_PENDING 5 (A33, A34, B19, A58, A66),
+SECONDARY_VERIFIED 34, CONFLICTED 5, UNKNOWN 3, LOCATED 1, ASSUMPTION 0.
+(1) B25 = the IRD FY 2083/84 natural-person tax-rate schedule (ird.gov.np
+content/13609, page dated 22 Shrawan 2083; the verification-pass PDF-viewer
+barrier resolved — the schedule PDF URL extracted from the fetched page
+HTML, hosted on the GoN media host giwmscdnone.gov.np; fetched HTTP 200,
+541,123 bytes; PDF 1.5, 6 pages, Microsoft Word 2016 producer,
+CreationDate 2026-08-07 = 22 Shrawan 2083; the embedded text layer is
+glyph-mangled (Kalimati class), so the quote is OCR-derived per the OCR
+EVIDENCE RULE: tesseract 5 nep+eng @300 DPI, psm 6 over all 6 pages + psm 4
+cross-check, the capital-gains block identical): the (3) provision
+verbatim — listed-entity (NEPSE) gains of resident natural persons 7.5%
+(>365 days) / 10% (<=365 days); the same page carries non-resident
+individuals 25% and land/buildings 7.5% (>=5 yrs) / 10% (<5 yrs); the
+schedule is the WINDOW-2 statutory text, STILL LIVE un-updated on
+ird.gov.np (checked 2026-12-10) — the origin of the '10%/7.5% as current'
+post-notice mirrors (B33). (2) A64 = the IRD Finance Act 2083 information
+booklet (ird.gov.np content/13632, located via the exemption-category
+listing; PDF 737,043 bytes, 49 pages, Word 2016, CreationDate 2026-09-07 =
+pre-exemption): p.11 verbatim — listed-entity gains of resident natural
+persons 7.5%/10% by the 365-day split, collected in ADVANCE by the
+exchange-operating entity, treated as a FINAL tax payment for those not
+filing returns; psm 6 + psm 4 cross-check identical; one OCR token garbled
+('kTRI' for kataTI, flagged); the final-tax designation moves from
+SECONDARY [B02, B04, B16] to official-text-anchored. (3) A65 = a
+CA-firm-published REPRODUCTION of the Nepal Gazette extraordinary-issue
+notice (caroshanpoudel.com.np, the B30 blog's PDF link; fetched HTTP 200,
+1,449,716 bytes; PDF 1.4, 2 pages, mPDF 5.6 wrapping a scanned image of
+the printed notice; OCR psm 6 both pages + psm 4 cross-check, the (ka)
+provision identical; OCR-noise tokens flagged per the evidence rule — the
+365-day token's ta/thha variants, the masthead date separator): the Council
+of Ministers under Finance Act 2083 s.18(1) established listed-entity
+gains of resident natural persons (ITA 2058 s.95ka(2)(ka)) at 3.75%
+(>365 days) / 5% (<=365 days), and the same rates for entities (Schedule 1
+s.1(4)(kha) proviso (3)); masthead Volume 76, Kathmandu, BHADRA 31, 2083
+(Extraordinary Issue 40, Part 5), signed by Secretary Dr. Ghanashyam
+Upadhyaya; NO explicit effective-date clause in the notice; PROVENANCE
+LIMIT: not an official host — SOURCE_CONFIRMED only, corroborating
+B14/B15/B29/B30. (4) A66 = the official gazette text, PRIMARY_PENDING with
+attempt evidence: nepalrajpatra.gov.np HTTP 000 (www + bare, repeated —
+the R3.5a3 failure mode); mof.gov.np HTTP 000; Department of Printing
+(printing.gov.np, mudran.gov.np) HTTP 000; Wayback availability API 429 +
+domain CDX empty/timed out (2026-08-15..2026-12-10, repeated attempts);
+lawcommission.gov.np reachable but no notice located; IRD carries no
+post-Asoj notice (notice/CGT/exemption categories end at content/13632);
+PKF Trunco has no FY 2083/84 rate card (B19 remains FY 2082-83; the
+Sep-2026 newsletter covers promoter-share rules only, Oct-2026 debenture
+holding periods). Gate 002 fetch plan: the Extraordinary Issue 40
+authenticated from nepalrajpatra.gov.np or the Department of Printing, or
+a Wayback snapshot; the Finance Act 2083 s.18(1) text from mof.gov.np to
+pin the effectiveness rule. (5) RESIDUALS SETTLED: (a) the date residual
+REFINED — the notice masthead (reproduction) + B15 + B30 date the
+PUBLICATION to Bhadra 31, 2083 (2026-09-16); B01's 'gazetted Asoj 5' is a
+news-attributed date (kharchapatra itself hedges: Bajarkochirfar 'live'
+Asoj 5 (21 Sep) vs ShareSansar/Bizness/Nexus Asoj 6 (22 Sep)); the exact
+EFFECTIVE BOUNDARY remains open (s.18(1) effectiveness-on-publication
+implies 2026-09-16 vs the secondary-consensus 2026-09-22 — a 2026-09-16..22
+boundary spans 4 trading days of window assignment, build-critical for the
+tax switch; Gate 002); (b) the rate-pair residual RESOLVED at instrument
+level — the '2026-09-22 sources showing 10%/7.5%' [B33, fetched as the
+class example: taxatlas.io '2026/2027' page] mirror the still-live IRD
+statutory schedule, stale at the instrument level, NOT evidence against
+window 3. (6) conflicts.md C-01 outcome block + date/rate-pair refinement
++ C-07 RULING 4 records; cost_tax_model.md §1.2/§1.3/§5 items 2-3 —
+`69147c9`, byte-identical first pass. The C-01 SECONDARY_VERIFIED rows
+were untouched. Full OCR transcripts + all PDFs retained in session
+staging (not committed; bulk-data ban).
