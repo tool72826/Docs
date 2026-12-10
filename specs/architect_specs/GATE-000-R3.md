@@ -424,7 +424,7 @@ unchecked. No Gate 001. No engine code.
 ---
 
 ## ARCHITECT ASSESSMENT OF R3.4b2-FIX (at 1a2e0030): ACCEPTED AND CLOSED. (2026-12-06)
-Independently verified: 54a012a8 patch changes ONLY L14 (NEPSE -> NEAL), L06
+Independently verified: 54a012a8 patch changes ONLY L14 (NEPSE -> NEPAL), L06
 untouched, so the register = 43ac3a5 baseline + exactly one field (L06.claim).
 5aa36b0f ACTUALLY delivered verification_log.md (+83/-15) with the §C2
 disposition and the new §C3 integrity incident. 1a2e0030 = one-line tick.
@@ -750,8 +750,8 @@ grazes. Shrink both surfaces.
 SPEC:
 1. CREATE specs/architect_specs/CHECKLIST.md — the live checklist ONLY (the boxes
    R3.1 .. R3.6 with their current tick states, copied byte-for-byte from the
-   checklist region of GATE-000-R3.md). All future ticks edit THIS file only.
-   Add a one-line header pointing to GATE-000-R3.md for the spec text.
+   checklist region of GATE-000-R3.md). ~25 lines. All future ticks edit THIS
+   file only. Add a one-line header pointing to GATE-000-R3.md for the spec text.
 2. FREEZE the checklist region of GATE-000-R3.md: replace the live boxes with a
    single pointer line to CHECKLIST.md. Do NOT alter any architect-quoted block.
    The R3.5 SPLIT verbatim copy stays as evidence.
