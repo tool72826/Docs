@@ -65,3 +65,4 @@ Buy 100 units at Rs 500 (turnover Rs 50,000); sell at Rs 600 (Rs 60,000) within 
 4. Dividend tax FY 2083/84 schedule + mutual-fund dividend rate.
 5. WACC mechanics for bonus/right shares (cost attribution of bonus units) from IRD/MeroShare documentation.
 6. Reconcile model against a real contract note [B23].
+7. **Commission decimals dual representation (architect RULING 2, 2026-12-09 — binding for Gates 002/003):** a literal 10% cut on the pre-2081 schedule yields exactly 0.36/0.333/0.306/0.27/0.243; the published 0.36/0.33/0.31/0.27/0.24 is the 2-decimal rounding (Rs 40 per trade difference at Rs 1,000,000 turnover on the 0.306/0.31 tier). The effective-dated cost config must carry BOTH representations, labelled exact-derived and published-rounded; every backtest runs BOTH with sensitivity until the contract-note reconciliation [B23] decides which is charged — never silently pick one. [conflicts.md C-02]
