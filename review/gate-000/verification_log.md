@@ -163,8 +163,8 @@ only in the emitted bytes.
    to its `e1677428` creation state, and the present commit is its first
    change since creation; (b) the register at 6fa47c26 differed from
    43ac3a5 by TWO fields, not one — L14.exact_quote read "THE NEPSE STOCK
-   EXCHANGE INDEX" where the baseline reads "THE NEPAL STOCK EXCHANGE
-   INDEX" (2a9ec4a8 landed "NEP"; 6fa47c26 landed "NEPSE"; the same
+   EXCHANGE INDEX" where the baseline reads "THE NEPAL STOCK
+   EXCHANGE INDEX" (2a9ec4a8 landed "NEP"; 6fa47c26 landed "NEPSE"; the same
    token-normalisation class as slip register #9 and #15); (c) the
    verification claims in those messages were therefore false when written.
    Per the binding no-history-rewrite rule the commits stand unamended; this
@@ -433,7 +433,7 @@ SHA and byte-compared against the local payload; parent `6fa47c26`);
 register-fix commit `54a012a8` (read back at the explicit SHA: sha256
 `11a40fa1...` == the baseline-43ac3a5-with-one-replacement payload; field
 diff vs 43ac3a5 = L06.claim only; L14.exact_quote byte-identical to the
-baseline; part-2 NPT violators = 76, part-1 = 0).
+baseline; part-2 NPT violators = 76, part-1 = 0; parent `956000f0`).
 Integrity-incident evidence: the 2a9ec4a8 and 6fa47c26 .patch artifacts
 (each changed only source_register_part2.csv) and the refs comparison for
 this log (unchanged from `e1677428` through `54a012a8`).
@@ -729,3 +729,149 @@ REGISTER: 144 data rows = 60 (part 1) + 84 (part 2); A60/A61
 series-grouped after A59; the C-02 SECONDARY_VERIFIED rows untouched.
 Full OCR transcripts + both original PDFs retained in session staging
 (not committed; bulk-data ban).
+
+16. **R3.5a4 SESSION — RULINGS EXECUTION, THE d67 GENERATOR BUG (architect RULING 3), AND THE FIRST ZERO-SLIP FULL-REGISTER PUSH (2026-12-09/10).**
+(a) RULINGS 1+2 (architect input relayed 2026-12-09; assessment and rulings
+    verbatim in specs/architect_specs/assessments/R3.5a4.md): RULING 1 —
+    the A60 p.56 date flag reclassified as the decision-date vs
+    effective-date distinction (the bullet dates the BOARD DECISION
+    2024-05-05; the EFFECTIVE date is Jestha 1, 2081 = 2024-05-14; pending
+    gazette confirmation). Landed: conflicts.md C-02 residual reclassified
+    (a6d0ec7d) + the A60 row claim/notes reclassified (82d9c3eb). DISCLOSED
+    SCOPE NOTE: the architect named "the A60 notes and conflicts.md C-02";
+    the A60 CLAIM field's parallel occurrence of the same phrase was updated
+    in the same push for row-internal consistency (the claim is GLM prose,
+    mechanical-correction-safe per the fix rule). RULING 2 — commission
+    decimals build-critical: the binding record landed in conflicts.md C-02
+    (the RULING 2 bullet, a6d0ec7d), cost_tax_model.md §5 item 7 (same
+    push), and the Gate 002/003 queue (cost_tax_model §5 = the open-items
+    queue; the PROJECT_STATE Gate 002 fetch queue updated at the session
+    PROJECT_STATE push). The register edits were deferred from the rulings
+    push to the single next register touch (the research insertion push)
+    per the R3.5-STRUCT emission-surface rationale — one full-register
+    emission instead of two, halving the demonstrated per-pass slip
+    exposure; the L25 'First-party paper page' and L31 'not modelled'
+    notes restorations (queued at R3.5a3 per the LEDGER RIDER) rode the
+    same push, per the next-register-touch trigger.
+(b) FIRST-ACTION emission chain: assessments/R3.5a4.md (c49f8f34) — the
+    read-back vs the local payload found ONE token deviation ('ARCHITECT'
+    emitted as 'ARCHIT' in the verbatim block opening); the PUSHED form
+    matches the as-relayed quote preserved in the session's continuation
+    summary, so no corrective was pushed — see (e). The spec ASSESSMENT
+    INDEX push (2a5e1afe, 778 -> 779 lines) introduced TWO semantic token
+    slips inside architect-quoted blocks ('NEPAL' emitted as 'NEAL' at the
+    R3.4b2 assessment title-quote line and at the R3.4b2 binding-rules
+    root-cause line — the L14 token class, sixth and seventh register-external
+    occurrences) plus two rendering-neutral rewraps (disclosed per the
+    REVISED STANDARD); the first corrective (3227884d) fixed both NEPALs
+    but introduced TWO fresh slips ('NEPAL' emitted as 'NEAL' at the
+    R3.4b2-FIX assessment verification line; the '~25 lines.' phrase
+    dropped from the R3.5-STRUCT SPEC item 1 line pair); the second
+    corrective (acd013cd) landed BYTE-IDENTICAL to the locally constructed
+    canonical payload (final spec state: 14a55b1 baseline + one index line
+    + the two disclosed rewraps). The whack-a-mole physics unchanged on the
+    45KB spec surface; see (c) for the counterexample.
+(c) THE RESEARCH PUSH LANDED BYTE-IDENTICAL ON FIRST PASS — the first
+    full-register emission in the project's history with ZERO slips
+    (register 81,762 bytes, 86 data rows with heavy Devanagari; read-back
+    at 82d9c3eb byte-compared to the locally constructed payload:
+    identical; ID-based field diff vs the 14a55b1 register baseline:
+    exactly +A62/A63 series-grouped after A61, A60 claim/notes (RULING 1),
+    L25/L31 notes restorations, zero other changes). The conflicts push in
+    the same commit also landed byte-identical. Root-cause note: this
+    payload was constructed with ALL Nepali strings extracted
+    PROGRAMMATICALLY from the fetched artifacts (the bylaw URL from the
+    cdsc.com.np/bylaws listing HTML; the A62/A63 exact_quotes from the OCR
+    output files; the titles from the OCR transcript/URL) — hand-typed
+    Devanagari was eliminated from the construction path (after two
+    year-digit transcription errors were caught pre-push by the payload
+    builder's own asserts), and the emission channel reproduced the
+    constructed bytes exactly.
+(d) THE d67 GENERATOR BUG (architect RULING 3) — FIXED at this session's
+    mandatory ledger refresh. The d67 summary field had carried UNEVALUATED
+    PYTHON ('"...d58-d62...".replace(' ordinary', ' ordinary memory') if
+    False else "...d63-d66..."') — a code-generation leak leaving the row
+    carrying the wrong summary alongside the right one. Per the ruling:
+    (i) the ledger generator was REBUILT (scripts/r35a4/gen_ledger.py) with
+    every value EVALUATED before emission — the summary is read directly
+    from the git-log subject (git log --format=%s), so no expression can
+    enter a data field by construction; (ii) d67's summary was restored
+    from the git-log subject by mechanical splice (the regeneration reads
+    the subject of 18e3a94d2f74 directly); (iii) the d120/d121 rows were
+    added per the snapshot convention (d120 = adcba91, the R3.5a3 ledger
+    short-SHA regeneration; d121 = 14a55b1, the post-session d89 summary
+    corrective); (iv) this record. Every SHA validated (Docs prefixes via
+    git rev-parse in the local clone; Stonk prefixes against the
+    authenticated list_commits response) before the push.
+(e) ASSESSMENT-FILE PROVENANCE DISCLOSURE (new class, no precedent): the
+    R3.5a4 architect input reached this session through a context-exhaustion
+    continuation summary (the relay's own text was not directly available
+    to this session). The FIRST-ACTION verbatim block in
+    assessments/R3.5a4.md was therefore RECONSTRUCTED from the quotes and
+    directives preserved in that summary (all quoted fragments used
+    verbatim; connective text re-composed). The ARCHIT/ARCHIT read-back
+    deviation in (b) was resolved in favour of the summary-preserved form;
+    byte-level fidelity to the original relay CANNOT be certified for the
+    block. Flagged for the Architect: verify the block against your own
+    record at the next assessment; a USER re-paste correction can be
+    appended per the assessments/README.md slip-correction convention.
+    The three RULINGS and the R3.5a4 spec directives were executed in full
+    this session regardless — the outcomes are repo-verified at explicit
+    SHAs.
+(f) Rendering-neutral deviations this session, disclosed per the REVISED
+    STANDARD, no corrective: the two spec-file rewraps in (b). The vlog
+    line-436 change is the queued semantic restoration (the dropped 'parent
+    956000f0' phrase of the R3.4b2 anchors), not a deviation. The slip
+    register gains no new entries this session: entries 1-19 stand; the
+    spec-file token slips of (b) are recorded here (the register itself
+    landed clean).
+
+R3.5a4 evidence anchors (2026-12-10): TARGET = the C-07 primary text
+(architect R3.5a4 spec relayed 2026-12-09; assessment and rulings verbatim
+in specs/architect_specs/assessments/R3.5a4.md; the spec body NOT re-emitted
+per the FIRST ACTION directive). OUTCOME: two official CDSC texts fetched
+and registered (A62, A63 — both PRIMARY_CONFIRMED, affects_module=
+backtest+execution+risk). (1) A62 = the धितोपत्र कारोवार राफसाफ तथा फछ्र्यौट
+विनियमावली, २०६९ (पाँचौं संशोधन सहित) — the Securities Transaction Clearing
+and Settlement Byelaws 2069, fifth-amendment consolidated text, located
+via the cdsc.com.np/bylaws listing (upload path 2022_09_01), fetched
+(HTTP 200, 306,817 bytes; PDF 1.5, 13 pages, Microsoft Word 2013 producer)
+with a TYPED Preeti text layer (pdftotext, decoded via the standard glyph
+mapping — the A61 method) + rendered-page OCR cross-check (rules 19-23 on
+PDF page 7 at 300 DPI, tesseract 5 nep+eng, psm 6 and psm 4; the
+rule-21(2) 20-percent line IDENTICAL across the text layer, psm 6 and psm
+4): rule 21(2) — on a close-out the clearing member pays CDSC an ADDITIONAL
+amount equal to 20 PERCENT of the closed-out transaction value. C-07's 20%
+is now PRIMARY_CONFIRMED (further independently confirmed by the five C-07
+SECONDARY_VERIFIED rows). Rule 19(1) sets the T+2 clearing window
+(close-out trigger); rule 20(1) covers short delivery (close-out of the
+shortfall quantity); rule 23(3) routes client-side settlement failure into
+rule-19 close-out. (2) A63 = विद्युतिय निर्देशन पुर्जी प्रयोग सम्बन्धी
+कार्यविधि, २०७५ — CDSC's EDIS Use Working Procedures (the bylaws-listing
+entry 'Mode of operation for EDIS', upload path 2018_10_04), fetched
+(HTTP 200, 501,235 bytes; PDF 1.3, 6 pages, scanner producer; the embedded
+text layer is CID-mangled) and OCR'd per the OCR EVIDENCE RULE (psm 6 over
+all 6 pages + psm 4 cross-checks on pp. 3/4/5 — the rule-7(ग) 11-AM line
+identical across both): rule 5(क) — the client issues the EDIS within T+2
+(OCR-garbled T+n tokens flagged); rule 7(ग) — DP entry by 11:00 AM of the
+designated clearing date, OCR-READ HOUR, FLAGGED (not build-critical until
+independently confirmed; the secondary rows record ~10:00 AM / early
+afternoon — the 11:00-vs-~10:00 discrepancy queued Gate 002); rule 9 — the
+DP compensates the client for close-out losses caused by untimely DP
+execution. (3) CHEAP-LEAD attempt evidence: the SEBON AR FY 2080/81 [A60]
+(re-fetched: HTTP 200, 26,773,499 bytes, matching the register record
+byte-for-byte; full 114-page OCR re-run) and the SEBON AR FY 2081/82
+(located on the sebon.gov.np/annual-report listing, entry dated 2025-12-31;
+fetched: HTTP 200, 23,680,433 bytes, 123 pages, Preeti text layer decoded)
+were BOTH searched (full-text OCR + text-layer decode + ASCII-term grep)
+for close-out / EDIS / short-delivery / settlement-default content — NO
+such sections exist in either AR (only general CDSC-role descriptions);
+A25's five-year close-out total is NOT reproduced in either AR. The A59
+directive was re-fetched (HTTP 200, 1,556,330 bytes — byte-identical size
+to the register record) and point 19 re-read (the T+1/T+2
+funds-availability point internally corroborating the settlement
+framework). (4) research/conflicts.md C-07 updated with the primary-text
+outcome block (the existing SECONDARY_VERIFIED rows untouched). REGISTER:
+146 data rows = 60 (part 1) + 86 (part 2); A62/A63 series-grouped after
+A61; PRIMARY_CONFIRMED 6 -> 8 (A62, A63). Full OCR transcripts + all PDFs
+retained in session staging (not committed; bulk-data ban).
