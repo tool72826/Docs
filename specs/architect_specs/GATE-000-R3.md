@@ -352,7 +352,7 @@ Independently verified at HEAD 6fa47c26 against the 43ac3a5 baseline: exactly
 two fields differ. L06.claim carries the intended fix. L14.exact_quote is
 WRONG — "MODELING VOLATILITY DYNAMICS OF THE NEPSE STOCK EXCHANGE INDEX:
 EVIDENCE FROM GARCH-FAMILY MODELS" where the 43ac3a5 baseline (and the
-published title) reads "MODELING VOLATILITY DYNAMICS OF THE NEAL STOCK
+published title) reads "MODELING VOLATILITY DYNAMICS OF THE NEPAL STOCK
 EXCHANGE INDEX: EVIDENCE FROM GARCH-FAMILY MODELS". The implementer's
 self-diagnosis (emission slip; the read-back compared the pushed file
 against the session's own payload) is confirmed and credited.
@@ -371,7 +371,7 @@ artifacts are integrity incidents, not style issues.
    last verified baseline blob (currently 43ac3a5) by a mechanical
    substring edit executed programmatically on the fetched bytes. Root cause
    of the L14 recurrences: regeneration normalises rare tokens toward the
-   dominant token ("NEAL" -> "NEPSE"); L14.exact_quote was corrupted
+   dominant token ("NEPAL" -> "NEPSE"); L14.exact_quote was corrupted
    repeatedly this way (slip register #9 and #15, then 2a9ec4a8 "NEP", then
    6fa47c26 "NEPSE").
 2. COMMIT-MESSAGE HYGIENE. Commit messages describe the change, never the
@@ -424,7 +424,7 @@ unchecked. No Gate 001. No engine code.
 ---
 
 ## ARCHITECT ASSESSMENT OF R3.4b2-FIX (at 1a2e0030): ACCEPTED AND CLOSED. (2026-12-06)
-Independently verified: 54a012a8 patch changes ONLY L14 (NEPSE -> NEPAL), L06
+Independently verified: 54a012a8 patch changes ONLY L14 (NEPSE -> NEAL), L06
 untouched, so the register = 43ac3a5 baseline + exactly one field (L06.claim).
 5aa36b0f ACTUALLY delivered verification_log.md (+83/-15) with the §C2
 disposition and the new §C3 integrity incident. 1a2e0030 = one-line tick.
@@ -750,8 +750,8 @@ grazes. Shrink both surfaces.
 SPEC:
 1. CREATE specs/architect_specs/CHECKLIST.md — the live checklist ONLY (the boxes
    R3.1 .. R3.6 with their current tick states, copied byte-for-byte from the
-   checklist region of GATE-000-R3.md). ~25 lines. All future ticks edit THIS
-   file only. Add a one-line header pointing to GATE-000-R3.md for the spec text.
+   checklist region of GATE-000-R3.md). All future ticks edit THIS file only.
+   Add a one-line header pointing to GATE-000-R3.md for the spec text.
 2. FREEZE the checklist region of GATE-000-R3.md: replace the live boxes with a
    single pointer line to CHECKLIST.md. Do NOT alter any architect-quoted block.
    The R3.5 SPLIT verbatim copy stays as evidence.
