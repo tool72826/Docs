@@ -1,6 +1,6 @@
 # NEPSE Cost & Tax Model — Gate 000
 
-Last updated: 2026-12-03 (verification pass 10:36–10:45 UTC; C-02 and C-07 resolved). All rates are effective-dated; the engine MUST load these from `configs/costs.yaml` (effective-dated), never hard-code. Statuses reference source_register.csv.
+Last updated: 2026-12-10 (R3.5b session: C-01 primary pass — B25/A64 official IRD anchors, A65 notice reproduction, A66 pending; C-07 architect RULING 4 EDIS actor/stage reclassification). All rates are effective-dated; the engine MUST load these from `configs/costs.yaml` (effective-dated), never hard-code. Statuses reference source_register.csv.
 
 ## 1. Per-transaction fee stack (secondary market, ordinary equity trades)
 
@@ -38,10 +38,10 @@ Last updated: 2026-12-03 (verification pass 10:36–10:45 UTC; C-02 and C-07 res
 - Resident entities: 10%; others/non-residents: 25% [B01].
 - Holding period counted **in days from buy settlement; exactly 365 days = short (higher) rate** [B04].
 - Cost basis: **WACC** recorded in MeroShare (includes buy-side charges); oldest lots sold first [B02, B04]; bonus/right shares lower WACC and raise later gain [B01].
-- CGT mechanics marked `SECONDARY_VERIFIED`; IRD confirmation is a Gate 002/003 condition.
+- CGT mechanics: the window-2 statutory rates + the advance-collection and FINAL-tax treatment are now official-text-anchored [B25, A64 — PRIMARY_CONFIRMED, OCR-flagged per the evidence rule]; the window-3 rates are anchored by the s.18(1) gazette-notice reproduction [A65, SOURCE_CONFIRMED] + the SECONDARY_VERIFIED rows [B01, B03, B14, B26, B29, B30]; WACC cost basis and the exactly-365-days boundary remain SECONDARY_VERIFIED [B02, B04, B16]. Effective boundary: the table uses 2026-09-22 (secondary consensus); the s.18(1) PUBLICATION date Bhadra 31, 2083 (2026-09-16) may make the legal start 6 days earlier — Gate 002 residual (4 trading days of window assignment at stake).
 
 ### 1.3 Settlement failure (risk modelling, not baseline cost)
-- Missed EDIS → Short Delivery → close-out penalty **20% of total trade value** — `SECONDARY_VERIFIED` across five sources [A24, A50, A51, A52, A53]; EDIS deadline T+1 (~10:00 AM per guides; brokers advise by T+1) [A24, A26, A50, A53]. AS-0003's scenario-only treatment retained pending CDSC bylaw primary text (Gate 002). Five-year realized close-out total Rs 486.3M with FY-wise breakdown [A25]; Auto-EDIS feasibility study with SEBON (Nov 2026, initially secondary-market purchases only) [A25].
+- Missed EDIS → Short Delivery → close-out penalty **20% of the closed-out transaction value** — `PRIMARY_CONFIRMED` [A62 clearing/settlement bylaw 2069 rule 21(2)] + the five SECONDARY_VERIFIED rows [A24, A50, A51, A52, A53]. EDIS deadlines (architect RULING 4, 2026-12-10 — ACTOR/STAGE DISTINCTION, pending confirmation): the client issues the EDIS within the T+2 window [A63 rule 5(क)] (brokers advise acting by T+1 as safety advice — A53; the secondary ~10:00 AM / early-afternoon figure is the CLIENT authorisation deadline — A24/A50/A53/A26), and the DP completes entry by 11:00 AM of the designated clearing date [A63 rule 7(ग) — OCR-read hour, flagged, not build-critical until independently confirmed]. AS-0003's scenario-only treatment retained; status decision open to the Architect with the 20% primary-anchored. Five-year realized close-out total Rs 486.3M with FY-wise breakdown [A25]; Auto-EDIS feasibility study with SEBON (Nov 2026, initially secondary-market purchases only) [A25].
 
 ## 2. Account-level (annual/one-off) — context for strategy sizing, not per-trade costs
 - Demat (BO) account: opening **Rs 50** one-time; annual maintenance **Rs 100**; MeroShare online access **Rs 50/yr**; pledge (rokka) **Rs 50/company**; account freeze Rs 25; on-market transfer Rs 25/BO/stock/settlement ID; max 2 demat accounts per citizen. [A24, A45] `SECONDARY_VERIFIED` (broker rate card + guide)
@@ -60,8 +60,8 @@ Buy 100 units at Rs 500 (turnover Rs 50,000); sell at Rs 600 (Rs 60,000) within 
 
 ## 5. Open items (Gate 002/003 conditions; updated 2026-12-03)
 1. ~~Commission schedule resolution (C-02)~~ **RESOLVED** — residual: SEBON commission directive text (primary) + second broker rate card verbatim.
-2. Primary confirmation of CGT windows (Finance Act 2083 text; Nepal Gazette Asoj 5 vs Bhadra 31 residual; IRD PDF at ird.gov.np/content/13609 located [B25]) — C-01.
-3. ~~Close-out penalty 20% (C-07)~~ **RESOLVED at secondary level (5 sources)** — residual: CDSC bylaw primary text + the 25% split detail [A52].
+2. ~~Primary confirmation of CGT windows~~ **PARTIALLY RESOLVED (R3.5b)**: window-2 rates + the final-tax treatment now PRIMARY_CONFIRMED [B25 IRD schedule; A64 IRD Finance Act 2083 booklet]; the exemption instrument anchored by the A65 reproduction (masthead Bhadra 31, 2083; 3.75%/5%; s.18(1) Finance Act 2083) with the official gazette text still pending [A66] — residuals: publication-date confirmation and the EFFECTIVE BOUNDARY (publication 2026-09-16 vs secondary-consensus 2026-09-22) — C-01.
+3. ~~Close-out penalty 20% (C-07)~~ **RESOLVED at primary level** [A62 rule 21(2)] — residuals: the 25% windfall-gain detail [A52]; the EDIS deadline-hour confirmation (architect RULING 4 actor/stage distinction — DP entry 11:00 vs client authorisation ~10:00), Gate 002.
 4. Dividend tax FY 2083/84 schedule + mutual-fund dividend rate.
 5. WACC mechanics for bonus/right shares (cost attribution of bonus units) from IRD/MeroShare documentation.
 6. Reconcile model against a real contract note [B23].
