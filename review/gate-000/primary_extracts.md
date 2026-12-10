@@ -2,14 +2,17 @@
 
 Per the architect CORRECTION 2 (R3.5b session input, relayed 2026-12-10):
 the 86-row source_register_part2.csv exceeds the Architect's extraction-channel
-capacity, so the five PRIMARY_CONFIRMED regulatory rows are republished here for
+capacity, so the PRIMARY_CONFIRMED regulatory rows are republished here for
 verbatim verification. Built PROGRAMMATICALLY from source_register_part2.csv
 (no re-typing; every field a machine copy). Sync rule: regenerate at every future
 register touch that changes a PRIMARY_CONFIRMED row.
 
-Register state at generation: Docs 82d9c3eb (146 data rows = 60 + 86;
-PRIMARY_CONFIRMED 8 = 5 regulatory [A59-A63, this file] + 3 data-source
-[D05, D06, D17]). Generated 2026-12-10, R3.5b session.
+Register state at generation: R3.5b register push (150 data rows = 60 + 90;
+PRIMARY_CONFIRMED 10 = 7 regulatory [this file: A59-A64, B25] + 3 data-source
+[D05, D06, D17]). Regenerated 2026-12-10, R3.5b session: B25 completed its PRIMARY_PENDING
+journey (the IRD schedule PDF fetched) and A64 (IRD Finance Act 2083 booklet) was added,
+so the file grew from the architect's original five rows (A59-A63) to seven per the sync
+rule; the A62/A63 notes fields carry the architect RULING 4 actor/stage reclassification.
 
 ## A59 — PRIMARY_CONFIRMED
 
@@ -70,3 +73,27 @@ confidence: high
 accessed_at_utc: 2026-12-10T02:09:00Z  accessed_at_npt: 2026-12-10T07:54:00+05:45
 exact_quote: ५. ग्राहकले 1:2 भित्र विद्युतिय निर्देशन पुर्जी जारी गर्नुपर्ने: (क) ग्राहकले आफूले कारोबार गरेको धितोपत्रको राफसाफ समयावधि 143 भन्दा अगावै अर्थात्‌ 1-2 भित्रमा नै विद्युतिय निर्देशन पुर्जी जारी गरि सक्नु cy ) ohana ... (ग) बुँदा (क) र (ख) अनुसार प्रविष्टि गर्दा निक्षेप सदस्यले हरेक कारोबारको राफसाफका लागि तोकिएको मिति (43) को बिहान ११ बजे भित्रमा गरी सक्नुपर्ने छ।
 notes: R3.5a4 (C-07 primary pass). Located via the cdsc.com.np/bylaws listing (entry 'Mode of operation for EDIS', upload path 2018_10_04). Fetch: curl --http1.1 + browser UA (HTTP 200, 501,235 bytes; PDF 1.3, 6 pages, scanner producer - the embedded text layer is CID-mangled). OCR per the OCR EVIDENCE RULE: tesseract 5 nep+eng @300 DPI (pdftoppm; psm 6 over all 6 pages + psm 4 cross-checks on pp. 3/4/5 - the rule-7(ga) 11-AM line identical across psm 6/psm 4). OCR-FLAGS per the R3.5a4 spec: the deadline HOUR ('बिहान ११ बजे' = 11:00 AM of the designated clearing date) is an OCR-READ value - NOT build-critical until independently confirmed; the secondary rows (A50/A53/A24/A26) record '~10:00 AM / early afternoon T+1' for the CLIENT authorisation step - per architect RULING 4 (2026-12-10) the 11:00-vs-~10:00 difference is an actor/stage distinction (client EDIS authorisation deadline vs DP entry deadline), pending confirmation, queued for Gate 002; the T+2 window (A62 rule 19(1) / A63 rule 5(ka)) is the official window and A53's T+1 is broker safety advice, not the rule. The T+n tokens are OCR-garbled: '1:2'/'1-2' = T+2; '143' and '(43)' = garbled T-designation markers; '(140),(41),(142)' = T+0/T+1/T+2 - all flagged (the T+2 settlement itself is separately corroborated as SECONDARY_VERIFIED). Rule 5(kha) verbatim (psm 4): 'सफ्टवेयरमा हरेक दिन निर्देशन पुर्जी जारी गर्दा कारोबार हुने दिनहरू मध्ये पहिलो दिन (140), दोश्रो दिन (41) र तेश्रो दिन (142) को कारोबारको मात्र निर्देशन पुर्जी जारी गर्न सकिने व्यवस्था गरिनेछ |'. Rule 9 (DP-liability) verbatim (psm 6): 'ग्राहकले जारी गरेको विद्युतिय निर्देशन पुर्जीको कार्यान्वयन निक्षेप सदस्यले समयमा नै नगरेको कारणले ग्राहक क्लोज आउटमा परेमा सो बापतको क्षतिपूर्ति निक्षेप सदस्यले बेहोर्नु पर्नेछ |'. Preamble cites the Central Depository Service Bylaws 2068 (2nd amendment 2073) rule 29 and the CDS Service Regulation 2067 rule 30. Full OCR transcript + PDF retained in session staging (not committed; bulk-data ban).
+
+## A64 — PRIMARY_CONFIRMED
+
+source_id: A64
+source_url: https://ird.gov.np/content/13632/economic-act--2083---information-booklet-on/
+source_type: official_pdf
+status: PRIMARY_CONFIRMED
+affects_module: costs
+confidence: high
+accessed_at_utc: 2026-12-10T07:41:00Z  accessed_at_npt: 2026-12-10T13:26:00+05:45
+exact_quote: नेपाल धितोपत्र बोर्डमा सूचीकरण भएको निकायको हितको निःसर्गबाट प्राप्त लाभमा बासिन्दा प्राकृतिकको हकमा ३६५ दिन भन्दा बढी अवधि स्वामित्वमा रहेकोमा ७.५ प्रतिशत र ३६५ दिन वा सोभन्दा कम अवधि स्वामित्वमा रहेकोमा १० प्रतिशतका दरले पुँजीगत लाभ कर अग्रिम असुल गर्ने व्यवस्था गरिएको र सो लाभ रकमलाई आय विवरण पेश गर्न नचाहनेको हकमा अन्तिम रुपमा कर क्ट्री हुने भुक्तानी मानिएको छ ।
+notes: R3.5b (C-01 primary pass). Located on the ird.gov.np exemption-category listing (entry 'आर्थिक ऐन, २०८३ : कर छुट, सहुलियत र अन्य ब्यवस्था सम्बन्धी जानकारीमूलक पुस्तिका'; PDF embedded in the page HTML on the GoN media host). Fetch: curl --http1.1 + browser UA (HTTP 200, 737,043 bytes; PDF 1.7, 49 pages, Word 2016, CreationDate 2026-09-07 = pre-exemption Bhadra 2083). Text layer glyph-mangled (Kalimati class) so the booklet was OCR'd per the OCR EVIDENCE RULE: tesseract 5 nep+eng @300 DPI (pdftoppm; psm 6 over all 49 pages + psm 4 cross-check on p.11 - the passage identical; one OCR token garbled: 'kTRI' for kataTI in the final sentence, flagged). OCR-read values corroborated: 7.5/10/365 by B25 (now the official schedule itself), B27, B14, B01; the ADVANCE-collection + FINAL-tax treatment corroborated by B02/B04/B16 and B33 - the final-tax designation moves from SECONDARY to official-text-anchored. The booklet predates the Asoj s.18(1) exemption notice and carries the pre-exemption rates only. Full OCR transcript + PDF retained in session staging (not committed; bulk-data ban).
+
+## B25 — PRIMARY_CONFIRMED
+
+source_id: B25
+source_url: https://ird.gov.np/content/13609/tax-rate-for-natural-persons-for-the
+source_type: official_pdf
+status: PRIMARY_CONFIRMED
+affects_module: costs
+confidence: high
+accessed_at_utc: 2026-12-10T07:34:00Z  accessed_at_npt: 2026-12-10T13:19:00+05:45
+exact_quote: (३) नेपाल धितोपत्र बोर्डमा सूचीकरण भएको निकायमा तीन सय पैसट्टी दिनभन्दा बढी अवधि स्वामित्वमा रहेको हितको निःसर्गबाट प्राप्त लाभको हकमा सात दशमलव पाँच र तीन सय पैसट्ठी दिन वा सोभन्दा कम अबधि स्वामित्वमा रहेको हितको निःसर्गबाट प्राप्त लाभको हकमा दश प्रतिशतका दरले कर लाग्नेछ।
+notes: R3.5b (C-01 primary pass). The PDF-viewer barrier of the verification pass is resolved: the schedule PDF embedded in the page HTML (GoN media host giwmscdnone.gov.np, extracted from the fetched page bytes) fetched via curl --http1.1 + browser UA (HTTP 200, 541,123 bytes; PDF 1.5, 6 pages, Microsoft Word 2016 producer, CreationDate 2026-08-07 = 22 Shrawan 2083, matching the page title 'आ.व.२०८३।०८४ लागि करको दर प्राकृतिक व्यक्तिको लागि'). TYPED document but the embedded text layer is glyph-mangled (Kalimati-class), so the quote is OCR-derived per the OCR EVIDENCE RULE: tesseract 5 nep+eng @300 DPI (pdftoppm; psm 6 over all 6 pages + psm 4 cross-check - the capital-gains block identical). The schedule is the WINDOW-2 statutory text published at FY start and NOT updated for the Asoj s.18(1) exemption: listed-entity (NEPSE) gains of resident natural persons 7.5% (>365 days) / 10% (<=365 days) - the rates corroborated by B27 (Bill stage), B14 and kharchapatra B01; the 365-day token OCRs with the ta/thha ambiguity ('paisattI/paisatThI') - flagged, value corroborated by the secondary rows. The same page also carries non-resident individuals 25% and non-business land/buildings 7.5% (>=5 yrs) / 10% (<5 yrs), and the slabs 1/10/20/27/29 + 2% ss-service surcharge for single residents. The ird.gov.np page is STILL LIVE with this pre-exemption schedule (checked 2026-12-10) - the class of '10%/7.5% as current' post-notice sources (B33). The post-notice effective rates are carried by the s.18(1) gazette notice (A65 reproduction; A66 official text pending). Full OCR transcript + PDF retained in session staging (not committed; bulk-data ban).
