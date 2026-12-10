@@ -474,7 +474,7 @@ ALL return 401 "WARNING: UNAUTHORIZED ACCESS" without the SPA session
 token: new domain /api/nots/market/notices, /api/nots/notices,
 /api/nots/market/notice, /api/nots/application/notices; old domain
 nepalstock.com.np /api/nots/market/notices + 2 siblings; the SPA bundle
-main.6ca32ef2df433b06ad55.js attaches an Authorization header from
+main.6ca32ef2df433b06ed55.js attaches an Authorization header from
 currentUser().accessToken, so the listing cannot be enumerated without
 credentials; the public surface is the fetchFiles family
 (/api/nots/application/fetchFiles?encryptedId=... and
