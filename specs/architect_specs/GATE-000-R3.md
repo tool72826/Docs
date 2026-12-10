@@ -63,7 +63,7 @@ c464222 silently corrupted row L13's exact_quote by dropping the word "the":
   current  (c464222): "...illuminating dynamic market ..."
 1. Restore L13 exact_quote to the 81a577a baseline wording EXACTLY. Change
    nothing else in that row.
-2. Read back source_register_part2.csv.csv at the NEW commit SHA and diff EVERY row
+2. Read back source_register_part2.csv at the NEW commit SHA and diff EVERY row
    against the 81a577a baseline. The ONLY permitted differences are the D15 and
    D16 insertions and this L13 restoration. Report the diff result explicitly.
 3. Then tick [x] R3.2 in the spec file, push, STOP. Report SHA + next unchecked.
@@ -81,7 +81,7 @@ c464222 silently corrupted row L13's exact_quote by dropping the word "the":
 
 ## VERIFICATION RULE (binding, all future items)
 - raw.githubusercontent.com/.../main/... can serve STALE content. ALWAYS verify
-  at an explicit commit SHA.
+   at an explicit commit SHA.
 - The commits API can also be stale. Authoritative head =
   GET /repos/tool72826/Docs/git/refs/heads/main
 - For any register-touching item, read the ACTUAL CSV rows at that SHA.
@@ -188,15 +188,15 @@ Stonk/PROJECT_MEMORY.md. Required:
 4. Complete the commit table with real SHAs and GitHub timestamps through
    c8f88ae, including b861401, 22c7754, 9ad82d6, 6fe475c, 43ac3a5, 8db516e, c8f88ae.
 5. Blockers: #4 Google Drive — RESOLVED FOR READ (DriveAbout.Get and file listing
-   succeed; account quota 15 GB, ~238 KB used). Write operations UNTESTED.
-   DVC remote configuration remains DEFERRED to Gate 002 per the do-not-build list.
+   succeed; account quota 15 GB, ~238 KB used). Write operations UNTESTED. DVC
+   remote configuration remains DEFERRED to Gate 002 per the do-not-build list.
    Mark #3 and #5 (spec loss) RESOLVED by the durable-spec protocol.
 6. Keep the do-not-build list intact. No Gate 001. No engine code.
 7. Mirror the same state to Stonk/PROJECT_MEMORY.md and verify via get_commit
    full patch (private repo has no raw fallback).
 
 ## R3.4c SCOPE (record now, execute later)
-- Formalise LOCATED as the 9th status in the verified_facts.md taxonomy: "source
+- Formalise LOCATED as a 9th status in the verified_facts.md taxonomy: "source
   registered (URL or user-provided inventory known), content NOT yet fetched
   or audited by GLM — the non-authority counterpart to PRIMARY_PENDING." D14 stays
   LOCATED. Do not re-tag it.
@@ -366,7 +366,7 @@ artifacts are integrity incidents, not style issues.
 
 ## NEW BINDING RULES (architect, binding, effective immediately)
 
-1. BASELINE-DERIVED CONSTRUCTION. Never re-emit register rows from memory, a
+1. BASELINE-DERIVED CONSTRUCTION. Never re-em register rows from memory, a
    schema, or a generator. Every register repair must be constructed from the
    last verified baseline blob (currently 43ac3a5) by a mechanical
    substring edit executed programmatically on the fetched bytes. Root cause
@@ -478,7 +478,6 @@ TRANSFORMATION of exactly one field in exactly 76 rows. Do not re-emit rows.
 
 Then: push CSV, push log, tick [x] R3.4b3, push, STOP.
 Use the mandatory report template. No Gate 001. No engine code.
-
 ---
 
 ## ARCHITECT ASSESSMENT OF R3.4b3 (at e8de8f92): ACCEPTED.
@@ -503,7 +502,7 @@ Then execute R3.4c1 ONLY in this session.
 BASELINE-DERIVED CONSTRUCTION now applies to EVERY file write, not just register
 rows. For an append: fetch the current file bytes at the last verified SHA,
 concatenate the new block bytes, push. NEVER re-emit existing content. Rationale:
-be4cdf88's whitespace drift had the root cause as the L14 token drift —
+be4cdf88's whitespace drift had the same root cause as the L14 token drift —
 regeneration of content that should have been copied. Copying makes drift
 impossible by construction.
 
