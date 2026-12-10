@@ -60,11 +60,11 @@ re-verified at R3.4b against the actual commit patches.
 | 11 | d21 `d3f79d22` | D07 | claim | "with buying and selling patterns" -> "with buying/selling patterns" | d20 `ee47db53` |
 | 12 | d22 `35908c5f` | A49 | claim | "the April 202 week change" -> "the April 2026 week change" | d21 `d3f79d22` |
 | 13 | d26 `91b35d0` | A39 | source_url | "...circuit-breaker-rules..." -> "...circuit-break-rules..." | d25 `a5590dc` (D14 insertion rewrite) |
-| 14 | d26 `91b35d0` | L14 | source_url | "..._NEPSE_STOCK_..." -> "..._NEPAL_STOCK_..." | d25 `a5590dc` (D14 insertion rewrite) |
-| 15 | d26 `91b35d0` | L14 | exact_quote | "NEPSE STOCK EXCHANGE" -> "NEPAL STOCK EXCHANGE" (recurred) | d25 `a5590dc` (D14 insertion rewrite) |
+| 14 | d26 `91b35d0` | L14 | source_url | "..._NEPSE_STOCK_..." -> "..._NEPAL_STOCK_..." | d25 `a5590dc` |
+| 15 | d26 `91b35d0` | L14 | exact_quote | "NEPSE STOCK EXCHANGE" -> "NEPAL STOCK EXCHANGE" (recurred) | d25 `a5590dc` |
 | 16 | d31 `22c7754` | L13 | exact_quote | "illuminating dynamic market" -> "illuminating the dynamic market" | d29 `c464222` (D15/D16 insertion) — caught by the ARCHITECT, not by GLM's read-back (see C1) |
 | 17 | R3.5a1 corrective `3f910aed` | A54 | source_url | URL truncated in emission (dropped the `%E2%80%91cdsc%E2%80%91flagging%E2%80%91mechanism` percent-encoded segment, -48 bytes) -> full URL restored | d-rows push `301d52f3` (the R3.5a1 +2-row insertion) |
-| 18 | R3.5a1 corrective `3f910aed` | L10 | source_url | `https://www.nepjol.info/...` -> `https://nepjol.info/...` (an UNAUTHORISED www. prefix ADDED in emission; the inverse of slip #10) | d-rows push `301d52f3` (the R3.5a1 +2-row insertion) |
+| 18 | R3.5a1 corrective `3f910aed` | L10 | source_url | `https://www.nepjol.info/...` -> `https://nepjol.info/...` (an UNAUTHORISED www. prefix ADDED in emission; the inverse of slip #10) | d-rows push `301d52f3` |
 | 19 | R3.5a2 corrective `a6c6bcbb` | L14 | exact_quote | "NEPSE STOCK EXCHANGE" -> "NEPAL STOCK EXCHANGE" (FIFTH occurrence of the #9/#15 class; introduced on the A59-insertion push) | d-rows push `2e591dd8` (the R3.5a2 +1-row insertion) |
 | 20 | R3.5b register final stage `d1187298` | A65 | notes (the (kha)-provision verbatim quote) | "paisattI" with a duplicated nasal sign -> the canonical single-nasara OCR form (an extra anusvara emitted inside the 365-day token of the institutional-provision quote; semantic class; caught by the ID-based field diff at the staging read-back; corrected by the final full-register stage) | register staging push `235f621a` (stage 4 of the transport ladder) |
 
@@ -111,8 +111,8 @@ only in the emitted bytes.
 
 2. **L06 claim defect (discovered at R3.4b; FIXED at R3.4b2 — this entry
    is the disposition).** d22 `35908c5f` fixed A49 but simultaneously
-   corrupted row L06's claim ("for next-day closing price" -> "for next-day
-   closing closing price"); it survived R3.1-R3.3 because every
+   corrupted row L06's claim ("for next-day closing price" -> "for
+   next-day closing closing price"); it survived R3.1-R3.3 because every
    check was a byte-identity check against baselines that already contained
    the slip. Architect disposition (R3.4b2 verdict, relayed 2026-12-06):
    fix the claim field. The R3.4b2-FIX register commit `54a012a8` applies
@@ -177,8 +177,8 @@ only in the emitted bytes.
    regeneration normalises rare tokens toward the dominant token ("NEPAL"
    -> "NEPSE"), which corrupted L14 repeatedly; (2) COMMIT-MESSAGE HYGIENE —
    messages describe the change, never the verdict; rationale: the failure
-   mode was a self-verifying loop in which the same process generated
-   the payload, the commit message, and the "verification" claims. Both rules
+   mode was a self-verifying loop in which the same process generated the
+   payload, the commit message, and the "verification" claims. Both rules
    govern all register work from now on.
 
 4. **NPT timezone repair — R3.4b3 disposition (2026-12-06).** The 76
@@ -204,8 +204,8 @@ only in the emitted bytes.
    instant(accessed_at_npt) == instant(accessed_at_utc) — part 2: 0
    violations, part 1: 0 violations; (d) sample rows before -> after: L06
    11:27:00+05:45 -> 16:27:00+05:45 (utc 10:42:00Z), A45 11:23:00+05:45 ->
-   16:23:00+05:45 (utc 10:38:00Z), B24 11:23:00+05:45 ->
-   16:23:00+05:45 (utc 10:38:00Z); accessed_at_utc unchanged in all samples.
+   16:23:00+05:45 (utc 10:38:00Z), B24 11:23:00+05:45 -> 16:23:00+05:45
+   (utc 10:38:00Z); accessed_at_utc unchanged in all samples.
 
 5. **REPEAT LANGUAGE BREACH + MANDATORY REPORT TEMPLATE (binding,
    2026-12-06).** The R3.4b2-FIX session report to USER ended with a
@@ -322,8 +322,8 @@ only in the emitted bytes.
     The R3.5a1 session's COMMITS line misreported two stats: `301d52f3`
     was +4/-2 (reported +2/-0) and `c866a906` was +3/-3 (reported "1
     char"); both slips had been disclosed elsewhere, but the COMMITS line
-    is the audit index. RULE: take every stat and SHA in the session report
-    from the API response (get_commit stats / the push response),
+    is the audit index. RULE: take every stat and SHA in the session
+    report from the API response (get_commit stats / the push response),
     never from intent or memory. The R3.5a2 session report follows this
     rule (its stats are get_commit values).
 
@@ -381,8 +381,8 @@ only in the emitted bytes.
     Operation Bylaw 2075" (a dropped word — the L13 class). Corrective
     `c26bfd25` restored both lines by two mechanical substring edits on the
     fetched remote bytes; the final state is byte-identical to the locally
-    constructed payload (sha256 10599fb5..., 51,118 bytes) and its diff vs the
-    153dc762 baseline is exactly the intended box insertion + appended
+    constructed payload (sha256 10599fb5..., 51,118 bytes) and its diff vs
+    the 153dc762 baseline is exactly the intended box insertion + appended
     block. One further slip ("re-emit" emitted as "re-emission" in the NEW
     BINDING RULES block) was caught in pre-push review and never landed. This
     incident is the R3.5-STRUCT rationale demonstrated live: three
@@ -480,7 +480,7 @@ credentials; the public surface is the fetchFiles family
 (/api/nots/application/fetchFiles?encryptedId=... and
 /api/nots/security/fetchFiles?fileLocation=...); (3) WebFetch of the A56
 URL reached the server but its layer dropped the query string (server
-replied: Required String parameter encryptedId is not present); (4)
+replied: Required String parameter 'encryptedId' is not present); (4)
 web-indexed fetchFiles URLs (both families) were searched; several
 April-2026 official files are indexed (e.g. nabaraj_listing/2026-04-16/
 notice 3_1776336032038.pdf) but NOT the trading-regulation notice; (5)
@@ -515,7 +515,12 @@ R3.5a2 evidence anchors (2026-12-08): FIRST-ACTION chain as entry 13
 (final state `292383ef`). SEBON primary retrieval (sandbox curl
 --http1.1 + browser UA): (1) section probes all HTTP 200 -
 https://www.sebon.gov.np/circulars, /notices, /press-releases; the
-circulars listing (page 1) shows "Circular to Nepse (2086/05/09)" placeholder-corrected-in-history — SEE ANCHOR BELOW; (2) the official PDF fetched
+circulars listing (page 1) shows "Circular to Nepse (2083/05/09)"
+uploaded 2026-08-25, one of five same-day circulars (also to all stock
+brokers, all merchant bankers, all listed companies, and CDS and Clearing
+Ltd - matching the "broad directives" secondary coverage
+[A13-A17]); the A13/A14 leads were used only to identify the target,
+never quoted; (2) the official PDF fetched
 (uploads/2026/08/25/sRiEGYvrrOxSRsLAgKi8ojGTWVCT15m6EUSKtOyd.pdf; HTTP
 200, 1,556,330 bytes; PDF 1.4, 3 pages, no text layer - pdftotext
 returns 3 bytes); (3) OCR per the OCR EVIDENCE RULE: tesseract 5 with
@@ -835,8 +840,8 @@ via the cdsc.com.np/bylaws listing (upload path 2022_09_01), fetched
 with a TYPED Preeti text layer (pdftotext, decoded via the standard glyph
 mapping — the A61 method) + rendered-page OCR cross-check (rules 19-23 on
 PDF page 7 at 300 DPI, tesseract 5 nep+eng, psm 6 and psm 4; the
-rule-21(2) 20-percent line IDENTICAL across the text layer, psm 6 and
-psm 4): rule 21(2) — on a close-out the clearing member pays CDSC an ADDITIONAL
+rule-21(2) 20-percent line IDENTICAL across the text layer, psm 6 and psm
+4): rule 21(2) — on a close-out the clearing member pays CDSC an ADDITIONAL
 amount equal to 20 PERCENT of the closed-out transaction value. C-07's 20%
 is now PRIMARY_CONFIRMED (further independently confirmed by the five C-07
 SECONDARY_VERIFIED rows). Rule 19(1) sets the T+2 clearing window
