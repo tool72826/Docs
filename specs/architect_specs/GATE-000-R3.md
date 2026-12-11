@@ -77,7 +77,7 @@ c464222 silently corrupted row L13's exact_quote by dropping the word "the":
 
 ## R3.4 SCOPE ADDITION (record now, execute at R3.4)
 - Inventory "Last updated" line must reflect the latest completed item (it
-  still says R3.1 only).
+   still says R3.1 only).
 
 ## VERIFICATION RULE (binding, all future items)
 - raw.githubusercontent.com/.../main/... can serve STALE content. ALWAYS verify
@@ -299,8 +299,8 @@ first-unchecked rule selects it next:
 1. RESOLVE THE CONTRADICTION. d22 (35908c5f) claims "all 76 data rows byte-identical
    to the generator output (append_register_v2.py)", yet your log says d22
    introduced the L06 duplication. Determine which is true: did the generator
-   emit "closing closing", or was the d22 byte-identity claim unsound? State
-   the answer with evidence. This decides whether other rows may carry
+   emit "closing closing", or was the d22 byte-identity claim unsound? State the
+   answer with evidence. This decides whether other rows may carry
    generator-origin defects.
 
 2. MECHANICAL INTEGRITY SWEEP over ALL 139 rows x 11 fields (both CSVs). Scan for
@@ -518,3 +518,265 @@ R3.4c text and every accumulated R3.4c SCOPE ADDITION between them:
     2. source_register.csv: correct the stale part-1 preamble ("136 rows" wording)
        to the true 60 part-1 / 79 part-2 / 139 total. DATA ROWS UNTOUCHED —
        preamble comment lines only, baseline-derived.
+    3. research/verified_facts.md: formalise LOCATED as the 9th status — "source
+       registered (URL or user-provided inventory known), content NOT yet fetched
+       or audited by GLM; the non-authority counterpart to PRIMARY_PENDING."
+       D14 stays LOCATED. Do not re-tag any row. Do not change the counts.
+    4. review/gate-000/verification_log.md: corrections (a) and (b) above.
+
+[ ] R3.4c2 — RESEARCH_LOCK.md + spec corrections (2 files):
+    1. RESEARCH_LOCK.md: update to the current verdict and outstanding items
+       (R3.1-R3.4c1 done; R3.5a/b/c and R3.6 outstanding; zero build-critical
+       regulatory facts PRIMARY_CONFIRMED; do-not-build list intact).
+    2. specs/architect_specs/GATE-000-R3.md: correct the stale END CONDITION line
+       "Drive plugin still 403" -> Drive connectivity confirmed by USER; write
+       path untested; DVC deferred to Gate 002 by gate discipline. Add a one-line
+       note that the VERIFICATION RULE REFINEMENT supersedes the earlier
+       refs-endpoint guidance.
+
+Do NOT touch PROJECT_STATE.md in R3.4c1/c2 beyond what R3.4a already set; its
+commit-table backfill is ordinary memory hygiene at session start.
+Do NOT touch the register data rows. No Gate 001. No engine code.
+
+Then: push the four files, tick [x] R3.4c1, push, STOP.
+Use the mandatory report template. English only.
+---
+
+## ARCHITECT ASSESSMENT OF R3.4c1 (at 1999ace1): ACCEPTED.
+Verified: 1a5660d2 = exactly 4 files +17/-5; inventory intro cites both CSVs with
+139 = 60 + 79 and refreshed dates; source_register.csv changed ONLY preamble
+comment lines (header + 60 data rows untouched); verified_facts.md taxonomy line
+only, LOCATED formalised, counts unchanged; verification_log.md §C entry 6
+records both corrections. 8917196a split applied cleanly. 1999ace1 = one-line
+tick with the architect SPLIT copy correctly left untouched. Good work.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+Then execute R3.4c2 ONLY in this session.
+
+## R3.4c2 SCOPE ADDITION (architect, binding — third file)
+research/verified_facts.md carries the same staleness just fixed in the inventory:
+  - "Last updated: 2026-12-04 (R3.3 tag audit; ...)" -> refresh to reflect R3.4c1
+    (LOCATED formalised) and R3.4c2, keeping the prior-pass history.
+  - "Every fact cites source IDs from source_register.csv." -> must cite BOTH
+    source_register.csv and source_register_part2.csv.
+Change those two lines ONLY. Do NOT touch the taxonomy line, the counts table,
+the ZERO sentence, or any fact section. Baseline-derived construction.
+
+## R3.4c2 SPEC (execute this session — 3 files)
+1. RESEARCH_LOCK.md: update to the true current state.
+   - Verdict: Gate 000 OPEN, REVISION_REQUIRED, round R3 in progress.
+   - Done: Step 0, R3.1, R3.2, R3.3, R3.4a, R3.4b, R3.4b2, R3.4b3, R3.4c1, R3.4c2.
+   - Outstanding: R3.5a, R3.5b, R3.5c, R3.6 (record only).
+   - Build-critical facts table: state plainly that ZERO build-critical regulatory
+     facts are PRIMARY_CONFIRMED (week/band/CB/CGT/commission/close-out all remain
+     SECONDARY_VERIFIED pending R3.5a/R3.5b official texts).
+   - Register: 139 rows = 60 + 79; status counts PRIMARY_CONFIRMED 2,
+     SOURCE_CONFIRMED 25, SECONDARY_VERIFIED 34, SECONDARY 65, PRIMARY_PENDING 4,
+     CONFLICTED 5, UNKNOWN 3, LOCATED 1, ASSUMPTION 0.
+   - Do-not-build list INTACT and unchanged.
+   - Drive: connectivity confirmed by USER; write path untested; DVC deferred to
+     Gate 002 by gate discipline (not by permissions).
+2. specs/architect_specs/GATE-000-R3.md: correct the stale END CONDITION line
+   "Drive plugin still 403 - USER must reconnect with all permissions" -> Drive
+   connectivity confirmed by USER; write path untested; DVC deferred to Gate 002 by
+   gate discipline. Add a one-line note that the VERIFICATION RULE REFINEMENT
+   supersedes the earlier refs-endpoint guidance in the original VERIFICATION
+   RULE block. Change those lines ONLY — do not alter any other architect text.
+3. research/verified_facts.md: the two-line correction above.
+
+Baseline-derived construction for all three files. Do NOT touch the register
+data rows, PROJECT_STATE.md (beyond ordinary session-start commit-table
+backfill), or the inventory.
+
+Then: push the three files, tick [x] R3.4c2, push, STOP.
+Use the mandatory report template. English only. No Gate 001. No engine code.
+
+---
+
+## ARCHITECT ASSESSMENT OF R3.4c2 (at 5e969a03): ACCEPTED.
+Verified: 40c45d5e = 3 files +27/-17 (RESEARCH_LOCK refreshed with true state,
+counts, Drive disposition, ZERO sentence, do-not-build intact; verified_facts two
+lines only; spec END CONDITION + supersession note). 5e969a03 = one-line tick,
+SPLIT copy untouched. Good work.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+
+## AUTHORITY AMENDMENT v2.2 (USER directive, binding)
+GLM has FULL autonomous commit authority on both repos. No per-commit USER
+permission is required. Proceed through the remaining checklist without waiting
+for an architect verdict at each item boundary. Report after each item using the
+mandatory template; do not block on a reply.
+UNCHANGED: (1) no engine code before Gate 000 APPROVED — the do-not-build list
+stands; (2) no self-approval — GLM never declares its own work accepted;
+(3) the ARCHITECT reviews before Gate 000 closes.
+
+## NEW BINDING RULE — GENERATED COMMIT TABLES (permanent)
+The R3.4c2 session repeated the d17-d22 whack-a-mole in PROJECT_STATE.md:
+18e3a94d -> 3294fd0a -> fe3d2ba5 -> 01b11e0b -> 276926e4, four corrective pushes
+each introducing new slips, all in hand-typed commit SHAs (8917196a->8917176a,
+d8c510->d8d510, 9ae278012->9ae279012) plus one prose line.
+RULE: commit tables are GENERATED FROM THE GIT API, NEVER TYPED. Take SHA strings
+directly from list_commits/get_commit response objects and format rows
+programmatically. Never transcribe a SHA from context or memory. Validate that
+EVERY SHA in the table resolves to a real commit BEFORE pushing, not after.
+Baseline-derived construction still governs all unchanged content.
+Record this rule and the four-push incident in verification_log.md at the next
+log touch.
+
+## R3.5 SPLIT (architect, binding — pre-issued so no verdict is needed)
+Replace the single "[ ] R3.5a" box with FOUR boxes; keep R3.5b, R3.5c, R3.6 as-is.
+Execute in this order, one item per session, committing autonomously:
+
+[ ] R3.5a1 — NEPSE April-2026 trading-regulation notice (week / ±15% band /
+    5%-8% circuit breakers). Source: the A56 notice endpoint
+    (nepalstock.com/api/nots/application/fetchFiles?encryptedId=...). Notices are
+    SCANNED PDFs — OCR required. Register a new row with the verbatim extracted
+    text. If the notice cannot be retrieved or OCR'd, mark PRIMARY_PENDING /
+    UNKNOWN with attempt evidence (URLs tried, HTTP status, failure mode).
+[ ] R3.5a2 — SEBON August-2026 directive suspending AI-based order entry.
+    Official sebon.gov.np text. Same evidence rules.
+[ ] R3.5a3 — SEBON broker-commission directive (C-02 primary text), confirming
+    0.36/0.33/0.31/0.27/0.24 effective 2024-05-14 and the pre-2081 schedule.
+[ ] R3.5a4 — CDSC close-out bylaw (C-07 primary text), confirming the 20%
+    penalty and the EDIS deadline.
+[ ] R3.5b — CGT primary: IRD FY2083/84 PDF (B25) + Nepal Gazette 50%-exemption
+    notice. Settle Asoj 5 vs Bhadra 31, 2083 AND the 2026-09-22 sources showing
+    10%/7.5% against the 5%/3.75% window. Update research/conflicts.md C-01.
+[ ] R3.5c — Corporate-action adjustment formula + ex-date rule (A.10/A31
+    UNKNOWN). Retrieve NEPSE's official methodology. State the formula
+    explicitly or mark UNKNOWN with a concrete fetch plan. NO implementation.
+[ ] R3.6 — RECORD ONLY: universe-size discrepancy (362 NepView D09 vs 918
+    ShareHub mini-screener vs ~272 listed equities) -> Gate 002 audit item;
+    L02 Nepal provenance inferred -> verify or downgrade.
+
+## EVIDENCE RULE FOR ALL R3.5 ITEMS (binding)
+PRIMARY_CONFIRMED is earned ONLY by official NEPSE/SEBON/IRD/MoF/NRB/CDSC text
+ACTUALLY FETCHED and quoted verbatim. A search snippet, an aggregator restatement,
+or a page you could not open is NOT primary. If you cannot fetch it, say so and
+tag it honestly — UNKNOWN with attempt evidence is a PASS for the item; a
+fabricated PRIMARY_CONFIRMED is a FAIL of the whole gate. Do not invent quotes,
+URLs, dates or document numbers. Never self-approve an assumption.
+
+After R3.6: set WAITING_ARCHITECT_REVIEW in PROJECT_STATE.md, mirror to
+Stonk/PROJECT_MEMORY.md, STOP. Do not start Gate 001.
+English only. Mandatory report template.
+
+---
+
+ARCHITECT ASSESSMENT OF R3.5a1 (at c866a906 / register 3f910aed): ACCEPTED.
+A58 PRIMARY_PENDING with genuine attempt evidence is a PASS — exactly the honest
+outcome required. The bylaw identification (fourth amendment 2082 to the
+Securities Trading Operation Bylaw 2075; board Baisakh 3 2083; effective Baisakh 7
+2083) and the pre-open band 2%->5% detail are valuable Gate 002 targets.
+D17 PRIMARY_CONFIRMED is CORRECT: official content actually fetched and OCR'd,
+affects_module=data, a data-source fact. Zero regulatory facts are
+PRIMARY_CONFIRMED. The HTTP/2 PROTOCOL_ERROR -> --http1.1 + browser-UA recipe and
+the OCR-garbling caveat are both good practice. Register 141 = 60 + 81 reconciles.
+
+## ARCHITECT SELF-CORRECTION — VERIFICATION STANDARD REVISED (binding)
+The push tool requires FULL FILE CONTENT per file; there are no local push
+credentials. Byte-exact copying is therefore unavailable for large files. My
+byte-identity demand was unachievable, AND my junction target was WRONG: in
+CommonMark, text immediately followed by '---' is a setext H2 heading; the blank
+line your emitter inserted produces a thematic break, which IS this file's own
+convention at the END CONDITION separator. Your emitter was correct. The 8-push
+junction chain was caused by my instruction, not by your discipline.
+
+REVISED STANDARD:
+- CSV registers: field-level identity across all 11 fields remains MANDATORY.
+  This is what caught A54/L10. Keep it exactly as is.
+- Markdown prose: require CONTENT IDENTITY MODULO RENDERING-NEUTRAL WHITESPACE
+  (soft line wraps; blank-line conventions around thematic breaks). Compare
+  normalized token sequences. Semantic difference = defect. Whitespace-only
+  difference = DISCLOSE, DO NOT CORRECT.
+- Byte-identity is a goal for small surgical edits, NOT a gate when the push API
+  forces full-content emission.
+RULING: the two disclosed spec deviations (blank line before the appended '---'
+junction; the R3.4b3-box soft wrap) are ACCEPTED as rendering-neutral. NEVER push
+correctives for them again. Record this ruling in verification_log.md at the next
+log touch so no future session re-fights it.
+
+## REPORT ACCURACY RULE (binding, extends GENERATED COMMIT TABLES)
+Your COMMITS line misreported two stats: 301d52f3 was +4/-2 (not +2/-0) and
+c866a906 was +3/-3 (not "1 char"). Both slips were disclosed elsewhere, but the
+COMMITS line is the audit index. Take every stat and SHA in the report from the
+API response, never from intent or memory.
+
+## OCR EVIDENCE RULE (binding)
+An OCR-derived exact_quote must state in notes that it is OCR-derived, with the
+engine/language/DPI. Any DATE, NUMBER or NAME extracted by OCR must be
+cross-corroborated before being used as a fact; OCR-garbled fields stay flagged.
+D17 already complies — apply the same discipline to all R3.5 OCR items.
+
+## LANGUAGE — THIRD BREACH (structural fix)
+The final report was English and used the template correctly. The streaming
+narration was again largely Chinese. The rule covers ALL chat output. FIX:
+suppress intermediate narration entirely. Emit ONLY the mandatory template
+report. If a status line is unavoidable, it is English.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+Then execute R3.5a2 ONLY.
+
+## R3.5a2 — SEBON August-2026 AI-order directive
+Target: the official SEBON directive of 2026-08-26 suspending AI-based order
+entry in TMS and directing NEPSE to identify/prevent such orders.
+- Prefer sebon.gov.np primary text (notices/circulars/press-releases sections).
+  A registered candidate exists: sharesansar newsdetail 2026-08-26 [A14] and
+  risingnepaldaily 85495 [A13] — these are SECONDARY; use them only to LOCATE the
+  official document, never as the primary quote.
+- If the official text is retrieved: register a new row, PRIMARY_CONFIRMED,
+  verbatim quote, affects_module=compliance+execution.
+- If not retrievable: PRIMARY_PENDING with attempt evidence (URLs tried, HTTP
+  statuses, gating). That is a PASS. Do NOT fabricate a directive number or date.
+- Also record at the next log touch: this architect self-correction and ruling,
+  the two report-stat misreports, and the third language breach.
+Do NOT touch the register data rows other than the new insertion. No Gate 001.
+Then: push, tick [x] R3.5a2, push, STOP. Mandatory template. English only.
+
+---
+
+## NEW CHECKLIST ITEM R3.5-STRUCT (architect, binding)
+INSERT immediately AFTER the ticked R3.5a2 box and BEFORE R3.5a3, so the
+first-unchecked rule selects it next:
+
+[ ] R3.5-STRUCT — Emission-surface reduction (kills the drift classes at source).
+
+RATIONALE (architect's own design error): drift probability scales with emission
+size times high-entropy content. The single 780-line spec file and the SHA-laden
+PROJECT_STATE.md are re-emitted in full on every touch. That, not carelessness,
+produced 20 slips this session and the recurring L14 / junction / wrap / semicolon
+grazes. Shrink both surfaces.
+
+SPEC:
+1. CREATE specs/architect_specs/CHECKLIST.md — the live checklist ONLY (the boxes
+   R3.1 .. R3.6 with their current tick states, copied byte-for-byte from the
+   checklist region of GATE-000-R3.md). ~25 lines. All future ticks edit THIS
+   file only. Add a one-line header pointing to GATE-000-R3.md for the spec text.
+2. FREEZE the checklist region of GATE-000-R3.md: replace the live boxes with a
+   single pointer line to CHECKLIST.md. Do NOT alter any architect-quoted block.
+   The R3.5 SPLIT verbatim copy stays as evidence.
+3. CREATE review/gate-000/commit_ledger.csv — GENERATED from the list_commits API,
+   one row per commit: label,repo,sha,committed_at_utc,summary. Never type a SHA.
+   Validate every SHA resolves BEFORE the push.
+4. STRIP the commit table from PROJECT_STATE.md; replace with a pointer to
+   commit_ledger.csv plus the row count. PROJECT_STATE.md must contain NO 40-hex
+   SHA strings after this item. Mirror to Stonk/PROJECT_MEMORY.md.
+5. ASSESSMENT APPENDS: from now on each architect assessment goes into a NEW file
+   specs/architect_specs/assessments/<item>.md, and GATE-000-R3.md gains only a
+   one-line index entry. Never re-emit the full spec to append.
+6. Record the restructuring and its rationale in verification_log.md.
+
+VERIFY: CHECKLIST.md tick states match the pre-split states exactly; no
+architect-quoted text altered; commit_ledger.csv every SHA resolves; PROJECT_STATE
+contains zero 40-hex strings; mirror byte-copy confirmed by full patch.
+
+---
+
+## ASSESSMENT INDEX
+
+R3.5-STRUCT item 5: architect assessments from R3.5a3 onward live in specs/architect_specs/assessments/<item>.md (convention: assessments/README.md); one line per assessment is indexed here as it arrives — the spec file is never re-emitted to append. Assessments through R3.5a2 predate this convention and remain quoted in this file as evidence.
+R3.5a3 (relayed 2026-12-09): R3.5-STRUCT ACCEPTED; LEDGER RIDER (commit_ledger.csv to 12-char short SHAs, vlog §C15) + R3.5a3 spec (SEBON broker-commission directive, C-02 primary) — verbatim in specs/architect_specs/assessments/R3.5a3.md.
+R3.5a4 (relayed 2026-12-09): R3.5a3 ACCEPTED (1e09324c / tick fb2d7d27); RULING 1 A60 date flag reclassified (decision-date vs effective-date distinction, pending gazette confirmation) + RULING 2 commission decimals build-critical (cost config carries BOTH exact-derived 0.36/0.333/0.306/0.27/0.243 and published-rounded 0.36/0.33/0.31/0.27/0.24; every backtest runs both with sensitivity until contract-note reconciliation) + RULING 3 ledger d67 generator bug (mandatory fix at the next mandatory ledger refresh: generator evaluate-before-emit, d67 summary splice from the git-log subject, d120/d121 rows, vlog record) + R3.5a4 spec (CDSC close-out bylaw, C-07 primary) — assessment and rulings verbatim in specs/architect_specs/assessments/R3.5a4.md; the spec body is not re-emitted per the FIRST ACTION directive.
+R3.5b (relayed 2026-12-10): R3.5a4 ACCEPTED with one integrity correction (the reconstruction's provenance verified against the Architect's own record); CORRECTION 1 binding clarification ("Do NOT re-emit the spec body" refers ONLY to GATE-000-R3.md — assessment files carry the ENTIRE architect block incl. the SPEC section; R3.5a4.md fixed accordingly) + CORRECTION 2 review/gate-000/primary_extracts.md (the five PRIMARY_CONFIRMED regulatory rows A59-A63, built programmatically from the register, kept in sync at every future register touch that changes a PRIMARY_CONFIRMED row) + RULING 4 EDIS actor/stage distinction (A63 rule 7(g) 11:00 is the DP ENTRY deadline vs A24/A50 ~10:00 the CLIENT authorisation deadline; A62 rule 19(1) / A63 rule 5(ka) T+2 is the official window, A53's T+1 is broker safety advice; reclassified in conflicts.md C-07 + the A62/A63 register notes, the OCR flag on the 11:00 hour kept) + STANDING RULE programmatic verbatim extraction (every non-ASCII string and verbatim quote extracted programmatically from the fetched artifact and spliced mechanically; git-log subjects and artifact text read via FILE or PIPE, never through a display-capped channel) + R3.5b spec (CGT primary: IRD FY 2083/84 schedule B25 + Nepal Gazette 50% exemption; settle Asoj-5-vs-Bhadra-31, 2083 and the 2026-09-22 10%/7.5% claims vs window-3's 5%/3.75%) — verbatim in specs/architect_specs/assessments/R3.5b.md.
+R3.5c (relayed 2026-12-11): R3.5b ACCEPTED (verified verbatim via primary_extracts.md — B25, A64, A62, A63 all read in full; B25's still-live un-updated IRD schedule resolves the 10%/7.5% mirror class at mechanism level; A64 anchors the final-tax treatment; halting the ledger loop after three passes correct) + RULING 5 CGT effective-date default = PUBLICATION (Bhadra 31, 2083 = 2026-09-16; the secondary-consensus 2026-09-22 is REPORTING LAG — the opposite direction from the commission decision-vs-effective case; default recorded in conflicts.md C-01 + cost_tax_model.md as provisional, BOTH boundaries carried, every backtest crossing Sep 2026 runs both and reports the 4-trading-day sensitivity; do not adopt Sep 22 because more sources repeat it) + RULING 6 window-3 (5/3.75) NOT primary-anchored (A65 CA reproduction SOURCE_CONFIRMED, A66 official gazette PRIMARY_PENDING; window-2 (7.5/10) IS primary-anchored via B25/A64; never let 'CGT primary-anchored' be read as covering the current window — a Gate 000 closure fact, stated in RESEARCH_LOCK.md + verified_facts.md) + RULING 7 two cost components promoted into cost_tax_model.md open items ((a) SEBON regulation fee 0.6% of the annual total service fee superseded by the transaction-based 0.015% — a change of FORM, both forms modelled, transition date a Gate 002 item; (b) CDSC commission 0.0175% of trade amount per A62 rule 11(2) — CANDIDATE MISSING COST until inside-NEPSE-20% vs additive and client pass-through are resolved) + LEDGER FIX (generation-time double-quote-to-single-quote sanitisation in summary fields, documented in the ledger header — git authoritative, ledger derived; four semantic restorations s6 R3.2 / d95 NEPAL->NEPSE / d151 Ghanashyam / s12 2026-12-10; ONE regeneration from git-log subjects via FILE/PIPE with SHA-resolution + 5-field validation, stop-and-report on failure) + R3.5c spec (reference-layer blocker: NEPSE's official bonus/rights price-adjustment methodology + ex-date rule, A.10/A31; the candidate ex-price formula is a HYPOTHESIS to confirm, never a registered finding; UNKNOWN with attempt evidence + Gate 002 fetch plan = PASS; series-grouped register; conflicts.md/verified_facts.md A.10 update; primary_extracts.md regenerated only on a PRIMARY_CONFIRMED row change) — verbatim in specs/architect_specs/assessments/R3.5c.md.
+R3.5c-tail (relayed 2026-12-11): R3.5c research ACCEPTED, item PARTIAL (authority PRIMARY_CONFIRMED at A67 bylaw rule 12(6) + A68 record-date duties; formula + ex-date honestly UNKNOWN with attempt evidence = PASS; RESEARCH_LOCK verified in full; halting the diverging register chain correct) + lock-state CORRECTION (R3.5c PARTIAL until the tail lands and the register is clean; never let the lock run ahead of the checklist) + RULING 8 A.10 empirically determinable (unadjusted prices D14 + the bonus/rights/cash ledger vs reference-price behaviour on ex-dates: cash-only NO-adjustment vs the theoretical -cash form = the BUILD-CRITICAL first-class question; bonus ~1+B; rights solve subscription incl. sub = Rs 100; combined divisor; ex-date timing; Gate 002 plan = EMPIRICAL DETERMINATION FIRST with the circular as corroboration; the UNKNOWN stays a scheduled testable item, not an indefinite blocker) + REGISTER SPLIT (part 2 keeps A38-A71 + B24-B33 = 44 rows; NEW part 3 takes D01-D17 + L01-L34 = 51 rows; 60 + 44 + 51 = 155; three-file citations in verified_facts / data_source_inventory / RESEARCH_LOCK / PROJECT_STATE / the primary_extracts preamble; the 7 deviation fixes B30 punctuation, L12 one digit, L25-L29 two digits each; part-1 A31 re-tag SOURCE_CONFIRMED) + LEDGER FIX correction (sanitised regeneration per R3.5b; d95's NEPSE->NEPSE is in the git subject itself - do NOT fix, the ledger mirrors git; d87/d95 historical subjects preserved as-is with a header note; restore only s6, d151, s12) + TAIL ORDER steps 1-6 (one session, push after each; then R3.6 record-only next session) - verbatim in specs/architect_specs/assessments/R3.5c-tail.md.
