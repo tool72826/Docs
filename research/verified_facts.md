@@ -75,7 +75,7 @@ Build-critical regulatory facts are now PARTIALLY PRIMARY_CONFIRMED: commission 
 
 ### A.9 Lock-in periods — `SECONDARY` (framework established; durations still open)
 - Promoter-share lock-in is computed **from the date of allotment following the IPO** (Regulation 38), with hydropower exceptions; CDSC runs a flagging mechanism for restricted holdings. [A27]
-- SEBON updated the promoter-sale directive: advance notice required when selling **15%+ of holdings** post-lock-in (previously 5%), notice period cut **15 days → 5 trading days**, disclosure valid 3 months. [A28] (social snippet; needs directive confirmation)
+- SEBON updated its promoter-sale directive: advance notice required when selling **15%+ of holdings** post-lock-in (previously 5%), notice period cut **15 days → 5 trading days**, disclosure valid 3 months. [A28] (social snippet; needs directive confirmation)
 - 2026 legal analysis corroborates the framework: statutory lock-in covers promoters, employees and project-affected locals; CDSC flags restricted holdings; expiry dates must be tracked for SEBON compliance. [A54]
 - **Lock-in durations by shareholder category are NOT established** — required at Gate 002 from SEBON directives/CDSC bylaws before any IPO-calendar or float modelling.
 
