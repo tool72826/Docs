@@ -1,6 +1,6 @@
 # Verified Facts — Gate 000 Research Pass
 
-Last updated: 2026-12-11 (R3.5c-tail session: the architect R3.5c assessment recorded — research ACCEPTED, item PARTIAL; architect RULING 8 recorded in A.10 (A.10 is EMPIRICALLY DETERMINABLE — Gate 002 becomes EMPIRICAL DETERMINATION FIRST, the operational circular corroboration only, the cash-only divergence the BUILD-CRITICAL first-class question); register citations updated to the three-file split (60 + 44 + 51 = 155) with the 7 deviation fixes (B30, L12, L25-L29) and the A31 re-tag landed. Prior: R3.5c session 2026-12-11 — A.10 primary pass (the bylaw price-adjustment authority A67 + the listing-bylaw record-date clauses A68 + the SEBON handbook context A69 + practitioner formula corroboration A70/A71), A31 re-tagged SOURCE_CONFIRMED, RULING 6 statement in B.1, RULING 5 boundary note; R3.4c2 register-citation refresh 2026-12-07; R3.4c1 LOCATED formalised; R3.3 tag audit 2026-12-04; research session 2026-12-03; verification pass 2026-12-03 — rows A38–A57, B24–B32, D01–D13, L01–L34)
+Last updated: 2026-12-11 (R3.5c-tail2 recovery count sync: register 155 -> 159 = 60 + 48 + 51 after the A72-A75 RULING 9 insertions; PRIMARY_CONFIRMED 13 -> 17. R3.5c-tail session: the architect R3.5c assessment recorded — research ACCEPTED, item PARTIAL; architect RULING 8 recorded in A.10 (A.10 is EMPIRICALLY DETERMINABLE — Gate 002 becomes EMPIRICAL DETERMINATION FIRST, the operational circular corroboration only, the cash-only divergence the BUILD-CRITICAL first-class question); register citations updated to the three-file split (60 + 44 + 51 = 155 at the then-state) with the 7 deviation fixes (B30, L12, L25-L29) and the A31 re-tag landed. Prior: R3.5c session 2026-12-11 — A.10 primary pass (the bylaw price-adjustment authority A67 + the listing-bylaw record-date clauses A68 + the SEBON handbook context A69 + practitioner formula corroboration A70/A71), A31 re-tagged SOURCE_CONFIRMED, RULING 6 statement in B.1, RULING 5 boundary note; R3.4c2 register-citation refresh 2026-12-07; R3.4c1 LOCATED formalised; R3.3 tag audit 2026-12-04; research session 2026-12-03; verification pass 2026-12-03 — rows A38–A57, B24–B32, D01–D13, L01–L34)
 Tags (R3.3 taxonomy — exactly ONE status per row): `PRIMARY_CONFIRMED` (official NEPSE/SEBON/IRD/MoF/NRB/CDSC text, actually fetched and quoted verbatim; regulatory authority only) | `SOURCE_CONFIRMED` (first-party page — code repo, commercial platform, academic paper, broker rate card — directly read and quoted; authoritative ONLY for its own content, never for a regulatory fact) | `SECONDARY_VERIFIED` (claim corroborated by 2+ independent non-authority sources) | `SECONDARY` (single credible non-authority source) | `PRIMARY_PENDING` (official source located, content not yet retrieved) | `CONFLICTED` (sources disagree — see conflicts.md) | `UNKNOWN` (not established) | `LOCATED` (source registered (URL or user-provided inventory known), content NOT yet fetched or audited by GLM; the non-authority counterpart to PRIMARY_PENDING) | `ASSUMPTION` (proposed, awaiting Architect approval)
 Every fact cites source IDs from [source_register.csv](../source_register.csv) (part 1), [source_register_part2.csv](../source_register_part2.csv) (part 2) and [source_register_part3.csv](../source_register_part3.csv) (part 3). Quotes in the register are verbatim from the cited pages as accessed on the access date.
 
@@ -8,7 +8,7 @@ Register status counts (recomputed 2026-12-11 by parsing [source_register.csv](.
 
 | Status | Part 1 | Part 2 | Part 3 | Total |
 | --- | --- | --- | --- | --- |
-| PRIMARY_CONFIRMED | 0 | 10 | 3 | 13 |
+| PRIMARY_CONFIRMED | 0 | 14 | 3 | 17 |
 | SOURCE_CONFIRMED | 1 | 1 | 25 | 27 |
 | SECONDARY_VERIFIED | 28 | 7 | 1 | 36 |
 | SECONDARY | 21 | 24 | 21 | 66 |
@@ -16,9 +16,9 @@ Register status counts (recomputed 2026-12-11 by parsing [source_register.csv](.
 | CONFLICTED | 5 | 0 | 0 | 5 |
 | UNKNOWN | 2 | 0 | 0 | 2 |
 | LOCATED | 0 | 0 | 1 | 1 |
-| **Total data rows** | **60** | **44** | **51** | **155** |
+| **Total data rows** | **60** | **48** | **51** | **159** |
 
-Of the 13 PRIMARY_CONFIRMED rows, 10 are regulatory (all in part 2: A59 SEBON AI-order directive; A60/A61 commission schedules; A62 close-out 20%; A63 EDIS/T+2; A67 bylaw price-adjustment authority; A68 listing record-date clauses; A69 handbook context; B25 IRD rate schedule; A64 IRD Finance Act 2083 booklet) and 3 are data-source facts (part 3: D05, D06, D17).
+Of the 17 PRIMARY_CONFIRMED rows, 14 are regulatory (all in part 2: A59 SEBON AI-order directive; A60/A61 commission schedules; A62 close-out 20%; A63 EDIS/T+2; A67 bylaw price-adjustment authority; A68 listing record-date clauses; A69 handbook context; A72 no-trade resumption band exemption; A73 first-trade-after-listing price limit; A74 minimum tick Rs 0.10; A75 rights-at-Rs-100 anchor; B25 IRD rate schedule; A64 IRD Finance Act 2083 booklet) and 3 are data-source facts (part 3: D05, D06, D17).
 
 `ASSUMPTION`: 0 rows in all three parts (tag defined in the taxonomy, not yet used).
 
