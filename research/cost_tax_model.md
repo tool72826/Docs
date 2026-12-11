@@ -1,6 +1,6 @@
 # NEPSE Cost & Tax Model — Gate 000
 
-Last updated: 2026-12-10 (R3.5b session: C-01 primary pass — B25/A64 official IRD anchors, A65 notice reproduction, A66 pending; C-07 architect RULING 4 EDIS actor/stage reclassification). All rates are effective-dated; the engine MUST load these from `configs/costs.yaml` (effective-dated), never hard-code. Statuses reference source_register.csv.
+Last updated: 2026-12-11 (R3.5c session: architect RULING 5 effective-boundary default = publication 2026-09-16 (both boundaries carried, 4-trading-day sensitivity); architect RULING 7 — two cost components promoted to open items 8/9). All rates are effective-dated; the engine MUST load these from `configs/costs.yaml` (effective-dated), never hard-code. Statuses reference source_register.csv.
 
 ## 1. Per-transaction fee stack (secondary market, ordinary equity trades)
 
@@ -21,7 +21,7 @@ Last updated: 2026-12-10 (R3.5b session: C-01 primary pass — B25/A64 official 
 - **AS-0001 is factually superseded** (the assumed higher schedule overestimated costs ~10%); costs config carries both dated schedules; final ADR-0007/AS-0001 status is the Architect's call (ADR-0008 #3). Residual (Gate 002): SEBON commission directive text (primary).
 - **Non-equity schedules (context; current broker card)** [A45]: government/corporate bonds 0.10% (≤ Rs 500k, min Rs 10) / 0.05% (500k–5M) / 0.02% (> 5M); mutual funds 0.15% / 0.12% / 0.10%; SEBON transaction fee 0.015% equity, 0.010% corporate debentures & MF, 0.005% other securities.
 
-**SEBON transaction fee:** **0.015% of transaction amount, on every buy AND sell** [B04, B05, B07, B08]. `SECONDARY_VERIFIED`
+**SEBON transaction fee:** **0.015% of transaction amount, on every buy AND sell** [B04, B05, B07, B08]. `SECONDARY_VERIFIED` The earlier FORM of this fee was 0.6% of the ANNUAL total service fee [A61 Schedule 14 item 5, PRIMARY_CONFIRMED] — a change of FORM, not rate; both forms are carried in the cost config, transition date = Gate 002 (architect RULING 7(a); see §5 item 8).
 
 ### 1.2 Sell side only
 
@@ -32,13 +32,13 @@ Last updated: 2026-12-10 (R3.5b session: C-01 primary pass — B25/A64 official 
 | Effective window | Held ≤ 365 days | Held > 365 days |
 | --- | --- | --- |
 | ≤ 2026-07-16 (FY 2082/83) | 7.5% | 5% |
-| 2026-07-17 – 2026-09-21 | 10% | 7.5% |
-| **≥ 2026-09-22 (current)** | **5%** | **3.75%** |
+| 2026-07-17 – 2026-09-15 | 10% | 7.5% |
+| **≥ 2026-09-16 (current; default boundary per architect RULING 5 — alternative 2026-09-22 carried)** | **5%** | **3.75%** |
 
 - Resident entities: 10%; others/non-residents: 25% [B01].
 - Holding period counted **in days from buy settlement; exactly 365 days = short (higher) rate** [B04].
 - Cost basis: **WACC** recorded in MeroShare (includes buy-side charges); oldest lots sold first [B02, B04]; bonus/right shares lower WACC and raise later gain [B01].
-- CGT mechanics: the window-2 statutory rates + the advance-collection and FINAL-tax treatment are now official-text-anchored [B25, A64 — PRIMARY_CONFIRMED, OCR-flagged per the evidence rule]; the window-3 rates are anchored by the s.18(1) gazette-notice reproduction [A65, SOURCE_CONFIRMED] + the SECONDARY_VERIFIED rows [B01, B03, B14, B26, B29, B30]; WACC cost basis and the exactly-365-days boundary remain SECONDARY_VERIFIED [B02, B04, B16]. Effective boundary: the table uses 2026-09-22 (secondary consensus); the s.18(1) PUBLICATION date Bhadra 31, 2083 (2026-09-16) may make the legal start 6 days earlier — Gate 002 residual (4 trading days of window assignment at stake).
+- CGT mechanics: the window-2 statutory rates + the advance-collection and FINAL-tax treatment are now official-text-anchored [B25, A64 — PRIMARY_CONFIRMED, OCR-flagged per the evidence rule]; the window-3 rates are anchored by the s.18(1) gazette-notice reproduction [A65, SOURCE_CONFIRMED] + the SECONDARY_VERIFIED rows [B01, B03, B14, B26, B29, B30]; WACC cost basis and the exactly-365-days boundary remain SECONDARY_VERIFIED [B02, B04, B16]. Effective boundary (architect RULING 5, 2026-12-11 — binding): the DEFAULT is the PUBLICATION date Bhadra 31, 2083 = **2026-09-16** (the notice carries no explicit effective-date line; Finance Act 2083 s.18(1) notices take effect on publication; the secondary-consensus 2026-09-22 is REPORTING LAG — the OPPOSITE direction from the commission decision-vs-effective case, C-02). BOTH boundaries are carried in the effective-dated config (the default is provisional); every backtest crossing Sep 2026 runs both and reports the 4-trading-day (2026-09-16..22) sensitivity. Do not adopt Sep 22 because more sources repeat it. Confirmation: the official gazette text (A66, Gate 002). [conflicts.md C-01]
 
 ### 1.3 Settlement failure (risk modelling, not baseline cost)
 - Missed EDIS → Short Delivery → close-out penalty **20% of the closed-out transaction value** — `PRIMARY_CONFIRMED` [A62 clearing/settlement bylaw 2069 rule 21(2)] + the five SECONDARY_VERIFIED rows [A24, A50, A51, A52, A53]. EDIS deadlines (architect RULING 4, 2026-12-10 — ACTOR/STAGE DISTINCTION, pending confirmation): the client issues the EDIS within the T+2 window [A63 rule 5(क)] (brokers advise acting by T+1 as safety advice — A53; the secondary ~10:00 AM / early-afternoon figure is the CLIENT authorisation deadline — A24/A50/A53/A26), and the DP completes entry by 11:00 AM of the designated clearing date [A63 rule 7(ग) — OCR-read hour, flagged, not build-critical until independently confirmed]. AS-0003's scenario-only treatment retained; status decision open to the Architect with the 20% primary-anchored. Five-year realized close-out total Rs 486.3M with FY-wise breakdown [A25]; Auto-EDIS feasibility study with SEBON (Nov 2026, initially secondary-market purchases only) [A25].
@@ -58,11 +58,13 @@ Buy 100 units at Rs 500 (turnover Rs 50,000); sell at Rs 600 (Rs 60,000) within 
 - Net proceeds: 60,000 − 198 − 9 − 25 − 490.63 = **Rs 59,277.37**; round-trip PnL **+Rs 9,089.87** (≈ 18.11% on all-in cost; total friction Rs 910.13 ≈ 1.52% of sale value)
 - (Pre-2081 schedule, for reference: buy commission Rs 200, sell Rs 222 — friction ≈ Rs 953; AS-0001's conservative ceiling was ~4.7% higher friction.)
 
-## 5. Open items (Gate 002/003 conditions; updated 2026-12-03)
+## 5. Open items (Gate 002/003 conditions; updated 2026-12-11)
 1. ~~Commission schedule resolution (C-02)~~ **RESOLVED** — residual: SEBON commission directive text (primary) + second broker rate card verbatim.
-2. ~~Primary confirmation of CGT windows~~ **PARTIALLY RESOLVED (R3.5b)**: window-2 rates + the final-tax treatment now PRIMARY_CONFIRMED [B25 IRD schedule; A64 IRD Finance Act 2083 booklet]; the exemption instrument anchored by the A65 reproduction (masthead Bhadra 31, 2083; 3.75%/5%; s.18(1) Finance Act 2083) with the official gazette text still pending [A66] — residuals: publication-date confirmation and the EFFECTIVE BOUNDARY (publication 2026-09-16 vs secondary-consensus 2026-09-22) — C-01.
+2. ~~Primary confirmation of CGT windows~~ **PARTIALLY RESOLVED (R3.5b)**: window-2 rates + the final-tax treatment now PRIMARY_CONFIRMED [B25 IRD schedule; A64 IRD Finance Act 2083 booklet]; the exemption instrument anchored by the A65 reproduction (masthead Bhadra 31, 2083; 3.75%/5%; s.18(1) Finance Act 2083) with the official gazette text still pending [A66] — residuals: the official gazette text (A66); the EFFECTIVE BOUNDARY now DEFAULTS to publication 2026-09-16 (architect RULING 5, 2026-12-11, provisional) with BOTH boundaries carried and every backtest crossing Sep 2026 reporting the 4-trading-day sensitivity — C-01.
 3. ~~Close-out penalty 20% (C-07)~~ **RESOLVED at primary level** [A62 rule 21(2)] — residuals: the 25% windfall-gain detail [A52]; the EDIS deadline-hour confirmation (architect RULING 4 actor/stage distinction — DP entry 11:00 vs client authorisation ~10:00), Gate 002.
 4. Dividend tax FY 2083/84 schedule + mutual-fund dividend rate.
 5. WACC mechanics for bonus/right shares (cost attribution of bonus units) from IRD/MeroShare documentation.
 6. Reconcile model against a real contract note [B23].
 7. **Commission decimals dual representation (architect RULING 2, 2026-12-09 — binding for Gates 002/003):** a literal 10% cut on the pre-2081 schedule yields exactly 0.36/0.333/0.306/0.27/0.243; the published 0.36/0.33/0.31/0.27/0.24 is the 2-decimal rounding (Rs 40 per trade difference at Rs 1,000,000 turnover on the 0.306/0.31 tier). The effective-dated cost config must carry BOTH representations, labelled exact-derived and published-rounded; every backtest runs BOTH with sensitivity until the contract-note reconciliation [B23] decides which is charged — never silently pick one. [conflicts.md C-02]
+8. **SEBON regulation fee — two forms, both build-critical (architect RULING 7(a), 2026-12-11):** the earlier FORM is primary-anchored at [A61 Schedule 14 (rule 32(1)) item 5] — SEBON regulation fee = **0.6% of the ANNUAL total service fee** (the SEBON component inside the commission; the 79.4/20/0.6 internal split [B05, B06]); the current FORM is the transaction-based **0.015% of transaction amount** [B04, B05, B07, B08]. A change of FORM, not rate. The effective-dated cost config must model BOTH forms; the transition date between them is a Gate 002 item.
+9. **CDSC commission 0.0175% — CANDIDATE MISSING COST (architect RULING 7(b), 2026-12-11):** [A62 rule 11(2), PRIMARY_CONFIRMED] sets a CDSC commission of **0.0175% of the trade amount** (organized-institution shares; 50% of the broker transaction fee for other securities). OPEN: whether this sits INSIDE the NEPSE 20% component of the commission or is ADDITIVE, and whether it reaches the client. Until resolved it is a CANDIDATE MISSING COST in the per-transaction stack, not a confirmed cost — Gate 002 item; resolve at the contract-note reconciliation [B23].
