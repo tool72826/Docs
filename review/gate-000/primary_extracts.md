@@ -7,22 +7,21 @@ verbatim verification. Built PROGRAMMATICALLY from source_register_part2.csv
 (no re-typing; every field a machine copy). Sync rule: regenerate at every future
 register touch that changes a PRIMARY_CONFIRMED row.
 
-Register state at generation: R3.5c-tail register push (155 data rows = 60 + 44 + 51,
-the three-file split: source_register.csv part 1 [A01-A37 + B01-B23],
-source_register_part2.csv part 2 [A38-A71 + B24-B33], source_register_part3.csv
-part 3 [D01-D17 + L01-L34]; PRIMARY_CONFIRMED 13 = 10 regulatory [this file:
-A59-A64, A67, A68, A69, B25] + 3 data-source [D05, D06, D17]). Regenerated
-2026-12-11, R3.5c-tail session: A67 (NEPSE price-adjustment AUTHORITY — Securities
-Trading Operation Bylaw 2075 rule 12(6)), A68 (issuer record-date duties —
-Securities Listing Bylaw 2075 rule 7(1) + model listing agreement cl. 5) and A69
-(SEBON investors' handbook context, with its not-a-legislative-instrument caveats)
-were promoted to PRIMARY_CONFIRMED at R3.5c, so the file grew from seven to ten rows
-per the sync rule; A67's notes field carries the architect RULING 8 addendum (the
-Gate 002 EMPIRICAL DETERMINATION FIRST plan — the single-touch mirror of the
-register row). The A62/A63 notes fields retain the architect RULING 4 actor/stage
-reclassification; the A31 re-tag (SOURCE_CONFIRMED) and the 7 R3.5c deviation fixes
-(B30, L12, L25-L29) triggered no sync — no previously published PRIMARY_CONFIRMED
-row changed.
+Register state at generation: R3.5c-tail2 register state (159 data rows = 60 + 48 + 51, the three-file split:
+source_register.csv part 1 [A01-A37 + B01-B23], source_register_part2.csv part 2 [A38-A75 + B24-B33 — A72-A75
+added per architect RULING 9], source_register_part3.csv part 3 [D01-D17 + L01-L34]; PRIMARY_CONFIRMED 17 = 14
+regulatory [this file: A59-A64, A67, A68, A69, A72, A73, A74, A75, B25] + 3 data-source [D05, D06, D17]).
+Regenerated 2026-12-11, R3.5c-tail2 session: A72 (bylaw rule 12(4): after 15 CONSECUTIVE no-trade days NEPSE may
+open the price-change limit for the first trade — the band-exemption case the fill logic must handle), A73 (bylaw
+rule 12(5): NEPSE itself specifies the price limit for the FIRST TRADE AFTER LISTING), A74 (bylaw rule 13(1):
+minimum tick 10 paisa / Rs 0.10) and A75 (the SEBON handbook's rights-at-fixed-price-normally-Rs-100 anchor —
+the sub = Rs 100 parameter of the rights formula has an official anchor though the formula itself does not) were
+promoted to PRIMARY_CONFIRMED per architect RULING 9, so the file grows from ten to fourteen rows per the sync
+rule; the A72-A75 sections are machine-copied field-by-field from source_register_part2.csv. The A59-A69 + B25
+sections are byte-identical machine copies unchanged. Prior regenerations: 2026-12-11 R3.5c-tail (A67/A68/A69
+added, seven to ten rows; A67's notes field carries the architect RULING 8 addendum — the single-touch mirror of
+the register row; the A62/A63 notes fields retain the architect RULING 4 actor/stage reclassification; the A31
+re-tag (SOURCE_CONFIRMED) and the 7 R3.5c deviation fixes (B30, L12, L25-L29) triggered no sync).
 
 ## A59 — PRIMARY_CONFIRMED
 
@@ -131,6 +130,54 @@ confidence: medium-high
 accessed_at_utc: 2026-12-11T02:05:00Z  accessed_at_npt: 2026-12-11T07:50:00+05:45
 exact_quote: Issued at Fixed Price, normally Rs.100 ... the depositories provide to the concerned company/ RTA, the details of the investors and their electronic holdings as on record / book closure date for reckoning the entitlement of corporate benefit. ... Ex-Dividend Once the issuing company announces a date of record for their dividend, the first day of trading after that date is exdividend for that security.
 notes: R3.5c (A.10 context pass). Located via web search of sebon.gov.np-hosted PDFs. Fetch: curl --http1.1 + browser UA over https (HTTP 200, 795,596 bytes, 132 pages, Adobe PDF Library 10.0.1, typed English text layer - no OCR needed). CAVEATS per the evidence rule: (1) the handbook is a 2020 educational publication, not a legislative instrument - it describes; it does not legislate; (2) the glossary ex-dividend definition is the generic international convention (US-style record-date/ex-date), NOT evidence of NEPSE's ex-date practice - flagged to prevent misuse; (3) 'rights at fixed price normally Rs.100' corroborates the Rs-100 right-issue price used by practitioner calculators (A31/A70/A71). The handbook contains NO NEPSE price-adjustment formula and NO NEPSE ex-date rule.
+
+## A72 — PRIMARY_CONFIRMED
+
+source_id: A72
+source_url: https://www.sebon.gov.np/uploads/2022/04/18/SKk8ea3vAtUvy01yv6dvFMMIFLwggT2G1TNJH8AQ.pdf
+source_type: official_pdf
+status: PRIMARY_CONFIRMED
+affects_module: backtest
+confidence: high
+accessed_at_utc: 2026-12-11T15:03:15Z  accessed_at_npt: 2026-12-11T20:48:15+05:45
+exact_quote: १२. ... (४) कुनै धितोपत्रको कारोवार लगातार पन्ध्र दिनसम्म नभएमा त्यस पछि हुने पहिलो कारोबारका लागि नेप्सेले मूल्य परिवर्तनको सीमालाई खुल्ला गर्न सक्नेछ ।
+notes: BUILD-CRITICAL per architect RULING 9: a backtester that hard-caps every fill at the ordinary band (+/-15% since 2026-04-20; this second-amendment text itself carries the older 2% band at rule 12(1)-(3) - dated-bands regime applies) will WRONGLY REJECT real fills on resumption after 15 consecutive no-trade days: NEPSE may open the price-change limit for the first trade. A band-exemption case the fill logic must handle; registered to the backtest module's open items and RESEARCH_LOCK. R3.5c-tail2 (architect RULING 9 promotion). The R3.5c session read this rule and summarized it in the A67 notes; this row quotes it verbatim per RULING 9. The staged PDF/OCR did not survive the sandbox recycle, so the quote was extracted this session by RE-FETCHING THE A67-REGISTERED STANDALONE TEXT at its registered URL (HTTP 200, 137,537 bytes, PDF 1.5, 14 pages - byte-size identical to the A67 fetch record; no new source). OCR per the A67 method: tesseract 5 nep(tessdata_fast)+eng @300 DPI on PDF p.4, psm 6 + psm 4 - every quoted token identical across modes; the same OCR run reproduces the A67-registered rule-12(6) passage verbatim (pipeline validated against the registered ground truth). Rule-12 subrules (1)-(3) elided in the quote as at A67. The bylaw is the A58 instrument family (second-amendment standalone text; the April-2026 package is the fourth amendment to this bylaw).
+
+## A73 — PRIMARY_CONFIRMED
+
+source_id: A73
+source_url: https://www.sebon.gov.np/uploads/2022/04/18/SKk8ea3vAtUvy01yv6dvFMMIFLwggT2G1TNJH8AQ.pdf
+source_type: official_pdf
+status: PRIMARY_CONFIRMED
+affects_module: backtest+reference
+confidence: high
+accessed_at_utc: 2026-12-11T15:03:15Z  accessed_at_npt: 2026-12-11T20:48:15+05:45
+exact_quote: १२. ... (५) धितोपत्रको सूचीकरण पश्चात हुने पहिलो कारोवारको लागि आदेशको प्रविष्टि गर्दा उल्लेख हुने मूल्यको सीमा नेप्सेले समय-समयमा तोक्न सक्नेछ ।
+notes: BUILD-CRITICAL per architect RULING 9: the IPO first-day price limit is NOT the ordinary +/-15% band - NEPSE itself specifies the first-trade-after-listing price limit from time to time; ties to the Rs 100-300 listing-day opening range (RESEARCH_LOCK build-critical row 12, still SECONDARY_VERIFIED pending the NEPSE primary notice). Registered to the backtest module's open items and RESEARCH_LOCK. R3.5c-tail2 (architect RULING 9 promotion). The R3.5c session read this rule and summarized it in the A67 notes; this row quotes it verbatim per RULING 9. The staged PDF/OCR did not survive the sandbox recycle, so the quote was extracted this session by RE-FETCHING THE A67-REGISTERED STANDALONE TEXT at its registered URL (HTTP 200, 137,537 bytes, PDF 1.5, 14 pages - byte-size identical to the A67 fetch record; no new source). OCR per the A67 method: tesseract 5 nep(tessdata_fast)+eng @300 DPI on PDF p.4, psm 6 + psm 4 - every quoted token identical across modes; the same OCR run reproduces the A67-registered rule-12(6) passage verbatim (pipeline validated against the registered ground truth). Rule-12 subrules (1)-(3) elided in the quote as at A67. The bylaw is the A58 instrument family (second-amendment standalone text; the April-2026 package is the fourth amendment to this bylaw).
+
+## A74 — PRIMARY_CONFIRMED
+
+source_id: A74
+source_url: https://www.sebon.gov.np/uploads/2022/04/18/SKk8ea3vAtUvy01yv6dvFMMIFLwggT2G1TNJH8AQ.pdf
+source_type: official_pdf
+status: PRIMARY_CONFIRMED
+affects_module: execution+backtest
+confidence: high
+accessed_at_utc: 2026-12-11T15:03:15Z  accessed_at_npt: 2026-12-11T20:48:15+05:45
+exact_quote: १३. न्यूनतम मूल्य परिवर्तन : (१) धितोपत्र व्यवसायीले धितोपत्रको कारोवारको लागि विनियम १२ बमोजिम मूल्य परिवर्तन सीमा प्रविष्ट गर्दा न्यूनतम दश पैसा वा दश पैसाले भाग जाने मूल्यमा आदेश प्रविष्टी गर्नु पर्नेछ ।
+notes: BUILD-CRITICAL per architect RULING 9: minimum tick 10 paisa (Rs 0.10) - every simulated limit price must be a multiple of Rs 0.10, an execution constraint for the order/fill logic (and for any optimizer output). Registered to the execution/backtest open items and RESEARCH_LOCK. OCR FLAG: psm 4 misreads the rule heading digits (the rule number १३. as १२. and the subrule marker (१) as ११) - the quote carries the psm 6 heading; the operative text after the subrule marker is identical across modes. R3.5c-tail2 (architect RULING 9 promotion). The R3.5c session read this rule and summarized it in the A67 notes; this row quotes it verbatim per RULING 9. The staged PDF/OCR did not survive the sandbox recycle, so the quote was extracted this session by RE-FETCHING THE A67-REGISTERED STANDALONE TEXT at its registered URL (HTTP 200, 137,537 bytes, PDF 1.5, 14 pages - byte-size identical to the A67 fetch record; no new source). OCR per the A67 method: tesseract 5 nep(tessdata_fast)+eng @300 DPI on PDF p.4, psm 6 + psm 4 - every quoted token identical across modes; the same OCR run reproduces the A67-registered rule-12(6) passage verbatim (pipeline validated against the registered ground truth). Rule-12 subrules (1)-(3) elided in the quote as at A67. The bylaw is the A58 instrument family (second-amendment standalone text; the April-2026 package is the fourth amendment to this bylaw).
+
+## A75 — PRIMARY_CONFIRMED
+
+source_id: A75
+source_url: https://sebon.gov.np/uploads/uploads/8vjyqESdkGGheki88AA5NS2yremG1FMX8VpMw0ZO.pdf
+source_type: official_pdf
+status: PRIMARY_CONFIRMED
+affects_module: reference+costs
+confidence: medium-high
+accessed_at_utc: 2026-12-11T02:05:00Z  accessed_at_npt: 2026-12-11T07:50:00+05:45
+exact_quote: Issued at Fixed Price, normally Rs.100
+notes: BUILD-CRITICAL per architect RULING 9: 'rights at fixed price normally Rs.100' is OFFICIALLY corroborated - the sub = Rs 100 parameter of the rights adjustment formula ((close + sub x R) / (1 + R)) now has an official anchor, while the FORMULA ITSELF still does not (the distinction recorded; the formula remains the Gate 002 EMPIRICAL DETERMINATION FIRST item per architect RULING 8). Machine-copied from the A69 register row's exact_quote field (first ellipsis-bounded segment) - the same SEBON investors' handbook passage already fetched, quoted and caveated at A69 (a 2020 educational publication, not a legislative instrument; authoritative for the Rs-100 practice convention it describes). No new fetch: A69's URL and access stamps carried over. Registered to cost_tax_model (bonus/rights WACC mechanics, open item 5) and RESEARCH_LOCK.
 
 ## B25 — PRIMARY_CONFIRMED
 
