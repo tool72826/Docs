@@ -1,28 +1,30 @@
 # Verified Facts — Gate 000 Research Pass
 
-Last updated: 2026-12-07 (R3.4c2 register-citation + last-updated refresh; R3.4c1 LOCATED formalised as the 9th taxonomy status; prior passes: R3.3 tag audit 2026-12-04; research session 2026-12-03 03:46–05:10 UTC; verification pass 10:36–10:45 UTC / 16:21–16:30 NPT — rows A38–A57, B24–B32, D01–D13, L01–L34)
+Last updated: 2026-12-11 (R3.5c session: A.10 primary pass — the bylaw price-adjustment authority A67 + the listing-bylaw record-date clauses A68 + the SEBON handbook context A69 + practitioner formula corroboration A70/A71; A31 re-tagged SOURCE_CONFIRMED; RULING 6 statement in B.1; RULING 5 boundary note; counts recomputed 155 = 60 + 95. Prior passes: R3.4c2 register-citation refresh 2026-12-07; R3.4c1 LOCATED formalised; R3.3 tag audit 2026-12-04; research session 2026-12-03; verification pass 2026-12-03 — rows A38–A57, B24–B32, D01–D13, L01–L34)
 Tags (R3.3 taxonomy — exactly ONE status per row): `PRIMARY_CONFIRMED` (official NEPSE/SEBON/IRD/MoF/NRB/CDSC text, actually fetched and quoted verbatim; regulatory authority only) | `SOURCE_CONFIRMED` (first-party page — code repo, commercial platform, academic paper, broker rate card — directly read and quoted; authoritative ONLY for its own content, never for a regulatory fact) | `SECONDARY_VERIFIED` (claim corroborated by 2+ independent non-authority sources) | `SECONDARY` (single credible non-authority source) | `PRIMARY_PENDING` (official source located, content not yet retrieved) | `CONFLICTED` (sources disagree — see conflicts.md) | `UNKNOWN` (not established) | `LOCATED` (source registered (URL or user-provided inventory known), content NOT yet fetched or audited by GLM; the non-authority counterpart to PRIMARY_PENDING) | `ASSUMPTION` (proposed, awaiting Architect approval)
 Every fact cites source IDs from [source_register.csv](../source_register.csv) and [source_register_part2.csv](../source_register_part2.csv). Quotes in the register are verbatim from the cited pages as accessed on the access date.
 
-Register status counts (R3.3 tag audit, 2026-12-04 — computed by parsing [source_register.csv](../source_register.csv) and [source_register_part2.csv](../source_register_part2.csv) at this update):
+Register status counts (recomputed 2026-12-11 by parsing [source_register.csv](../source_register.csv) and [source_register_part2.csv](../source_register_part2.csv) at the R3.5c session close; R3.5a/a2/a3/a4/b/c added A58-A71, D17, B25, B33, re-tagged D17 and A31, completed B25):
 
 | Status | Part 1 | Part 2 | Total |
 | --- | --- | --- | --- |
-| PRIMARY_CONFIRMED | 0 | 2 | 2 |
-| SOURCE_CONFIRMED | 0 | 25 | 25 |
-| SECONDARY_VERIFIED | 28 | 6 | 34 |
-| SECONDARY | 21 | 44 | 65 |
-| PRIMARY_PENDING | 3 | 1 | 4 |
+| PRIMARY_CONFIRMED | 0 | 13 | 13 |
+| SOURCE_CONFIRMED | 1 | 26 | 27 |
+| SECONDARY_VERIFIED | 28 | 8 | 36 |
+| SECONDARY | 21 | 45 | 66 |
+| PRIMARY_PENDING | 3 | 2 | 5 |
 | CONFLICTED | 5 | 0 | 5 |
-| UNKNOWN | 3 | 0 | 3 |
+| UNKNOWN | 2 | 0 | 2 |
 | LOCATED | 0 | 1 | 1 |
-| **Total data rows** | **60** | **79** | **139** |
+| **Total data rows** | **60** | **95** | **155** |
+
+Of the 13 PRIMARY_CONFIRMED rows, 10 are regulatory (A59 SEBON AI-order directive; A60/A61 commission schedules; A62 close-out 20%; A63 EDIS/T+2; A67 bylaw price-adjustment authority; A68 listing record-date clauses; A69 handbook context; B25 IRD rate schedule; A64 IRD Finance Act 2083 booklet) and 3 are data-source facts (D05, D06, D17).
 
 `ASSUMPTION`: 0 rows in both parts (tag defined in the taxonomy, not yet used).
 
 R3.3 re-tags (23 rows, all in part 2): D01, D03, D07, D08, L04, L05, L06, L09, L13, L16, L17, L18, L19, L21, L22, L23, L24, L25, L26, L27, L28, L29, L31 — `PRIMARY_CONFIRMED` -> `SOURCE_CONFIRMED` (directly-read first-party repo / platform / paper pages, authoritative for their own content only). D05, D06 remain `PRIMARY_CONFIRMED` (official NRB pages actually fetched and quoted; data-source facts, not regulatory facts). Part 1 contains no `PRIMARY_CONFIRMED` rows.
 
-ZERO build-critical regulatory facts are PRIMARY_CONFIRMED: trading week, price band, circuit breakers, CGT, commission and close-out penalty all remain SECONDARY_VERIFIED pending official texts.
+Build-critical regulatory facts are now PARTIALLY PRIMARY_CONFIRMED: commission schedules (A60/A61), the close-out penalty (A62), the EDIS window (A63) and NEPSE's price-adjustment authority (A67) carry official-text anchors; the trading week / price band / circuit-breaker notice (A58) remains PRIMARY_PENDING; and per architect RULING 6 (2026-12-11) the CGT window-2 statutory rates (7.5/10) + final-tax treatment are PRIMARY_CONFIRMED (B25/A64) while the CURRENT window-3 rates (5%/3.75%) are NOT primary-anchored — SOURCE_CONFIRMED (the A65 reproduction) + secondary, official gazette text A66 pending. Never read 'CGT primary-anchored' as covering the current window. The corporate-action adjustment FORMULA and the ex-date rule remain UNKNOWN (A.10).
 
 ## A. NEPSE trading rules
 
@@ -60,7 +62,7 @@ ZERO build-critical regulatory facts are PRIMARY_CONFIRMED: trading week, price 
 - **Engine implication:** backtester models T+2 with unsettled-cash constraints; a config-driven settlement-cycle parameter (with effective dates) so a future T+1 switch is a data change, not a code change.
 
 ### A.7 Intraday trading / short selling / SLB / margin — `SECONDARY_VERIFIED` (status: not live)
-- **Intraday trading is not yet available.** SEBON released the draft **Securities Intraday Trading Regulations, 2083** on **5 November 2026**, public comments until **20 November 2026**; the draft proposes eligible investors, margin requirements, broker approvals for same-day buy/sell of selected scrips. [A18, A19]
+- Intraday trading is not yet available. SEBON released the draft **Securities Intraday Trading Regulations, 2083** on **5 November 2026**, public comments until **20 November 2026**; the draft proposes eligible investors, margin requirements, broker approvals for same-day buy/sell of selected scrips. [A18, A19]
 - Short selling and other reforms are planned alongside; no live date. [A20, A21, A23]
 - **Engine implication:** scope remains **long-only + cash**; short/intraday/margin paths are out of scope until regulations are in force and re-audited.
 
@@ -77,9 +79,11 @@ ZERO build-critical regulatory facts are PRIMARY_CONFIRMED: trading week, price 
 - 2026 legal analysis corroborates the framework: statutory lock-in covers promoters, employees and project-affected locals; CDSC flags restricted holdings; expiry dates must be tracked for SEBON compliance. [A54]
 - **Lock-in durations by shareholder category are NOT established** — required at Gate 002 from SEBON directives/CDSC bylaws before any IPO-calendar or float modelling.
 
-### A.10 Book closure / ex-entitlement mechanics — `SECONDARY` (partial)
+### A.10 Book closure / ex-entitlement mechanics — adjustment AUTHORITY `PRIMARY_CONFIRMED` (A67); formula + ex-date rule `UNKNOWN`
 - Book closure fixes the shareholder record for dividends/bonus/rights/AGM; shares must be held before the book-closure date to qualify (buy at least 1 day before). [A29, A30]
-- NEPSE applies a **price adjustment after bonus/right issues** (adjustment calculators in common use), but the **exact adjustment formula and ex-date timing are NOT verified** (A31) — required before Gate 002/003 corporate-action work. Marked `UNKNOWN` pending NEPSE notice/adjustment circular.
+- **Primary-text outcome (R3.5c, 2026-12-11):** [A67] rule 12(6) of the धितोपत्र कारोवार सञ्चालन विनियमावली, २०७५ (Securities Trading Operation Bylaw 2075 — third-amendment consolidated text in the SEBON compilation 2080; the identical passage verified in the second-amendment standalone text on sebon.gov.np/bylaws): where a listed organized institution declares bonus shares, rights shares (हकप्रद सेयर) or cash dividends, or any other corporate activity causes a significant price change, NEPSE may make a price adjustment (मूल्य समायोजन) and set a new price — the ADJUSTMENT AUTHORITY and its trigger events are PRIMARY_CONFIRMED; the bylaw states NO formula and NO ex-date rule. [A68] the धितोपत्र सूचीकरण विनियमावली, २०७५ (Listing Bylaw 2075): rule 7 requires bonus/rights shares to be listed on NEPSE for trading; listing-agreement clause 5 requires the issuer to inform NEPSE immediately or before the next trading day of the date until which a shareholder must be on record to receive the benefit — the issuer record-date disclosure duty is PRIMARY_CONFIRMED. [A69] SEBON's Investors' Handbook 2020 (official publication, context only): rights issues are issued at a fixed price, normally Rs 100; depositories reckon entitlement on the record/book-closure date; its glossary ex-dividend definition is the generic international convention — NOT a NEPSE rule (flagged).
+- **The adjustment FORMULA and the ex-date/exchange mechanics remain UNKNOWN (Gate 002):** practitioner sources corroborate the practice — bonus: adjusted = last-day close ÷ (1 + bonus %) [A71, 7+ real cases to the paisa; A70; A31]; rights: adjusted = (close + subscription price × right %) ÷ (1 + right %), subscription normally Rs 100 [A71, A70, A31]; bonus + right combined: (close + right price × right %) ÷ (1 + bonus % + right %) [A70]; cash-dividend-only: NO price adjustment per A70 — a DIVERGENCE from the standard theoretical ex-price that subtracts cash dividend (the bylaw lists नगद लाभांश as a trigger, so NEPSE has the authority; the treatment is unconfirmed). The candidate ex-price formula in the architect's R3.5c spec is a HYPOTHESIS to confirm, not a registered finding. Timing (secondary): NEPSE publishes the adjusted price after the last trading day before book closure [A71 real cases; A70].
+- **Engine implication:** the reference layer is unblocked for the authority/trigger facts but NOT for adjustment logic — the formula and ex-date rule stay on the do-not-build list until a NEPSE operational circular/manual text is fetched. Gate 002 fetch plan: an authenticated nepalstock.com browser session (the SPA accessToken barrier, A58/D17 class — 6 listing endpoints 401 at R3.5c), the NEPSE Market Operations adjustment circular, broker-TMS documentation, and the A58 fourth-amendment consolidated bylaw text (check for added methodology).
 
 ### A.11 SEBON primary-market reform context — `SECONDARY`
 - 2026 white paper on the primary market (price discovery, QIBs, digitalization) [A37]; draft rule barring IPOs with net worth per share below Rs 100 [A35]; move toward book building with 50-kitta minimum applications [A36]. Affects IPO pipeline modelling at Gate 004, not build-critical now.
@@ -99,7 +103,8 @@ Resident individuals, SEBON-listed securities, tax on the **gain** (not sale val
 - Holding period is counted **in days from the settlement of the buy**; **exactly 365 days is still the short (higher) rate**. [B04]
 - Cost basis is the **WACC** shown in MeroShare (includes buy-side charges); **oldest lots are treated as sold first** for mixed holding periods. [B02, B04]
 - Bonus/right shares enter the cost basis via WACC (they lower the average and raise the later taxable gain) — exact mechanics need IRD confirmation. [B01]
-- **This resolves the 5/3.75 vs 7.5/5 vs 10/7.5 conflict: all three are real regimes under different effective windows.** Residuals: (a) gazette date discrepancy Asoj 5 vs Bhadra 31, 2083 [B01 vs B15]; (b) all evidence is secondary — Finance Act 2083 text, Nepal Gazette and IRD confirmation required before Gate 003 (cost/tax module sign-off).
+- **This resolves the 5/3.75 vs 7.5/5 vs 10/7.5 conflict: all three are real regimes under different effective windows.** Primary-anchor status (architect RULING 6, 2026-12-11 — Gate 000 closure fact): window-2 (7.5/10) IS primary-anchored via B25 (IRD FY 2083/84 rate schedule, still live un-updated) + A64 (IRD Finance Act 2083 booklet p.11 — advance collection + FINAL-tax designation); window-3 (5%/3.75%) is NOT primary-anchored — the current effective rates rest on the A65 CA-firm reproduction of the s.18(1) gazette notice (SOURCE_CONFIRMED) plus secondary agreement [B01, B03, B14, B26, B29, B30], with the official gazette text A66 PRIMARY_PENDING. Never let 'CGT primary-anchored' be read as covering the current window.
+- Residuals (Gate 002): (a) the official gazette text A66 (masthead Bhadra 31, 2083, Extraordinary Issue 40, Part 5) with its fetch plan; (b) the exact effective boundary — per architect RULING 5 (2026-12-11) the DEFAULT is publication = 2026-09-16 (provisional; Finance Act 2083 s.18(1) notices take effect on publication; the 2026-09-22 secondary consensus is reporting lag — the opposite direction from the commission decision-vs-effective case), BOTH boundaries carried, every backtest crossing Sep 2026 runs both and reports the 4-trading-day sensitivity; do not adopt Sep 22 because more sources repeat it [conflicts.md C-01; cost_tax_model.md §1.2].
 
 ### B.2 Broker commission — `SECONDARY_VERIFIED` (C-02 RESOLVED 2026-12-03)
 - The commission slab (a **ceiling** set by SEBON) applies to the **whole turnover at the rate of the slab the total falls into** (not marginal); minimum commission **Rs 10**. [B04, B09, B24]
