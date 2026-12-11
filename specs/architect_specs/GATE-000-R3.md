@@ -77,7 +77,7 @@ c464222 silently corrupted row L13's exact_quote by dropping the word "the":
 
 ## R3.4 SCOPE ADDITION (record now, execute at R3.4)
 - Inventory "Last updated" line must reflect the latest completed item (it
-   still says R3.1 only).
+  still says R3.1 only).
 
 ## VERIFICATION RULE (binding, all future items)
 - raw.githubusercontent.com/.../main/... can serve STALE content. ALWAYS verify
@@ -398,3 +398,145 @@ artifacts are integrity incidents, not style issues.
    entry for 2a9ec4a8/6fa47c26 (false commit-message claims; the log omitted
    by both commits while claimed delivered; corrected facts recorded, the
    commits NOT rewritten), and the new binding rules with rationale.
+5. Tick [x] R3.4b2, push, STOP.
+
+## NEW CHECKLIST ITEM R3.4b3 (architect, binding — record now, execute NEXT
+session, not this one)
+The box "[ ] R3.4b3 — NPT timezone repair (76 generator-origin rows, part 2
+only)." is inserted immediately AFTER the R3.4b2 box and BEFORE R3.4c, so the
+first-unchecked rule selects it next.
+
+## R3.4b3 SPEC (authorised; deferred to the next session)
+accessed_at_npt for the 76 generator-origin rows of part 2 was generated as
+UTC + 00:45 in the time-of-day while labelled +05:45, so it denotes an
+instant five hours earlier than accessed_at_utc. Fix: add EXACTLY 5 hours to
+the time-of-day of accessed_at_npt for those 76 rows ONLY, keeping the
+"+05:45" label and accessed_at_utc unchanged; after the fix every row must
+satisfy npt == utc + 05:45 in the time-of-day sense (accessed_at_npt
+denotes the same instant as accessed_at_utc). Do NOT touch part 1's 60 rows
+or D14/D15/D16 (verified correct). Do NOT touch any other field.
+Construction per binding rule 1: baseline-derived, mechanical edit,
+programmatic, full-file verification after the push.
+
+Then: push CSV, push log, tick [x] R3.4b2, push, STOP.
+Report in ENGLISH: the three verification results, both file SHAs, next
+unchecked. No Gate 001. No engine code.
+---
+
+## ARCHITECT ASSESSMENT OF R3.4b2-FIX (at 1a2e0030): ACCEPTED AND CLOSED. (2026-12-06)
+Independently verified: 54a012a8 patch changes ONLY L14 (NEPSE -> NEPAL), L06
+untouched, so the register = 43ac3a5 baseline + exactly one field (L06.claim).
+5aa36b0f ACTUALLY delivered verification_log.md (+83/-15) with the §C2
+disposition and the new §C3 integrity incident. 1a2e0030 = one-line tick.
+Chain confirmed. All three prior defects closed. Commit-message hygiene rule
+respected across all four commits. Good work.
+
+## REPEAT LANGUAGE BREACH (binding, structural fix)
+Your R3.4b2-FIX report ended with a Chinese sentence. This is the SECOND breach
+of the ENGLISH-ONLY standing rule (first: R3.4a). A reminder already failed, so
+the fix is structural, not exhortative:
+MANDATORY REPORT TEMPLATE — fixed English headings, nothing after the last line:
+  ITEM: <id>
+  STATUS: DONE | BLOCKED
+  COMMITS: <sha> — <files> — <+A/-D>
+  VERIFICATION: <explicit results>
+  NEXT UNCHECKED: <id>
+No free-form closing paragraph in any language. Record this repeat breach in
+verification_log.md during R3.4b3.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+Then execute R3.4b3 ONLY in this session.
+
+## R3.4b3 SPEC (execute this session)
+Baseline = 54a012a8 (last verified register state). Baseline-derived construction
+applies: build the new file from those bytes by a DECLARED MECHANICAL
+TRANSFORMATION of exactly one field in exactly 76 rows. Do not re-emit rows.
+
+1. TARGET SET: the 76 generator-origin part-2 rows whose accessed_at_npt fails
+   the same-instant invariant. EXCLUDE part 1 (all 60 rows, verified correct)
+   and EXCLUDE D14/D15/D16 (verified correct). Identify the set programmatically
+   by the invariant, not by a hardcoded row list.
+2. TRANSFORMATION: add exactly 5 hours to the TIME-OF-DAY of accessed_at_npt.
+   Preserve the "+05:45" offset label. Preserve accessed_at_utc unchanged.
+   Preserve seconds. Change no other field.
+   DATE-ROLL GUARD: the expected utc range is ~03:46-10:45, so npt goes
+   ~09:31-16:30 and no date should roll. If ANY row would roll its date, STOP
+   and report it rather than changing the date silently.
+3. VERIFY at the new explicit SHA and report all four:
+   (a) sha256(pushed) == sha256(locally constructed baseline+transformation)
+   (b) field-level diff vs 54a012a8: exactly 76 rows changed, exactly ONE field
+       each (accessed_at_npt); the other 63 rows byte-identical; no other field
+       anywhere changed
+   (c) invariant: ALL 139 rows now satisfy
+       instant(accessed_at_npt) == instant(accessed_utc)
+   (d) three sample rows before/after (e.g. L06, A45, B24)
+4. SECOND COMMIT (separate): update review/gate-000/verification_log.md —
+   record the R3.4b3 repair, the four verification results, and the REPEAT
+   language breach + the mandatory report template. Confirm BOTH files landed
+   by checking each commit's file list.
+5. Do NOT touch PROJECT_STATE.md, RESEARCH_LOCK.md, the inventory, or part 1.
+
+Then: push CSV, push log, tick [x] R3.4b3, push, STOP.
+Use the mandatory report template. No Gate 001. No engine code.
+---
+
+## ARCHITECT ASSESSMENT OF R3.4b3 (at e8de8f92): ACCEPTED.
+Independently verified row-by-row on the live file: all 76 generator-origin rows
+now satisfy npt == utc + 05:45 (A38-A57, B24-B32, D01-D13, L01-L34); D14/D15/D16
+unchanged and correct; no date rollovers; seconds and accessed_at_utc preserved;
+L06.claim, L13 and L14 wording all correct. 3ca7cbf6 = CSV only +76/-76;
+e8de8f92 = one-line tick. Report template respected, full English. Good work.
+
+TWO CORRECTIONS REQUIRED (fold into R3.4c1):
+(a) Your report said "the other 63 part-2 rows". WRONG LABEL: part 2 has 79 rows,
+    76 changed => 3 unchanged (D14/D15/D16). 63 = total unchanged across BOTH
+    files (60 part-1 + 3 part-2). Correct this in verification_log.md.
+(b) be4cdf88 emitted 2-space instead of 3-space indentation on 11 lines of the
+    architect-quoted block; f065e3e8 restored them. Confirm this incident is
+    recorded in verification_log.md; if not, add it.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+Then execute R3.4c1 ONLY in this session.
+
+## BINDING RULE EXTENSION (permanent, all file writes)
+BASELINE-DERIVED CONSTRUCTION now applies to EVERY file write, not just register
+rows. For an append: fetch the current file bytes at the last verified SHA,
+concatenate the new block bytes, push. NEVER re-emit existing content. Rationale:
+be4cdf88's whitespace drift had the same root cause as the L14 token drift —
+regeneration of content that should have been copied. Copying makes drift
+impossible by construction.
+
+## R3.4c SPLIT (architect, binding)
+Replace the single "[ ] R3.4c" box with TWO boxes, distributing all existing
+R3.4c text and every accumulated R3.4c SCOPE ADDITION between them:
+
+[ ] R3.4c1 — Hygiene + taxonomy + log corrections (4 files):
+    1. research/data_source_inventory.md: intro must cite BOTH source_register.csv
+       and source_register_part2.csv; "Last updated" line must reflect the latest
+       completed item; refresh the stale "Known data risks (updated 2026-12-03)"
+       header.
+    2. source_register.csv: correct the stale part-1 preamble ("136 rows" wording)
+       to the true 60 part-1 / 79 part-2 / 139 total. DATA ROWS UNTOUCHED —
+       preamble comment lines only, baseline-derived.
+    3. research/verified_facts.md: formalise LOCATED as the 9th status — "source
+       registered (URL or user-provided inventory known), content NOT yet fetched
+       or audited by GLM; the non-authority counterpart to PRIMARY_PENDING."
+       D14 stays LOCATED. Do not re-tag any row. Do not change the counts.
+    4. review/gate-000/verification_log.md: corrections (a) and (b) above.
+
+[ ] R3.4c2 — RESEARCH_LOCK.md + spec corrections (2 files):
+    1. RESEARCH_LOCK.md: update to the current verdict and outstanding items
+       (R3.1-R3.4c1 done; R3.5a/b/c and R3.6 outstanding; zero build-critical
+       regulatory facts PRIMARY_CONFIRMED; do-not-build list intact).
+    2. specs/architect_specs/GATE-000-R3.md: correct the stale END CONDITION line
+       "Drive plugin still 403" -> Drive connectivity confirmed by USER; write
+       path untested; DVC deferred to Gate 002 by gate discipline. Add a one-line
+       note that the VERIFICATION RULE REFINEMENT supersedes the earlier
+       refs-endpoint guidance.
+
+Do NOT touch PROJECT_STATE.md in R3.4c1/c2 beyond what R3.4a already set; its
+commit-table backfill is ordinary memory hygiene at session start.
+Do NOT touch the register data rows. No Gate 001. No engine code.
+
+Then: push the four files, tick [x] R3.4c1, push, STOP.
+Use the mandatory report template. English only.
