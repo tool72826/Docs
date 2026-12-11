@@ -197,8 +197,8 @@ Stonk/PROJECT_MEMORY.md. Required:
 
 ## R3.4c SCOPE (record now, execute later)
 - Formalise LOCATED as a 9th status in the verified_facts.md taxonomy: "source
-  registered (URL or user-provided inventory known), content NOT yet fetched or
-  audited by GLM — the non-authority counterpart to PRIMARY_PENDING." D14 stays
+  registered (URL or user-provided inventory known), content NOT yet fetched
+  or audited by GLM — the non-authority counterpart to PRIMARY_PENDING." D14 stays
   LOCATED. Do not re-tag it.
 - Inventory intro must cite BOTH source_register.csv and source_register_part2.csv.
 - Inventory "Last updated" line must reflect the latest completed item.
@@ -518,3 +518,138 @@ R3.4c text and every accumulated R3.4c SCOPE ADDITION between them:
     2. source_register.csv: correct the stale part-1 preamble ("136 rows" wording)
        to the true 60 part-1 / 79 part-2 / 139 total. DATA ROWS UNTOUCHED —
        preamble comment lines only, baseline-derived.
+    3. research/verified_facts.md: formalise LOCATED as the 9th status — "source
+       registered (URL or user-provided inventory known), content NOT yet fetched
+       or audited by GLM; the non-authority counterpart to PRIMARY_PENDING."
+       D14 stays LOCATED. Do not re-tag any row. Do not change the counts.
+    4. review/gate-000/verification_log.md: corrections (a) and (b) above.
+
+[ ] R3.4c2 — RESEARCH_LOCK.md + spec corrections (2 files):
+    1. RESEARCH_LOCK.md: update to the current verdict and outstanding items
+       (R3.1-R3.4c1 done; R3.5a/b/c and R3.6 outstanding; zero build-critical
+       regulatory facts PRIMARY_CONFIRMED; do-not-build list intact).
+    2. specs/architect_specs/GATE-000-R3.md: correct the stale END CONDITION line
+       "Drive plugin still 403" -> Drive connectivity confirmed by USER; write
+       path untested; DVC deferred to Gate 002 by gate discipline. Add a one-line
+       note that the VERIFICATION RULE REFINEMENT supersedes the earlier
+       refs-endpoint guidance.
+
+Do NOT touch PROJECT_STATE.md in R3.4c1/c2 beyond what R3.4a already set; its
+commit-table backfill is ordinary memory hygiene at session start.
+Do NOT touch the register data rows. No Gate 001. No engine code.
+
+Then: push the four files, tick [x] R3.4c1, push, STOP.
+Use the mandatory report template. English only.
+---
+
+## ARCHITECT ASSESSMENT OF R3.4c1 (at 1999ace1): ACCEPTED.
+Verified: 1a5660d2 = exactly 4 files +17/-5; inventory intro cites both CSVs with
+139 = 60 + 79 and refreshed dates; source_register.csv changed ONLY preamble
+comment lines (header + 60 data rows untouched); verified_facts.md taxonomy line
+only, LOCATED formalised, counts unchanged; verification_log.md §C entry 6
+records both corrections. 8917196a split applied cleanly. 1999ace1 = one-line
+tick with the architect SPLIT copy correctly left untouched. Good work.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+Then execute R3.4c2 ONLY in this session.
+
+## R3.4c2 SCOPE ADDITION (architect, binding — third file)
+research/verified_facts.md carries the same staleness just fixed in the inventory:
+  - "Last updated: 2026-12-04 (R3.3 tag audit; ...)" -> refresh to reflect R3.4c1
+    (LOCATED formalised) and R3.4c2, keeping the prior-pass history.
+  - "Every fact cites source IDs from source_register.csv." -> must cite BOTH
+    source_register.csv and source_register_part2.csv.
+Change those two lines ONLY. Do NOT touch the taxonomy line, the counts table,
+the ZERO sentence, or any fact section. Baseline-derived construction.
+
+## R3.4c2 SPEC (execute this session — 3 files)
+1. RESEARCH_LOCK.md: update to the true current state.
+   - Verdict: Gate 000 OPEN, REVISION_REQUIRED, round R3 in progress.
+   - Done: Step 0, R3.1, R3.2, R3.3, R3.4a, R3.4b, R3.4b2, R3.4b3, R3.4c1, R3.4c2.
+   - Outstanding: R3.5a, R3.5b, R3.5c, R3.6 (record only).
+   - Build-critical facts table: state plainly that ZERO build-critical regulatory
+     facts are PRIMARY_CONFIRMED (week/band/CB/CGT/commission/close-out all remain
+     SECONDARY_VERIFIED pending R3.5a/R3.5b official texts).
+   - Register: 139 rows = 60 + 79; status counts PRIMARY_CONFIRMED 2,
+     SOURCE_CONFIRMED 25, SECONDARY_VERIFIED 34, SECONDARY 65, PRIMARY_PENDING 4,
+     CONFLICTED 5, UNKNOWN 3, LOCATED 1, ASSUMPTION 0.
+   - Do-not-build list INTACT and unchanged.
+   - Drive: connectivity confirmed by USER; write path untested; DVC deferred to
+     Gate 002 by gate discipline (not by permissions).
+2. specs/architect_specs/GATE-000-R3.md: correct the stale END CONDITION line
+   "Drive plugin still 403 - USER must reconnect with all permissions" -> Drive
+   connectivity confirmed by USER; write path untested; DVC deferred to Gate 002 by
+   gate discipline. Add a one-line note that the VERIFICATION RULE REFINEMENT
+   supersedes the earlier refs-endpoint guidance in the original VERIFICATION
+   RULE block. Change those lines ONLY — do not alter any other architect text.
+3. research/verified_facts.md: the two-line correction above.
+
+Baseline-derived construction for all three files. Do NOT touch the register
+data rows, PROJECT_STATE.md (beyond ordinary session-start commit-table
+backfill), or the inventory.
+
+Then: push the three files, tick [x] R3.4c2, push, STOP.
+Use the mandatory report template. English only. No Gate 001. No engine code.
+
+---
+
+## ARCHITECT ASSESSMENT OF R3.4c2 (at 5e969a03): ACCEPTED.
+Verified: 40c45d5e = 3 files +27/-17 (RESEARCH_LOCK refreshed with true state,
+counts, Drive disposition, ZERO sentence, do-not-build intact; verified_facts two
+lines only; spec END CONDITION + supersession note). 5e969a03 = one-line tick,
+SPLIT copy untouched. Good work.
+
+FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and push.
+
+## AUTHORITY AMENDMENT v2.2 (USER directive, binding)
+GLM has FULL autonomous commit authority on both repos. No per-commit USER
+permission is required. Proceed through the remaining checklist without waiting
+for an architect verdict at each item boundary. Report after each item using
+the mandatory template; do not block on a reply.
+UNCHANGED: (1) no engine code before Gate 000 APPROVED — the do-not-build list
+stands; (2) no self-approval — GLM never declares its own work accepted;
+(3) the ARCHITECT reviews before Gate 000 closes.
+
+## NEW BINDING RULE — GENERATED COMMIT TABLES (permanent)
+The R3.4c2 session repeated the d17-d22 whack-a-mole in PROJECT_STATE.md:
+18e3a94d -> 3294fd0a -> fe3d2ba5 -> 01b11e0b -> 276926e4, four corrective pushes
+each introducing new slips, all in hand-typed commit SHAs (8917196a->8917176a,
+d8c510->d8d510, 9ae278012->9ae279012) plus one prose line.
+RULE: commit tables are GENERATED FROM THE GIT API, NEVER TYPED. Take SHA strings
+directly from list_commits/get_commit response objects and format rows
+programmatically. Never transcribe a SHA from context or memory. Validate that
+EVERY SHA in the table resolves to a real commit BEFORE pushing, not after.
+Baseline-derived construction still governs all unchanged content.
+Record this rule and the four-push incident in verification_log.md at the next
+log touch.
+
+## R3.5 SPLIT (architect, binding — pre-issued so no verdict is needed)
+Replace the single "[ ] R3.5a" box with FOUR boxes; keep R3.5b, R3.5c, R3.6 as-is.
+Execute in this order, one item per session, committing autonomously:
+
+[ ] R3.5a1 — NEPSE April-2026 trading-regulation notice (week / ±15% band /
+    5%-8% circuit breakers). Source: the A56 notice endpoint
+    (nepalstock.com/api/nots/application/fetchFiles?encryptedId=...). Notices are
+    SCANNED PDFs — OCR required. Register a new row with the verbatim extracted
+    text. If the notice cannot be retrieved or OCR'd, mark PRIMARY_PENDING /
+    UNKNOWN with the attempt evidence (URLs tried, HTTP status, failure mode).
+[ ] R3.5a2 — SEBON August-2026 directive suspending AI-based order entry.
+    Official sebon.gov.np text. Same evidence rules.
+[ ] R3.5a3 — SEBON broker-commission directive (C-02 primary text), confirming
+    0.36/0.33/0.31/0.27/0.24 effective 2024-05-14 and the pre-2081 schedule.
+[ ] R3.5a4 — CDSC close-out bylaw (C-07 primary text), confirming the 20%
+    penalty and the EDIS deadline.
+[ ] R3.5b — CGT primary: IRD FY2083/84 PDF (B25) + Nepal Gazette 50%-exemption
+    notice. Settle Asoj 5 vs Bhadra 31, 2083 AND the 2026-09-22 sources showing
+    10%/7.5% against the 5%/3.75% window. Update research/conflicts.md C-01.
+[ ] R3.5c — Corporate-action adjustment formula + ex-date rule (A.10/A31
+    UNKNOWN). Retrieve NEPSE's official methodology. State the formula
+    explicitly or mark UNKNOWN with a concrete fetch plan. NO implementation.
+[ ] R3.6 — RECORD ONLY: universe-size discrepancy (362 NepView D09 vs 918
+    ShareHub mini-screener vs ~272 listed equities) -> Gate 002 audit item;
+    L02 Nepal provenance inferred -> verify or downgrade.
+
+## EVIDENCE RULE FOR ALL R3.5 ITEMS (binding)
+PRIMARY_CONFIRMED is earned ONLY by official NEPSE/SEBON/IRD/MoF/NRB/CDSC text
+ACTUALLY FETCHED and quoted verbatim. A search snippet, an aggregator restatement,
+or a page you could not open is NOT primary. If you cannot fetch it, say so and
