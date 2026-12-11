@@ -64,8 +64,8 @@ session protocol, and the ENGLISH-ONLY rule.
        to the true 60 part-1 / 79 part-2 / 139 total. DATA ROWS UNTOUCHED —
        preamble comment lines only, baseline-derived.
     3. research/verified_facts.md: formalise LOCATED as the 9th status — "source
-       registered (URL or user-provided inventory known), content NOT yet fetched
-       or audited by GLM; the non-authority counterpart to PRIMARY_PENDING."
+       registered (URL or user-provided inventory known), content NOT yet fetched or
+       audited by GLM; the non-authority counterpart to PRIMARY_PENDING."
        D14 stays LOCATED. Do not re-tag any row. Do not change the counts.
     4. review/gate-000/verification_log.md: corrections (a) and (b) above.
 
@@ -97,7 +97,7 @@ session protocol, and the ENGLISH-ONLY rule.
 Settle Asoj 5 vs Bhadra 31, 2083 AND the 2026-09-22 source showing 10%/7.5% on
 the same date window 3 claims 5%/3.75%. Update research/conflicts.md C-01.
 
-[ ] R3.5c Corporate-action adjustment formula + ex-date rule (A.10/A31 UNKNOWN).
+[x] R3.5c Corporate-action adjustment formula + ex-date rule (A.10/A31 UNKNOWN).
 Retrieve NEPSE's official methodology. State the formula explicitly or mark
 UNKNOWN with a concrete fetch plan. NO implementation.
 
