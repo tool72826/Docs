@@ -62,7 +62,7 @@ Build-critical regulatory facts are now PARTIALLY PRIMARY_CONFIRMED: commission 
 - **Engine implication:** backtester models T+2 with unsettled-cash constraints; a config-driven settlement-cycle parameter (with effective dates) so a future T+1 switch is a data change, not a code change.
 
 ### A.7 Intraday trading / short selling / SLB / margin — `SECONDARY_VERIFIED` (status: not live)
-- Intraday trading is not yet available. SEBON released the draft **Securities Intraday Trading Regulations, 2083** on **5 November 2026**, public comments until **20 November 2026**; the draft proposes eligible investors, margin requirements, broker approvals for same-day buy/sell of selected scrips. [A18, A19]
+- **Intraday trading is not yet available.** SEBON released the draft **Securities Intraday Trading Regulations, 2083** on **5 November 2026**, public comments until **20 November 2026**; the draft proposes eligible investors, margin requirements, broker approvals for same-day buy/sell of selected scrips. [A18, A19]
 - Short selling and other reforms are planned alongside; no live date. [A20, A21, A23]
 - **Engine implication:** scope remains **long-only + cash**; short/intraday/margin paths are out of scope until regulations are in force and re-audited.
 
