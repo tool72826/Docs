@@ -101,6 +101,6 @@ the same date window 3 claims 5%/3.75%. Update research/conflicts.md C-01.
 Retrieve NEPSE's official methodology. State the formula explicitly or mark
 UNKNOWN with a concrete fetch plan. NO implementation.
 
-[ ] R3.6 RECORD ONLY, do not resolve: universe-size discrepancy 362 (NepView
+[x] R3.6 RECORD ONLY, do not resolve: universe-size discrepancy 362 (NepView
 D09) vs 918 (ShareHub mini-screener) vs ~272 listed equities -> Gate 002 audit
 item. L02 Nepal provenance was inferred, not confirmed -> verify or downgrade.
