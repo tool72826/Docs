@@ -7,12 +7,22 @@ verbatim verification. Built PROGRAMMATICALLY from source_register_part2.csv
 (no re-typing; every field a machine copy). Sync rule: regenerate at every future
 register touch that changes a PRIMARY_CONFIRMED row.
 
-Register state at generation: R3.5b register push (150 data rows = 60 + 90;
-PRIMARY_CONFIRMED 10 = 7 regulatory [this file: A59-A64, B25] + 3 data-source
-[D05, D06, D17]). Regenerated 2026-12-10, R3.5b session: B25 completed its PRIMARY_PENDING
-journey (the IRD schedule PDF fetched) and A64 (IRD Finance Act 2083 booklet) was added,
-so the file grew from the architect's original five rows (A59-A63) to seven per the sync
-rule; the A62/A63 notes fields carry the architect RULING 4 actor/stage reclassification.
+Register state at generation: R3.5c-tail register push (155 data rows = 60 + 44 + 51,
+the three-file split: source_register.csv part 1 [A01-A37 + B01-B23],
+source_register_part2.csv part 2 [A38-A71 + B24-B33], source_register_part3.csv
+part 3 [D01-D17 + L01-L34]; PRIMARY_CONFIRMED 13 = 10 regulatory [this file:
+A59-A64, A67, A68, A69, B25] + 3 data-source [D05, D06, D17]). Regenerated
+2026-12-11, R3.5c-tail session: A67 (NEPSE price-adjustment AUTHORITY — Securities
+Trading Operation Bylaw 2075 rule 12(6)), A68 (issuer record-date duties —
+Securities Listing Bylaw 2075 rule 7(1) + model listing agreement cl. 5) and A69
+(SEBON investors' handbook context, with its not-a-legislative-instrument caveats)
+were promoted to PRIMARY_CONFIRMED at R3.5c, so the file grew from seven to ten rows
+per the sync rule; A67's notes field carries the architect RULING 8 addendum (the
+Gate 002 EMPIRICAL DETERMINATION FIRST plan — the single-touch mirror of the
+register row). The A62/A63 notes fields retain the architect RULING 4 actor/stage
+reclassification; the A31 re-tag (SOURCE_CONFIRMED) and the 7 R3.5c deviation fixes
+(B30, L12, L25-L29) triggered no sync — no previously published PRIMARY_CONFIRMED
+row changed.
 
 ## A59 — PRIMARY_CONFIRMED
 
@@ -85,6 +95,42 @@ confidence: high
 accessed_at_utc: 2026-12-10T07:41:00Z  accessed_at_npt: 2026-12-10T13:26:00+05:45
 exact_quote: नेपाल धितोपत्र बोर्डमा सूचीकरण भएको निकायको हितको निःसर्गबाट प्राप्त लाभमा बासिन्दा प्राकृतिकको हकमा ३६५ दिन भन्दा बढी अवधि स्वामित्वमा रहेकोमा ७.५ प्रतिशत र ३६५ दिन वा सोभन्दा कम अवधि स्वामित्वमा रहेकोमा १० प्रतिशतका दरले पुँजीगत लाभ कर अग्रिम असुल गर्ने व्यवस्था गरिएको र सो लाभ रकमलाई आय विवरण पेश गर्न नचाहनेको हकमा अन्तिम रुपमा कर क्ट्री हुने भुक्तानी मानिएको छ ।
 notes: R3.5b (C-01 primary pass). Located on the ird.gov.np exemption-category listing (entry 'आर्थिक ऐन, २०८३ : कर छुट, सहुलियत र अन्य ब्यवस्था सम्बन्धी जानकारीमूलक पुस्तिका'; PDF embedded in the page HTML on the GoN media host). Fetch: curl --http1.1 + browser UA (HTTP 200, 737,043 bytes; PDF 1.7, 49 pages, Word 2016, CreationDate 2026-09-07 = pre-exemption Bhadra 2083). Text layer glyph-mangled (Kalimati class) so the booklet was OCR'd per the OCR EVIDENCE RULE: tesseract 5 nep+eng @300 DPI (pdftoppm; psm 6 over all 49 pages + psm 4 cross-check on p.11 - the passage identical; one OCR token garbled: 'kTRI' for kataTI in the final sentence, flagged). OCR-read values corroborated: 7.5/10/365 by B25 (now the official schedule itself), B27, B14, B01; the ADVANCE-collection + FINAL-tax treatment corroborated by B02/B04/B16 and B33 - the final-tax designation moves from SECONDARY to official-text-anchored. The booklet predates the Asoj s.18(1) exemption notice and carries the pre-exemption rates only. Full OCR transcript + PDF retained in session staging (not committed; bulk-data ban).
+
+## A67 — PRIMARY_CONFIRMED
+
+source_id: A67
+source_url: https://www.sebon.gov.np/uploads/2023/06/07/o8mR5IHuhUqqgYL5yxMfvpbvjv5jCK5WhRgkkOcK.pdf
+source_type: official_pdf
+status: PRIMARY_CONFIRMED
+affects_module: reference+backtest
+confidence: high
+accessed_at_utc: 2026-12-11T02:05:00Z  accessed_at_npt: 2026-12-11T07:50:00+05:45
+exact_quote: १२. ... (६) यस विनियममा अन्यत्र जुनसुकै कुरा लेखिएको भए तापनि सूचीकृत संगठित संस्थाले बोनस सेयर, हकप्रद सेयर, नगद लाभांश घोषणा वा अन्य कुनै संस्थागत गतिविधिको कारणले धितोपत्रको मूल्यमा उल्लेखनीय परिवर्तन हुने अवस्था भएमा नेप्सेले मूल्य समायोजन गरी नयाँ मूल्य दिन सक्नेछ ।
+notes: R3.5c (A.10 primary pass). Located via the sebon.gov.np/bylaws listing (entry 'धितोपत्र कारोवार सञ्चालन विनियमावली, २०७५ (दोश्रो संशोधन सहित )'). TWO official texts fetched and cross-verified: (1) the second-amendment standalone PDF (sebon.gov.np/uploads/2022/04/18/SKk8ea3vAtUvy01yv6dvFMMIFLwggT2G1TNJH8AQ.pdf, HTTP 200, 137,537 bytes, 14 pages, Word 2010 producer, Preeti legacy text layer) - rule 12(6) on PDF p.4; (2) the third-amendment consolidated text inside the compilation 'धितोपत्र तथा वस्तु विनिमयसम्बन्धी विनियम, निर्देशिका तथा निर्देशन सङ्ग्रह २०८०' (located on sebon.gov.np/compiled-laws, entry dated 2023-06-07; HTTP 200, 3,775,970 bytes, 366 pages, Adobe PDF Library) - the same passage verified on internal p. ~323 area. OCR per the OCR EVIDENCE RULE: tesseract 5 nep+eng, psm 6 + psm 4 cross-check - the rule-12(6) passage IDENTICAL across both psm modes in BOTH documents (300 DPI on the standalone, 200 DPI on the compilation). NOTE: the bylaw is the A58 INSTRUMENT FAMILY (the April-2026 package is the FOURTH amendment 2082 to this bylaw); this third-amendment consolidated text is the latest publicly hosted version - the fourth-amendment consolidated text is not posted on sebon.gov.np (bylaws listing still carries the second-amendment standalone; the listing entry for the standalone first-amendment-era text of the Securities Listing Bylaw 2075 returns HTTP 404 - attempt evidence). RULE 12(6) IS THE PRIMARY ANCHOR FOR NEPSE'S PRICE-ADJUSTMENT AUTHORITY AND ITS TRIGGER EVENTS (incl. cash dividend as a listed trigger). The FORMULA and the EX-DATE RULE remain UNKNOWN at primary level - Gate 002 fetch plan: NEPSE market-operations circular / operating manual via an authenticated nepalstock.com browser session (the SPA accessToken barrier, same class as A58/D17 - 6 bylaw/notice listing endpoints probed this session, all 401), the NEPSE Market Operations Department's adjustment circular, broker-TMS documentation, and the fourth-amendment consolidated bylaw text (A58 fetch) to check for added methodology. Context rules in the same rule 12: (4) no-trade 15 consecutive days -> NEPSE may open the price-change limit for the first trade; (5) NEPSE sets the price limit for the first trade after listing; rule 13: minimum tick 10 paisa. RULING 8 (architect, R3.5c-tail input, relayed 2026-12-11): the formula and ex-date rule are EMPIRICALLY DETERMINABLE without the operational circular - from unadjusted prices (D14) plus the bonus/rights/cash ledger vs reference-price behaviour on ex-dates: cash-only tests whether the reference is unchanged (A70 reports NO adjustment; the candidate form subtracts cash - subtracting cash when NEPSE does not adjust would distort every return around every dividend, the BUILD-CRITICAL first-class question); bonus-only: prior_close/reference ~ 1+B confirms divide-by-(1+B); rights-only: solve for the subscription price, confirming (close+sub*R)/(1+R) and whether sub = Rs 100; combined: fit both ratios; ex-date timing: which session's reference moves settles the ex-date rule. BINDING: the Gate 002 plan becomes EMPIRICAL DETERMINATION FIRST, with the circular as corroboration if obtainable; the UNKNOWN stays a scheduled testable item, not an indefinite blocker.
+
+## A68 — PRIMARY_CONFIRMED
+
+source_id: A68
+source_url: https://www.sebon.gov.np/uploads/2023/06/07/o8mR5IHuhUqqgYL5yxMfvpbvjv5jCK5WhRgkkOcK.pdf
+source_type: official_pdf
+status: PRIMARY_CONFIRMED
+affects_module: reference
+confidence: high
+accessed_at_utc: 2026-12-11T02:05:00Z  accessed_at_npt: 2026-12-11T07:50:00+05:45
+exact_quote: ७. बोनस, हकप्रद शेयरको सूचीकरण : (१) सूचीकृत संगठित संस्थाले बोनस शेयर वा हकप्रद शेयर जारी गरेमा त्यस्तो शेयर कारोबार गर्नका लागि सूचीकरण गराउनु पर्नेछ । ... ५, संगठित संस्थाले लाभांश, बोनस, वा हकप्रद शेयर निष्कासन गर्ने निर्णय गरेमा कुन मिति सम्म कायम रहेको शेयरधनीले त्यस्तो लाभांश, बोनस, वा हकप्रद शेयर पाउने हो सो सम्बन्धी जानकारी त्यस्तो निर्णय हुने बित्तिकै वा भोलिपल्ट कारोबार शुरु हुनु अघि नेप्सेलाई दिनुपर्नेछ ।
+notes: R3.5c (A.10 primary pass). The standalone listing-bylaw link on the sebon.gov.np/bylaws listing (entry 'धितोपत्र सूचीकरण विनियमावली, २०७५', listing 2020-03-18, legacy uploads/HfeMnw... path) returns HTTP 404 - attempt evidence; the text is carried in the same compilation 2080 as A67 (fetch record there). OCR per the OCR EVIDENCE RULE: tesseract 5 nep+eng @200 DPI, psm 6 + psm 4 cross-check on PDF pp. 352/364 - both passages identical across modes. Rule 7(2)-(4): the bonus/rights listing application (AGM decision, quantity/value details, ...); rule 6: the listing agreement per Schedule 4. This anchors the ISSUER record-date disclosure duty; the EXCHANGE-side ex-date/trading-resumption rule at the adjusted price remains UNKNOWN (Gate 002, with A67's plan).
+
+## A69 — PRIMARY_CONFIRMED
+
+source_id: A69
+source_url: https://sebon.gov.np/uploads/uploads/8vjyqESdkGGheki88AA5NS2yremG1FMX8VpMw0ZO.pdf
+source_type: official_pdf
+status: PRIMARY_CONFIRMED
+affects_module: reference
+confidence: medium-high
+accessed_at_utc: 2026-12-11T02:05:00Z  accessed_at_npt: 2026-12-11T07:50:00+05:45
+exact_quote: Issued at Fixed Price, normally Rs.100 ... the depositories provide to the concerned company/ RTA, the details of the investors and their electronic holdings as on record / book closure date for reckoning the entitlement of corporate benefit. ... Ex-Dividend Once the issuing company announces a date of record for their dividend, the first day of trading after that date is exdividend for that security.
+notes: R3.5c (A.10 context pass). Located via web search of sebon.gov.np-hosted PDFs. Fetch: curl --http1.1 + browser UA over https (HTTP 200, 795,596 bytes, 132 pages, Adobe PDF Library 10.0.1, typed English text layer - no OCR needed). CAVEATS per the evidence rule: (1) the handbook is a 2020 educational publication, not a legislative instrument - it describes; it does not legislate; (2) the glossary ex-dividend definition is the generic international convention (US-style record-date/ex-date), NOT evidence of NEPSE's ex-date practice - flagged to prevent misuse; (3) 'rights at fixed price normally Rs.100' corroborates the Rs-100 right-issue price used by practitioner calculators (A31/A70/A71). The handbook contains NO NEPSE price-adjustment formula and NO NEPSE ex-date rule.
 
 ## B25 — PRIMARY_CONFIRMED
 
