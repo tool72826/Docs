@@ -256,66 +256,66 @@ only in the emitted bytes.
    for every row) before the push.
 
 8. **R3.5a1 FIRST-ACTION SPEC-APPEND EMISSION INCIDENT (2026-12-07;
-   nine-push chain; one residual byte DISCLOSED for architect ruling).**
-   Appending the architect's 2026-12-07 input (assessment of R3.4c2 +
-   AUTHORITY AMENDMENT v2.2 + GENERATED COMMIT TABLES + R3.5 SPLIT +
-   evidence rule) to specs/architect_specs/GATE-000-R3.md took nine
-   pushes: e28f41db (initial append; the sha256 read-back caught 17
-   bytes of emission drift: the phrase " No engine code." added to the
-   R3.3-closing architect line - token normalisation toward the file's
-   dominant closing pattern, the L14 "NEPAL"->"NEPSE" class - plus a
-   stray blank line at the baseline/separator junction), then
-   correctives 29704c7f (phrase restored; junction blank remained),
-   1b81c4d1 (over-removal: both junction blanks dropped), 3609ec64
-   (blank re-inserted BEFORE the separator while restoring the one after
-   it), 0ee24302 (empty-diff; content unchanged), 3135dd57 (new slip:
-   the 501/502 line wrap reflowed "so the"/"the first-unchecked"),
-   bfffb268 (reflow flip-flopped to 387/388 - the file contains the
-   same sentence with OPPOSITE wraps at the two sites), d888d765 (wraps
-   restored; junction blank returned), a2aebb7b (empty-diff; content
-   identical). Every bad state was caught by the mandatory sha256
-   read-back at the explicit commit SHA; no history rewrite; all commits
-   stand as evidence. ROOT CAUSE: the target junction form "text line /
-   --- / blank / header" (the file's standard appended-block separator,
-   e.g. lines 637-640) proved UNREACHABLE through full-file emission in
-   eight consecutive attempts - the emission channel normalises the
-   junction to the markdown thematic-break form "text / blank / --- /
-   blank" (the half-state never landed; only the fully-trimmed form
-   landed once, at 1b81c4d1). DISPOSITION: byte-chasing correctives were
-   STOPPED (the whack-a-mole the GENERATED COMMIT TABLES rule prohibits)
-   and the residual deviation is DISCLOSED here: at HEAD the file
-   carries exactly ONE extra newline (a blank line) between the 5e969a03
-   baseline's last line and the appended block's '---' separator.
-   Mitigating context: (a) rendering-neutral; (b) the appended architect
-   text is byte-verbatim (every other byte of the 44,101-byte file
-   matches the constructed payload); (c) the ratified file already
-   contains this separator style at the END CONDITION block ("...gate
-   discipline." / blank / --- / blank / "## R3.2 CLARIFICATION", lines
-   123-125); (d) the deviation is STABLE - the next full-file spec push
-   (the R3.5 SPLIT, 278a6b1c) reproduced the current junction form
-   byte-identically on the first attempt (sha256-verified), so future
-   spec pushes converge on this form. ARCHITECT OPTIONS: ratify the
-   stable form, or direct a byte-level repair mechanism outside GLM's
-   emission channel (e.g., a USER-applied local edit).
+    nine-push chain; one residual byte DISCLOSED for architect ruling).**
+    Appending the architect's 2026-12-07 input (assessment of R3.4c2 +
+    AUTHORITY AMENDMENT v2.2 + GENERATED COMMIT TABLES + R3.5 SPLIT +
+    evidence rule) to specs/architect_specs/GATE-000-R3.md took nine
+    pushes: e28f41db (initial append; the sha256 read-back caught 17
+    bytes of emission drift: the phrase " No engine code." added to the
+    R3.3-closing architect line - token normalisation toward the file's
+    dominant closing pattern, the L14 "NEPAL"->"NEPSE" class - plus a
+    stray blank line at the baseline/separator junction), then
+    correctives 29704c7f (phrase restored; junction blank remained),
+    1b81c4d1 (over-removal: both junction blanks dropped), 3609ec64
+    (blank re-inserted BEFORE the separator while restoring the one after
+    it), 0ee24302 (empty-diff; content unchanged), 3135dd57 (new slip:
+    the 501/502 line wrap reflowed "so the"/"the first-unchecked"),
+    bfffb268 (reflow flip-flopped to 387/388 - the file contains the
+    same sentence with OPPOSITE wraps at the two sites), d888d765 (wraps
+    restored; junction blank returned), a2aebb7b (empty-diff; content
+    identical). Every bad state was caught by the mandatory sha256
+    read-back at the explicit commit SHA; no history rewrite; all commits
+    stand as evidence. ROOT CAUSE: the target junction form "text line /
+    --- / blank / header" (the file's standard appended-block separator,
+    e.g. lines 637-640) proved UNREACHABLE through full-file emission in
+    eight consecutive attempts - the emission channel normalises the
+    junction to the markdown thematic-break form "text / blank / --- /
+    blank" (the half-state never landed; only the fully-trimmed form
+    landed once, at 1b81c4d1). DISPOSITION: byte-chasing correctives were
+    STOPPED (the whack-a-mole the GENERATED COMMIT TABLES rule prohibits)
+    and the residual deviation is DISCLOSED here: at HEAD the file
+    carries exactly ONE extra newline (a blank line) between the 5e969a03
+    baseline's last line and the appended block's '---' separator.
+    Mitigating context: (a) rendering-neutral; (b) the appended architect
+    text is byte-verbatim (every other byte of the 44,101-byte file
+    matches the constructed payload); (c) the ratified file already
+    contains this separator style at the END CONDITION block ("...gate
+    discipline." / blank / --- / blank / "## R3.2 CLARIFICATION", lines
+    123-125); (d) the deviation is STABLE - the next full-file spec push
+    (the R3.5 SPLIT, 278a6b1c) reproduced the current junction form
+    byte-identically on the first attempt (sha256-verified), so future
+    spec pushes converge on this form. ARCHITECT OPTIONS: ratify the
+    stable form, or direct a byte-level repair mechanism outside GLM's
+    emission channel (e.g., a USER-applied local edit).
 
 9. **ARCHITECT SELF-CORRECTION - VERIFICATION STANDARD REVISED + RULING ON
-   THE TWO DISCLOSED SPEC DEVIATIONS (architect input 2026-12-08, appended
-   verbatim to specs/architect_specs/GATE-000-R3.md; recorded here at the
-   next log touch per the directive).** REVISED STANDARD: (a) CSV
-   registers - field-level identity across all 11 fields remains MANDATORY
-   (this is what caught A54/L10); (b) Markdown prose - require CONTENT
-   IDENTITY MODULO RENDERING-NEUTRAL WHITESPACE (soft line wraps;
-   blank-line conventions around thematic breaks; normalized
-   token-sequence comparison): semantic difference = defect,
-   whitespace-only difference = DISCLOSE, DO NOT CORRECT; (c)
-   byte-identity is a goal for small surgical edits, NOT a gate when the
-   push API forces full-content emission. RULING: the two disclosed spec
-   deviations (the extra blank line before the appended '---' junction;
-   the R3.4b3-box soft wrap) are ACCEPTED as rendering-neutral - NEVER
-   push correctives for them again. This closes entry 8's ARCHITECT
-   OPTIONS question: the stable form is ratified. The R3.5a2 session
-   complied - the spec append and both correctives left both sites
-   untouched and no corrective was pushed for them.
+    THE TWO DISCLOSED SPEC DEVIATIONS (architect input 2026-12-08, appended
+    verbatim to specs/architect_specs/GATE-000-R3.md; recorded here at the
+    next log touch per the directive).** REVISED STANDARD: (a) CSV
+    registers - field-level identity across all 11 fields remains MANDATORY
+    (this is what caught A54/L10); (b) Markdown prose - require CONTENT
+    IDENTITY MODULO RENDERING-NEUTRAL WHITESPACE (soft line wraps;
+    blank-line conventions around thematic breaks; normalized
+    token-sequence comparison): semantic difference = defect,
+    whitespace-only difference = DISCLOSE, DO NOT CORRECT; (c)
+    byte-identity is a goal for small surgical edits, NOT a gate when the
+    push API forces full-content emission. RULING: the two disclosed spec
+    deviations (the extra blank line before the appended '---' junction;
+    the R3.4b3-box soft wrap) are ACCEPTED as rendering-neutral - NEVER
+    push correctives for them again. This closes entry 8's ARCHITECT
+    OPTIONS question: the stable form is ratified. The R3.5a2 session
+    complied - the spec append and both correctives left both sites
+    untouched and no corrective was pushed for them.
 
 10. **REPORT ACCURACY RULE (binding, extends GENERATED COMMIT TABLES) +
     the two R3.5a1 report-stat misreports (architect input 2026-12-08).**
@@ -1040,3 +1040,82 @@ window 3. (6) conflicts.md C-01 outcome block + date/rate-pair refinement
 `69147c9`, byte-identical first pass. The C-01 SECONDARY_VERIFIED rows
 were untouched. Full OCR transcripts + all PDFs retained in session
 staging (not committed; bulk-data ban).
+
+18. **R3.5c-tail2 RECOVERY SESSION — THE PREFIX LADDER WITHDRAWN, THE CAPPED LEDGER
+    RESTORED IN ONE PUSH, THE s8/s9 DATE-REPAIR REVERT, AND THE d95 MIRROR-GIT
+    DECISION (2026-12-11; the architect's RECOVERY ORDER relayed by USER after the
+    plugin reconnect — NOT yet a recorded assessment file, flagged for the architect
+    to record/index; it supersedes the six-step RESUME ORDER of
+    specs/architect_specs/assessments/R3.5c-tail2.md @ c206c2fa after the
+    R3.5c-tail transport chain).**
+(a) THE BINDING TRANSPORT RULES (the architect's own design-error ruling; the staged
+    prefix ladder is WITHDRAWN — each stage overwrote the live path with a prefix,
+    never interruption-safe; the operator's halt-on-outage stands vindicated): (i)
+    NEVER a prefix on a live path — staging, when required, uses SCRATCH paths only
+    and the real file publishes ONCE from the complete payload; (ii) SHRINK TO ONE
+    PUSH — every ledger summary capped at 100 characters, '...' appended when
+    truncated, the cap documented in the ledger preamble; git is authoritative for
+    full subjects, the ledger a derived index.
+(b) THE CAPPED RESTORATION (RECOVERY ORDER step 0): the validated canonical
+    (work/canon/commit_ledger.new.csv, 106,912 bytes, 229 lines = 19 comment + header
+    + 209 data rows, sha256 5b20eab42c02bdd926be4dfb1ce23040a2da9ce76070d132fdb2299ffb9d192d;
+    166 verified existing rows + 43 new rows d154-d196) re-derived via FILE/PIPE
+    (scripts/recovery/cap_ledger.py): 196 Docs rows re-verified (rev-parse SHA
+    resolution + committed_at + summary == sanitise(git subject)); 13 Stonk rows
+    re-verified against the LIVE commits API (plugin restored); the 100-char cap
+    applied (199 summaries truncated at 100 + '...', 10 left full); the cap + a CAP
+    INTERACTION note in the new 29-line preamble (the restored s6 'R3.2' at position
+    110 and d151 'Ghanashyam Upadhyaya' at position 605 fall BEYOND the cap — recorded
+    in the preamble, git authoritative; s12 '2026-12-10' at position 39 and d95's
+    'NEPSE->NEPSE' at position 58 remain visible inside the cap). THE RESTORATIONS AND
+    THE d95 MIRROR-GIT DECISION stand as prepared and credited: s6 (R3..2 -> R3.2),
+    d151 (the Ghanashyam passage), s12 (2026-10-10 -> 2026-12-10) restored to
+    git-verbatim; d95 NOT 'fixed' — its NEPSE->NEPSE is in the git subject itself, the
+    earlier NEPAL->NEPSE restoration undone, the ledger mirrors git (d87/d95
+    historical-subject note preserved). Published payload: 239 lines (29 comment +
+    header + 209 data rows), 34,144 characters / 34,497 bytes, sha256
+    994977061942835d2dbefe61fc1ea40da5d4da98202fffd38c55c2e75cb3dd7c (the b950b89e/
+    dacbe21 commit messages' '34,144 bytes' is a chars/bytes mislabel; the sha256
+    anchor is byte-exact).
+(c) THE s8/s9 DATE-REPAIR REVERT (this session's discovery; the R3.5c-tail2
+    assessment had CREDITED the misread 'date repairs' — corrected here per the
+    mirror-git principle + the TOOL NOTE (verify against BYTES, never summariser
+    prose), flagged for the architect's review): the R3.5c-tail regeneration's
+    'repairs' (s8 2026-12-08T09:22:02Z -> 2026-12-08T01:22:13Z; s9
+    2026-12-09T05:05:19Z -> 2026-12-08T09:22:02Z) were themselves transcription
+    errors — an off-by-one alignment against the newest-first commits-API listing (s8
+    was given the s7 commit cf660b740419's date; s9 the s8 commit 60bf0fb8d19e's
+    date). TWO independent byte sources this session: the LIVE API (60bf0fb8d19e =
+    2026-12-08T09:22:02Z; 462cfbc73938 = 2026-12-09T05:05:19Z) and the
+    pre-regeneration ledger recovered from git history at 8e583bc4 (identical
+    values — the pre-regeneration ledger was git-verbatim all along; commit dates are
+    immutable, so the 'repairs' could never have been right). The ledger reverts to
+    git-verbatim; the R3.5c-tail 'recorded-position exception' note is VOID (the full
+    209-row date stream is monotone with the reverted dates — 0 violations verified);
+    the revert + evidence chain is documented in the ledger preamble.
+(d) THE RECOVERY TRANSPORT CHAIN (all states stand as evidence; no history rewrite):
+    the pre-recovery chain a0eb48c4 (116-line stage-1 emission truncated at line 33
+    AND the d9 row corrupted with d8's fields — the R3.5b truncation class + a
+    corrupted tail, read-back-caught) -> f7dfbfec (corrective: restored the true d9
+    row, omitted the s4 row + the trailing newline — read-back-caught) -> 3313b466
+    (the 58-line canonical prefix, byte-identical, remote HEAD at the halt) -> the
+    GitHub-plugin OUTAGE (push_files 'tool call failed' x3, get_commit + list_commits
+    failing; Bash networking — git fetch, curl — unaffected throughout; the session
+    halted per the RESUME ORDER's own directive and prepared all payloads locally).
+    Plugin RECONNECTED at the recovery session (get_me + list_commits + push_files
+    all functioning). The recovery landing: b950b89e — the ONE-PUSH complete
+    239-line payload; the mandatory read-back caught TWO emission deviations (the s4
+    row omitted between d8 and d9 — the f7dfbfec dropped-row class recurrence, 238
+    vs 239 lines; and the d43 summary losing its final 'i' at the cap boundary) ->
+    dacbe21 — the corrective re-publishing the complete payload ONCE with both
+    deviations restored.
+(e) THE FULL-PAYLOAD READ-BACK AT COMPLETION (scripts/recovery/verify_readback.py,
+    on the remote bytes): BYTE-IDENTICAL to the local scratch payload (34,497 bytes,
+    sha256 99497706... on both sides); 239 lines = 29 comment + header + 209 data
+    rows; 209/209 strict 5-field parses, zero double-quote leaks; the s4 row present;
+    s8 = 2026-12-08T09:22:02Z and s9 = 2026-12-09T05:05:19Z (the reverted
+    git-verbatim values); d43 restored to the full 103-character capped form
+    ('...re-verified at explici...'). SNAPSHOT CONVENTION: the recovery transports
+    themselves (b950b89e, dacbe21, this vlog entry, and the RULING 9 payloads that
+    follow) are recorded at the NEXT session's refresh; Stonk s13 (this session's
+    mirror) likewise lands at the next refresh.
