@@ -30,6 +30,7 @@ d6,Docs,35c64d505464,2026-12-03T06:24:43Z,Gate 000: fix delivery manifest typo �
 d7,Docs,1906c424808c,2026-12-03T10:11:23Z,Gate 000-R1: record architect revision round R1 (R1.1-R1.6 spec pending re-paste — BLOCKED) + ADR-0008 workflow amendment v2.1
 s3,Stonk,0af53039a189,2026-12-03T10:12:26Z,"Gate 000-R1: memory mirror — R1 intake recorded (R1.1-R1.6 re-paste pending, BLOCKED); d7 SHA logged; no engine code"
 d8,Docs,1af6bfab817b,2026-12-03T10:27:59Z,Gate 000-R1: timestamp corrections to GitHub server time (sandbox clock ~3h behind — clock note added); d7/s3 SHAs logged; ADR-0008 time bracketed by d6/d7
+s4,Stonk,a2ff07be612d,2026-12-03T10:35:27Z,"Gate 000-R1: mirror — timestamp corrections (GitHub server time), d8 SHA logged; R1 intake recorded (R1.1-R1.6 re-paste pending, BLOCKED); no engine code"
 d9,Docs,6a08c71372d7,2026-12-03T11:18:23Z,"Gate 000 verification pass (1/2): conflicts C-02/C-03/C-07 RESOLVED, C-01 improved; verified_facts updated (register rows A38+, B24+, D01+, L01+ referenced; full register push follows)"
 d10,Docs,368f83c4ddba,2026-12-03T15:04:36Z,"Gate 000 verification pass (2/3): cost/tax model (C-02/C-07 resolved, worked example recomputed), regulatory timeline (commission regime 2024-05-14, old CB regime, 21-point plan), data inventory (NRB API, unofficial APIs, survivorship target)"
 d11,Docs,d50bf00320d9,2026-12-03T15:10:01Z,Gate 000 verification pass (3/3a): literature rewritten — ALL method citations verified; RL-on-NEPSE answered YES (TUCL 2022 thesis + RG paper); NEPSE studies verified at citation level
