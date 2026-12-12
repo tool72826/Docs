@@ -1,7 +1,7 @@
 # Gate 000 - source-register manifest (mechanical completeness surface)
 
-Generated: 2026-12-12T10:05:49Z by scripts/r35e/gen_manifest.py from the
-register CSVs at Docs main ec5221d5fa15.
+Generated: 2026-12-12T10:52:01Z by scripts/r35e/gen_manifest.py from the
+register CSVs at Docs main 4e9d86e258278fb2c1bd4c39ae1ab0b3e82567bd676d95befeaa8585f3736872.
 Per architect RULING 12 (relayed 2026-12-12): generated MECHANICALLY from the
 CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the
 completeness verification surface both sides can read. Strict parse: skip the
@@ -19,15 +19,13 @@ completeness verification surface both sides can read. Strict parse: skip the
   B14,B15,B16,B17,B18,B19,B20,B21,B22,B23
 - statuses: SECONDARY_VERIFIED 28, SECONDARY 21, CONFLICTED 5, PRIMARY_PENDING 3, UNKNOWN 2, SOURCE_CONFIRMED 1
 
-### source_register_part2.csv (29 data rows measured; preamble declares 49; A38-A76, B24-B33) - DISCREPANCY
-- bytes: 52123; sha256: 89a85a15339b80045dd265b9121a58c6d1f3142c9f14319c9d15ab25bb116aee
-- preamble lines: 7; header 11-column: OK; malformed rows: 0
+### source_register_part2.csv (29 data rows measured; preamble declares 29; A38-A66) - MATCH
+- bytes: 51709; sha256: 5e7d2f83231243a85a4ca8f1bd2d175a3eb959612761ec8158a736d3841bc4f6
+- preamble lines: 5; header 11-column: OK; malformed rows: 0
 - measured rows: 29 (A38-A66)
 - ordered source_id list (29):
   A38,A39,A40,A41,A42,A43,A44,A45,A46,A47,A48,A49,A50,A51,A52,A53,A54,A55,A56,A57,A58,A59,A60,A61,A62
   A63,A64,A65,A66
-- DECLARED 49 vs MEASURED 29 rows
-- declared-in-preamble-but-absent IDs (20): A67-A76, B24-B33
 - statuses: SECONDARY 16, PRIMARY_CONFIRMED 6, SECONDARY_VERIFIED 4, PRIMARY_PENDING 2, SOURCE_CONFIRMED 1
 
 ### source_register_part3.csv (51 data rows measured; preamble declares 51; D01-D17, L01-L34) - MATCH
@@ -40,10 +38,18 @@ completeness verification surface both sides can read. Strict parse: skip the
   L34
 - statuses: SOURCE_CONFIRMED 25, SECONDARY 21, PRIMARY_CONFIRMED 3, LOCATED 1, SECONDARY_VERIFIED 1
 
+### source_register_part4.csv (20 data rows measured; preamble declares 20; A67-A76, B24-B33) - MATCH
+- bytes: 40824; sha256: 1a8b33fc52bbd6909996ef66936a7ca1e9f46661c1e281aa770ed502f69443bf
+- preamble lines: 4; header 11-column: OK; malformed rows: 0
+- measured rows: 20 (A67-A76, B24-B33)
+- ordered source_id list (20):
+  A67,A68,A69,A70,A71,A72,A73,A74,A75,A76,B24,B25,B26,B27,B28,B29,B30,B31,B32,B33
+- statuses: PRIMARY_CONFIRMED 8, SECONDARY 8, SECONDARY_VERIFIED 3, SOURCE_CONFIRMED 1
+
 ## Cross-file checks and totals
 
-- files: 3; total measured data rows: 140
-- unique source_ids: 140; cross-file duplicate IDs: NONE
-- status totals (all files): SECONDARY 58, SECONDARY_VERIFIED 33, SOURCE_CONFIRMED 27, PRIMARY_CONFIRMED 9, CONFLICTED 5, PRIMARY_PENDING 5, UNKNOWN 2, LOCATED 1
+- files: 4; total measured data rows: 160
+- unique source_ids: 160; cross-file duplicate IDs: NONE
+- status totals (all files): SECONDARY 66, SECONDARY_VERIFIED 36, SOURCE_CONFIRMED 28, PRIMARY_CONFIRMED 17, CONFLICTED 5, PRIMARY_PENDING 5, UNKNOWN 2, LOCATED 1
 
 End of manifest (mechanical output; regenerate at every register touch).
