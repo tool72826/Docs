@@ -1,5 +1,5 @@
 # STONK commit ledger — sanitised mirror of git (git authoritative; this ledger derived).
-# Regenerated 2026-12-11, R3.5c-tail2 session (RESUME ORDER step 2; capped republication + the s8/s9 revert per the architect's R3.5c-tail2 RECOVERY ORDER), per the architect's LEDGER FIX (R3.5b) and its R3.5c-tail correction:
+# Regenerated 2026-12-12, R3.5d session (the architect RULING 11 mandatory refresh; prior: 2026-12-11, R3.5c-tail2 recovery session (RESUME ORDER step 2; capped republication + the s8/s9 revert per the architect's R3.5c-tail2 RECOVERY ORDER), per the architect's LEDGER FIX (R3.5b) and its R3.5c-tail correction).
 # ONE regeneration from git-log subjects via FILE/PIPE (evaluate-before-emit). Every summary is the git subject verbatim with the
 # generation-time SANITISATION: every double-quote in the summary field replaced by a single quote at generation (no "" CSV escaping
 # ever needed) — so every data row parses as exactly 5 fields (label,repo,sha,committed_at_utc,summary).
@@ -7,6 +7,7 @@
 # summary whose full sanitised form exceeds 100 characters is emitted as its first 100 characters followed by '...'. Git is
 # authoritative for full subjects — this ledger is a derived index. Transport: published ONCE from the complete payload; no prefix
 # ever lands on a live path (the staged prefix ladder is WITHDRAWN; staging, when required, uses scratch paths only).
+# ARCHITECT RULING 11 (2026-12-12, executed at this refresh): sanitise, don't loop. The generation-time double-quote-to-single-quote sanitisation (documented above) was already in force from the recovery session's ledger - this refresh's pre-flight strict-CSV validation of the live 209-row ledger found ZERO damaged rows (the RULING's 9-damaged-rows premise described the pre-recovery state, disclosed). The compact header token the RULING's parenthetical suggests is the same quote-dense construct this emission channel deterministically mangles (five corrective attempts on the R3.5d.md verbatim block all reproduced the same extra-quote deviation); the prose documentation line above carries the identical rule without the construct. This refresh records d217-d245 + s13.
 # RESTORATIONS to git-verbatim (the known ledger deviations, per the architect's correction): s6 (R3..2 -> R3.2), d151 (the
 # Ghanashyam passage), s12 (2026-10-10 -> 2026-12-10). d95 is NOT 'fixed': its NEPSE->NEPSE is in the git subject itself
 # (the earlier NEPAL->NEPSE ledger restoration is undone) — the ledger mirrors git.
@@ -23,9 +24,11 @@
 # mirrors git, it does not correct it. Rows are one interleaved stream of both repos (s = Stonk, d = Docs) in recording order —
 # chronological; the R3.5c-tail 'recorded-position exception' for s8/s9 is VOID with the dates reverted (s8 and s9 sit in true
 # chronological order at their recorded positions).
-# SNAPSHOT CONVENTION: this ledger-refresh commit itself is recorded at the NEXT session's refresh. Stonk rows s0-s12: no local clone
-# of the private repo exists; subjects/dates are the authoritative git values fetched from the GitHub commits API (2026-12-11 session;
-# re-verified byte-identical against the live API at the recovery session); s13+ (this session's mirror) land at the next refresh.
+# SNAPSHOT CONVENTION: this ledger-refresh commit itself is recorded at the NEXT session's refresh. Stonk rows s0-s13 recorded (no local
+# clone of the private repo exists; subjects/dates are the authoritative git values fetched from the GitHub commits API; s14+ and the
+# PROJECT_STATE/mirror pushes following this refresh land at the next refresh). NOTE (R3.5d, 2026-12-12): the register-transport incident
+# chain on source_register_part2.csv (4b0944e8 prefix -> abe16c94/c5bfb683 truncations) is recorded here for the architect - the ledger
+# mirrors git, and those commits stand as evidence.
 # Parsing: CSV readers must skip the leading comment lines above the column-header row.
 label,repo,sha,committed_at_utc,summary
 s0,Stonk,26a9cfb86ce1,2026-12-03T04:47:22Z,Initial commit
@@ -211,7 +214,7 @@ d167,Docs,4912d25b57d8,2026-12-11T02:55:06Z,source_register_part2.csv corrective
 d168,Docs,3e94ebff1d38,2026-12-11T03:02:15Z,source_register_part2.csv corrective for 4912d25b — restore the L09 exact_quote duplicated function ...
 d169,Docs,8dc70706c7b2,2026-12-11T04:24:35Z,R3.5c-tail FIRST ACTION: create specs/architect_specs/assessments/R3.5c-tail.md — the architect's R3...
 d170,Docs,224b08a15090,2026-12-11T04:26:55Z,"GATE-000-R3.md R3.5c-tail ASSESSMENT INDEX — staged prefix transport, stage 1 of 3 (lines 1-260 of t..."
-d171,Docs,f615fd03a4be,2026-12-11T04:28:43Z,"GATE-000-R3.md R3.5c-tail ASSESSMENT INDEX — staged prefix transport, stage 2 of 3 (lines 1-520 of t..."
+d171,Docs,f615fd03a4be,2026-12-11T04:28:43Z,"GATE-000-R3.md R3.5c-tail ASSESSMENT INDEX — staged prefix transport, stage 2 of 3 (lines 1-520 of ..."
 d172,Docs,1fa795f8764c,2026-12-11T04:31:22Z,"GATE-000-R3.md R3.5c-tail ASSESSMENT INDEX — staged prefix transport, FINAL stage (the full 782-line..."
 d173,Docs,e10b3823e36b,2026-12-11T04:33:48Z,GATE-000-R3.md corrective for 1fa795f8 — restore the two deviations the previous emission introduced...
 d174,Docs,5dad50280567,2026-12-11T04:53:25Z,GATE-000-R3.md corrective for e10b3823 — restore the two token deviations the previous corrective em...
@@ -237,3 +240,33 @@ d193,Docs,22caaa453dae,2026-12-11T12:28:28Z,GATE-000-R3.md reconstruction stage 
 d194,Docs,c1c132fb19e2,2026-12-11T12:44:18Z,GATE-000-R3.md reconstruction FINAL stage (the full 783-line payload = the spec at 85e7ad8 verbatim ...
 d195,Docs,2bc2651ad897,2026-12-11T14:04:41Z,"GATE-000-R3.md reconstruction corrective (FINAL, complete): the full 783-line payload = the spec at ..."
 d196,Docs,8e583bc4c898,2026-12-11T14:06:31Z,verified_facts.md corrective for f38d62e3 (R3.5c-tail2 RESUME ORDER step 1) — restore the single wor...
+d217,Docs,a0eb48c4b25a,2026-12-11T14:48:07Z,"R3.5c-tail2 RESUME ORDER step 2 — commit_ledger.csv sanitised regeneration, staged prefix transport ..."
+d218,Docs,f7dfbfece2a9,2026-12-11T14:49:45Z,R3.5c-tail2 RESUME ORDER step 2 — commit_ledger.csv corrective for a0eb48c4 + staged prefix transpor...
+d219,Docs,3313b466b431,2026-12-11T14:51:01Z,"R3.5c-tail2 RESUME ORDER step 2 — commit_ledger.csv corrective for f7dfbfe (staged prefix transport,..."
+d220,Docs,b950b89e695c,2026-12-11T16:26:43Z,"R3.5c-tail2 RECOVERY ORDER step 0 — commit_ledger.csv capped restoration, ONE PUSH from the complete..."
+d221,Docs,dacbe2116587,2026-12-11T16:29:44Z,"commit_ledger.csv corrective for b950b89e (R3.5c-tail2 RECOVERY ORDER step 0, read-back-caught): the..."
+d222,Docs,859a64f63910,2026-12-11T16:37:16Z,R3.5c-tail2 RECOVERY ORDER step 0 (completion) — verification_log.md entry #18: the transport incide...
+d223,Docs,1ff48aa5f4de,2026-12-11T16:45:22Z,"RULING 9 registration (RECOVERY ORDER step 2, payload 1 of 3) — source_register_part2.csv: A72-A75 i..."
+d224,Docs,99f5f04b9e9b,2026-12-11T16:55:01Z,"source_register_part2.csv corrective for 1ff48aa5 (RULING 9 registration, RECOVERY ORDER step 2 payl..."
+d225,Docs,d90957a17a0e,2026-12-11T17:05:43Z,"source_register_part2.csv second corrective for 99f5f04b (RULING 9 registration, RECOVERY ORDER step..."
+d226,Docs,344b08d320f9,2026-12-11T17:11:06Z,"source_register_part2.csv third corrective for d90957a (RULING 9 registration, RECOVERY ORDER step 2..."
+d227,Docs,51d762e6732f,2026-12-11T19:23:33Z,"source_register_part2.csv fourth corrective for 344b08d3 (RULING 9 registration, RECOVERY ORDER step..."
+d228,Docs,9ae97fa23f11,2026-12-11T19:27:59Z,"RULING 9 registration (RECOVERY ORDER step 2, payload 2 of 3) — RESEARCH_LOCK.md: the prepared paylo..."
+d229,Docs,2990708a6091,2026-12-11T19:29:27Z,"RULING 9 registration (RECOVERY ORDER step 2, payload 3 of 3) — research/cost_tax_model.md pushed BY..."
+d230,Docs,97f5bf60be54,2026-12-11T19:33:10Z,cost_tax_model.md corrective for 2990708a (RECOVERY ORDER step 2 payload 3 of 3 — read-back-caught):...
+d231,Docs,1a50dc05e252,2026-12-11T19:39:54Z,"RECOVERY ORDER step 3 — the 155->159 COUNT SYNC (architect ruling, mechanical edits only; ONE commit..."
+d232,Docs,b355070a6ce5,2026-12-11T20:08:47Z,COUNT SYNC completion (RECOVERY ORDER step 3) — source_register.csv + source_register_part3.csv prea...
+d233,Docs,414ba3ef9e14,2026-12-11T20:14:57Z,RECOVERY ORDER step 4 — primary_extracts.md regeneration per the sync rule (RULING 9 added four PRIM...
+d234,Docs,bc8d430fb4c6,2026-12-11T20:20:11Z,CHECKLIST.md — tick [x] R3.5c (box text unchanged; the R3.5b tick precedent 32cc0452). OUTCOME per t...
+d235,Docs,04f502227c0b,2026-12-11T20:39:08Z,"CHECKLIST.md — tick [x] R3.6 (RECORD ONLY, do not resolve; box text unchanged). VERIFICATION THAT BO..."
+d236,Docs,c0b139ab6fdf,2026-12-11T20:44:36Z,"R3.5c-tail2 recovery session — PROJECT_STATE.md update (RECOVERY ORDER step 5, closing the R3 round)..."
+s13,Stonk,6217921f1efb,2026-12-11T20:49:41Z,"PROJECT_MEMORY.md mirror (s13, R3.5c-tail2 recovery close) — byte-copy of Docs/PROJECT_STATE.md at i..."
+d237,Docs,3f16a7f51da0,2026-12-12T02:05:36Z,R3.5d FIRST ACTION (1/2): create specs/architect_specs/assessments/R3.5d.md with the architect's 202...
+d238,Docs,66c75ad54e92,2026-12-12T02:07:15Z,R3.5d FIRST ACTION (1/2) corrective for 3f16a7f5: restore one token on line 56 of the verbatim RULIN...
+d239,Docs,a9a19922f2cd,2026-12-12T02:09:42Z,R3.5d FIRST ACTION (1/2) second corrective for 3f16a7f5 (superseding 66c75ad): line 56 — the quote-d...
+d240,Docs,bfe9087a9b31,2026-12-12T02:36:39Z,R3.5d FIRST ACTION (1/2) third corrective for 3f16a7f5: the line-56 quote-dense token (the RULING 11...
+d241,Docs,de4a1202f41f,2026-12-12T02:38:03Z,R3.5d FIRST ACTION (1/2) fourth corrective for 3f16a7f5 — parameter form change only: the content pa...
+d242,Docs,7357e47ce693,2026-12-12T02:42:52Z,R3.5d FIRST ACTION (2/2): add the R3.5d ASSESSMENT INDEX line to specs/architect_specs/GATE-000-R3.m...
+d243,Docs,4b0944e8c7c7,2026-12-12T04:06:34Z,R3.5d register part-2 update (1 of 2 - this push carries the preamble + rows A38-A58; the A59-B33 ro...
+d244,Docs,abe16c948c25,2026-12-12T04:12:13Z,"R3.5d register part-2 corrective for 4b0944e8 (transport-rule violation, disclosed): the previous pu..."
+d245,Docs,c5bfb68399fc,2026-12-12T04:20:33Z,R3.5d register part-2 second corrective for 4b0944e8/abe16c94: the first corrective was itself trunc...
