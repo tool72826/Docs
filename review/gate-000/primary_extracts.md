@@ -23,6 +23,20 @@ added, seven to ten rows; A67's notes field carries the architect RULING 8 adden
 the register row; the A62/A63 notes fields retain the architect RULING 4 actor/stage reclassification; the A31
 re-tag (SOURCE_CONFIRMED) and the 7 R3.5c deviation fixes (B30, L12, L25-L29) triggered no sync).
 
+R3.5e preamble note (2026-12-12, the four-file-split remedy session — the count-sync for this file's register-state
+declaration; NOT a regeneration): the register now stands at 160 data rows across the FOUR-file split
+(source_register.csv part 1 [A01-A37 + B01-B23, 60 rows], source_register_part2.csv part 2 [A38-A66, 29 rows],
+source_register_part3.csv part 3 [D01-D17 + L01-L34, 51 rows] and source_register_part4.csv part 4 [A67-A76 +
+B24-B33, 20 rows — created at R3.5e per architect RULING 13, the Blocker #7 remedy: part 4 published COMPLETE
+FIRST, part 2 trimmed to A38-A66 SECOND]); PRIMARY_CONFIRMED 17 unchanged = 14 regulatory (this file) + 3
+data-source. SYNC-RULE EVALUATION at R3.5e: NOT TRIGGERED — the new row A76 is SOURCE_CONFIRMED, and the
+A59/A60/A61/A65 Devanagari restorations of the R3.5e re-emissions returned those rows to the canonical bytes these
+extracts already carry (machine-verified this session: every one of the 14 sections' exact_quote + status fields
+match the settled register rows — 0 of 14 mismatches), so no PRIMARY_CONFIRMED row content changed and the extract
+sections are NOT regenerated. The sections' provenance citations ('machine-copied from source_register_part2.csv')
+describe the register state at their generation time; the extracted rows A67-A69, A72-A75 and B25 NOW LIVE IN
+source_register_part4.csv (the RULING 13 relocation, no content change).
+
 ## A59 — PRIMARY_CONFIRMED
 
 source_id: A59
@@ -140,7 +154,7 @@ status: PRIMARY_CONFIRMED
 affects_module: backtest
 confidence: high
 accessed_at_utc: 2026-12-11T15:03:15Z  accessed_at_npt: 2026-12-11T20:48:15+05:45
-exact_quote: १२. ... (४) कुनै धितोपत्रको कारोवार लगातार पन्ध्र दिनसम्म नभएमा त्यस पछि हुने पहिलो कारोबारका लागि नेप्सेले मूल्य परिवर्तनको सीमालाई खुल्ला गर्न सक्नेछ ।
+exact_quote: १२. ... (४) कुनै धितोपत्रको कारोबार लगातार पन्ध्र दिनसम्म नभएमा त्यस पछि हुने पहिलो कारोबारका लागि नेप्सेले मूल्य परिवर्तनको सीमालाई खुल्ला गर्न सक्नेछ ।
 notes: BUILD-CRITICAL per architect RULING 9: a backtester that hard-caps every fill at the ordinary band (+/-15% since 2026-04-20; this second-amendment text itself carries the older 2% band at rule 12(1)-(3) - dated-bands regime applies) will WRONGLY REJECT real fills on resumption after 15 consecutive no-trade days: NEPSE may open the price-change limit for the first trade. A band-exemption case the fill logic must handle; registered to the backtest module's open items and RESEARCH_LOCK. R3.5c-tail2 (architect RULING 9 promotion). The R3.5c session read this rule and summarized it in the A67 notes; this row quotes it verbatim per RULING 9. The staged PDF/OCR did not survive the sandbox recycle, so the quote was extracted this session by RE-FETCHING THE A67-REGISTERED STANDALONE TEXT at its registered URL (HTTP 200, 137,537 bytes, PDF 1.5, 14 pages - byte-size identical to the A67 fetch record; no new source). OCR per the A67 method: tesseract 5 nep(tessdata_fast)+eng @300 DPI on PDF p.4, psm 6 + psm 4 - every quoted token identical across modes; the same OCR run reproduces the A67-registered rule-12(6) passage verbatim (pipeline validated against the registered ground truth). Rule-12 subrules (1)-(3) elided in the quote as at A67. The bylaw is the A58 instrument family (second-amendment standalone text; the April-2026 package is the fourth amendment to this bylaw).
 
 ## A73 — PRIMARY_CONFIRMED
@@ -152,7 +166,7 @@ status: PRIMARY_CONFIRMED
 affects_module: backtest+reference
 confidence: high
 accessed_at_utc: 2026-12-11T15:03:15Z  accessed_at_npt: 2026-12-11T20:48:15+05:45
-exact_quote: १२. ... (५) धितोपत्रको सूचीकरण पश्चात हुने पहिलो कारोवारको लागि आदेशको प्रविष्टि गर्दा उल्लेख हुने मूल्यको सीमा नेप्सेले समय-समयमा तोक्न सक्नेछ ।
+exact_quote: १२. ... (५) धितोपत्रको सूचीकरण पश्चात हुने पहिलो कारोबारको लागि आदेशको प्रविष्टि गर्दा उल्लेख हुने मूल्यको सीमा नेप्सेले समय-समयमा तोक्न सक्नेछ ।
 notes: BUILD-CRITICAL per architect RULING 9: the IPO first-day price limit is NOT the ordinary +/-15% band - NEPSE itself specifies the first-trade-after-listing price limit from time to time; ties to the Rs 100-300 listing-day opening range (RESEARCH_LOCK build-critical row 12, still SECONDARY_VERIFIED pending the NEPSE primary notice). Registered to the backtest module's open items and RESEARCH_LOCK. R3.5c-tail2 (architect RULING 9 promotion). The R3.5c session read this rule and summarized it in the A67 notes; this row quotes it verbatim per RULING 9. The staged PDF/OCR did not survive the sandbox recycle, so the quote was extracted this session by RE-FETCHING THE A67-REGISTERED STANDALONE TEXT at its registered URL (HTTP 200, 137,537 bytes, PDF 1.5, 14 pages - byte-size identical to the A67 fetch record; no new source). OCR per the A67 method: tesseract 5 nep(tessdata_fast)+eng @300 DPI on PDF p.4, psm 6 + psm 4 - every quoted token identical across modes; the same OCR run reproduces the A67-registered rule-12(6) passage verbatim (pipeline validated against the registered ground truth). Rule-12 subrules (1)-(3) elided in the quote as at A67. The bylaw is the A58 instrument family (second-amendment standalone text; the April-2026 package is the fourth amendment to this bylaw).
 
 ## A74 — PRIMARY_CONFIRMED
@@ -164,7 +178,7 @@ status: PRIMARY_CONFIRMED
 affects_module: execution+backtest
 confidence: high
 accessed_at_utc: 2026-12-11T15:03:15Z  accessed_at_npt: 2026-12-11T20:48:15+05:45
-exact_quote: १३. न्यूनतम मूल्य परिवर्तन : (१) धितोपत्र व्यवसायीले धितोपत्रको कारोवारको लागि विनियम १२ बमोजिम मूल्य परिवर्तन सीमा प्रविष्ट गर्दा न्यूनतम दश पैसा वा दश पैसाले भाग जाने मूल्यमा आदेश प्रविष्टी गर्नु पर्नेछ ।
+exact_quote: १३. न्यूनतम मूल्य परिवर्तन : (१) धितोपत्र व्यवसायीले धितोपत्रको कारोबारको लागि विनियम १२ बमोजिम मूल्य परिवर्तन सीमा प्रविष्ट गर्दा न्यूनतम दश पैसा वा दश पैसाले भाग जाने मूल्यमा आदेश प्रविष्टी गर्नु पर्नेछ ।
 notes: BUILD-CRITICAL per architect RULING 9: minimum tick 10 paisa (Rs 0.10) - every simulated limit price must be a multiple of Rs 0.10, an execution constraint for the order/fill logic (and for any optimizer output). Registered to the execution/backtest open items and RESEARCH_LOCK. OCR FLAG: psm 4 misreads the rule heading digits (the rule number १३. as १२. and the subrule marker (१) as ११) - the quote carries the psm 6 heading; the operative text after the subrule marker is identical across modes. R3.5c-tail2 (architect RULING 9 promotion). The R3.5c session read this rule and summarized it in the A67 notes; this row quotes it verbatim per RULING 9. The staged PDF/OCR did not survive the sandbox recycle, so the quote was extracted this session by RE-FETCHING THE A67-REGISTERED STANDALONE TEXT at its registered URL (HTTP 200, 137,537 bytes, PDF 1.5, 14 pages - byte-size identical to the A67 fetch record; no new source). OCR per the A67 method: tesseract 5 nep(tessdata_fast)+eng @300 DPI on PDF p.4, psm 6 + psm 4 - every quoted token identical across modes; the same OCR run reproduces the A67-registered rule-12(6) passage verbatim (pipeline validated against the registered ground truth). Rule-12 subrules (1)-(3) elided in the quote as at A67. The bylaw is the A58 instrument family (second-amendment standalone text; the April-2026 package is the fourth amendment to this bylaw).
 
 ## A75 — PRIMARY_CONFIRMED
