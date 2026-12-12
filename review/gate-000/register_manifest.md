@@ -1,7 +1,7 @@
 # Gate 000 - source-register manifest (mechanical completeness surface)
 
-Generated: 2026-12-12T10:52:01Z by scripts/r35e/gen_manifest.py from the
-register CSVs at Docs main 4e9d86e258278fb2c1bd4c39ae1ab0b3e82567bd676d95befeaa8585f3736872.
+Generated: 2026-12-12T12:54:46Z by scripts/r35e/gen_manifest.py from the
+register CSVs at Docs main bfc8962f0bc27072106a5dfc35b9b103f0e8a603dd19b6e7a8aeaa8a39074206.
 Per architect RULING 12 (relayed 2026-12-12): generated MECHANICALLY from the
 CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the
 completeness verification surface both sides can read. Strict parse: skip the
@@ -10,7 +10,7 @@ completeness verification surface both sides can read. Strict parse: skip the
 ## Per-file measurement
 
 ### source_register.csv (60 data rows measured; preamble declares 60; A01-A37, B01-B23) - MATCH
-- bytes: 40567; sha256: 084c3e8cb0d711084a56d120b8c3dd4fe6d35b01c2204c99a5a84bac5f087747
+- bytes: 40946; sha256: 31b85c710f5b6faa0155013ba5adefa66f0d5562db5df3140c013e7e2c68d3e9
 - preamble lines: 5; header 11-column: OK; malformed rows: 0
 - measured rows: 60 (A01-A37, B01-B23)
 - ordered source_id list (60):
@@ -29,7 +29,7 @@ completeness verification surface both sides can read. Strict parse: skip the
 - statuses: SECONDARY 16, PRIMARY_CONFIRMED 6, SECONDARY_VERIFIED 4, PRIMARY_PENDING 2, SOURCE_CONFIRMED 1
 
 ### source_register_part3.csv (51 data rows measured; preamble declares 51; D01-D17, L01-L34) - MATCH
-- bytes: 40095; sha256: fb618a21623e07882663ad1e9e0ee80f0381cfeacb75a704ed6f2cb5a1bfc863
+- bytes: 40412; sha256: 835ee8f1afaa7337859c4d6fa2d6f7b30ba75fba77c01f2a58b21896ef988bd4
 - preamble lines: 4; header 11-column: OK; malformed rows: 0
 - measured rows: 51 (D01-D17, L01-L34)
 - ordered source_id list (51):
