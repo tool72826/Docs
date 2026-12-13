@@ -65,8 +65,8 @@ session protocol, and the ENGLISH-ONLY rule.
        preamble comment lines only, baseline-derived.
     3. research/verified_facts.md: formalise LOCATED as the 9th status — "source
        registered (URL or user-provided inventory known), content NOT yet fetched or
-       audited by GLM; the non-authority counterpart to PRIMARY_PENDING."
-       D14 stays LOCATED. Do not re-tag any row. Do not change the counts.
+       audited by GLM; the non-authority counterpart to PRIMARY_PENDING." D14
+       stays LOCATED. Do not re-tag any row. Do not change the counts.
     4. review/gate-000/verification_log.md: corrections (a) and (b) above.
 
 [x] R3.4c2 — RESEARCH_LOCK.md + spec corrections (2 files):
@@ -104,3 +104,30 @@ UNKNOWN with a concrete fetch plan. NO implementation.
 [x] R3.6 RECORD ONLY, do not resolve: universe-size discrepancy 362 (NepView
 D09) vs 918 (ShareHub mini-screener) vs ~272 listed equities -> Gate 002 audit
 item. L02 Nepal provenance was inferred, not confirmed -> verify or downgrade.
+
+# R4 checklist - added at the R4 FIRST ACTION (registration round; registration only,
+# no new web research except the two named R4.1 fetches; one push per ORDER item; Gate
+# 000 stays OPEN until the architect reviews after R4; GATE-000-R3.md frozen).
+
+[x] R4 FIRST ACTION - assessments/R4.md (architect block verbatim) + ONE
+    ASSESSMENT_INDEX.md line + this R4 section.
+[ ] R4.1a (ORDER 1) - fetch the SEBON concept paper (advance share-sale
+    disclosure, Ashwin 7 2083), quote programmatically (A59 method), register
+    PRIMARY_CONFIRMED into part 5.
+[ ] R4.1b (ORDER 2) - re-read A76 rule 12 for the daily-band anchor
+    (opening-session price vs previous close); record the finding as a part-5 row
+    (CONFLICTED with both readings if ambiguous, flagged the top Gate 002 item).
+[ ] ORDER 3 - source_register_part5.csv COMPLETE (R4.1a/1b + R4.2 + R4.3 + R4.4
+    rows), ONE push from a programmatically built payload, published ONCE.
+[ ] ORDER 4 - source_register_part6.csv COMPLETE (R4.5 + R4.6 rows), ONE push.
+[ ] ORDER 5 - R4.7 corrections to existing rows, minimal diff, baseline-derived
+    (row 12/A03 IPO basis 3x book not 3x face; A28 annotation with the scope
+    narrowing + the two directive dates; any margin-not-live row -> LIVE
+    2026-02-13; any lilami-prints framing -> off-exchange).
+[ ] ORDER 6 - count-sync pass (verified_facts, data_source_inventory,
+    RESEARCH_LOCK, PROJECT_STATE, primary_extracts preamble, ALL register
+    preambles) + register_manifest.md regeneration + primary_extracts sections
+    for any PRIMARY_CONFIRMED row added (A77).
+[ ] ORDER 7 - verified_facts / conflicts / cost_tax_model / RESEARCH_LOCK /
+    regulatory_timeline content updates for the new facts.
+[ ] ORDER 8 - PROJECT_STATE.md + Stonk mirror + ledger refresh + vlog entry #21.
