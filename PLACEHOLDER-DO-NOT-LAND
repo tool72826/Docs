@@ -20,7 +20,7 @@ VERDICT: REVISION_REQUIRED. Gate 000 OPEN. No Gate 001. No engine code.
 
 ## CHECKLIST
 
-Live checklist: specs/architect_specs/CHECKLIST.md (boxes R3.1..R3.6 with tick states; all ticks edit that file only — this region frozen per R3.5-STRUCT item 2).
+Live checklist: specs/architect_specs/CHECKLIST.md (boxes R3.1..R3.6 tick states; all ticks edit that file only — this region frozen per R3.5-STRUCT item 2).
 
 ## END CONDITION
 When all boxes are ticked: set WAITING_ARCHITECT_REVIEW in PROJECT_STATE.md and
@@ -52,7 +52,7 @@ Drive connectivity confirmed by USER; write path untested; DVC deferred to Gate 
 ---
 
 ## ARCHITECT ASSESSMENT OF R3.2 (at c464222): ACCEPTED IN SUBSTANCE (2026-12-04)
-- D15/D16 rows and the inventory viking303 section are correct and complete.
+  D15/D16 rows and the inventory viking303 section are correct and complete.
   Do NOT redo them. Step 0 is already done — the spec file exists; read it.
 - FIRST ACTION: append this block to specs/architect_specs/GATE-000-R3.md and
   push. Then execute R3.2-FIX.
@@ -77,7 +77,7 @@ c464222 silently corrupted row L13's exact_quote by dropping the word "the":
 
 ## R3.4 SCOPE ADDITION (record now, execute at R3.4)
 - Inventory "Last updated" line must reflect the latest completed item (it
-   still says R3.1 only).
+  still says R3.1 only).
 
 ## VERIFICATION RULE (binding, all future items)
 - raw.githubusercontent.com/.../main/... can serve STALE content. ALWAYS verify
