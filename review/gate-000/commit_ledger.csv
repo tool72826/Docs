@@ -1,5 +1,5 @@
 # STONK commit ledger — sanitised mirror of git (git authoritative; this ledger derived).
-# Regenerated 2026-12-12, R3.5d session (the architect RULING 11 mandatory refresh; prior: 2026-12-11, R3.5c-tail2 recovery session (RESUME ORDER step 2; capped republication + the s8/s9 revert per the architect's R3.5c-tail2 RECOVERY ORDER), per the architect's LEDGER FIX (R3.5b) and its R3.5c-tail correction).
+# Regenerated 2026-12-13, RULING 15 / R3.5e step-8 completion session (the architect's step-8 directive: add d246-d277 + s14; prior: 2026-12-12, R3.5d session (the architect RULING 11 mandatory refresh); prior to that: 2026-12-11, R3.5c-tail2 recovery session (RESUME ORDER step 2; capped republication + the s8/s9 revert per the architect's R3.5c-tail2 RECOVERY ORDER), per the architect's LEDGER FIX (R3.5b) and its R3.5c-tail correction).
 # ONE regeneration from git-log subjects via FILE/PIPE (evaluate-before-emit). Every summary is the git subject verbatim with the
 # generation-time SANITISATION: every double-quote in the summary field replaced by a single quote at generation (no "" CSV escaping
 # ever needed) — so every data row parses as exactly 5 fields (label,repo,sha,committed_at_utc,summary).
@@ -24,9 +24,7 @@
 # mirrors git, it does not correct it. Rows are one interleaved stream of both repos (s = Stonk, d = Docs) in recording order —
 # chronological; the R3.5c-tail 'recorded-position exception' for s8/s9 is VOID with the dates reverted (s8 and s9 sit in true
 # chronological order at their recorded positions).
-# SNAPSHOT CONVENTION: this ledger-refresh commit itself is recorded at the NEXT session's refresh. Stonk rows s0-s13 recorded (no local
-# clone of the private repo exists; subjects/dates are the authoritative git values fetched from the GitHub commits API; s14+ and the
-# PROJECT_STATE/mirror pushes following this refresh land at the next refresh). NOTE (R3.5d, 2026-12-12): the register-transport incident
+# SNAPSHOT CONVENTION: this ledger-refresh commit itself, this RULING-15 completion session's own pushes (the RULING-15.md FIRST ACTION, the PLACEHOLDER-DO-NOT-LAND deletion, ASSESSMENT_INDEX.md, the compact PROJECT_STATE.md, the vlog #19 correction) and the R3.5e-step8 session's own commits (the R3.5e-step8.md FIRST ACTION + the TEST/TEST2 emission-channel probes on PLACEHOLDER-DO-NOT-LAND, remediated by the deletion this session) land at the NEXT session's refresh. Stonk rows s0-s14 recorded (no local clone of the private repo exists; subjects/dates are the authoritative git values fetched from the GitHub commits API; s15+ and the Stonk mirror push land at the next refresh). NOTE (R3.5d, 2026-12-12): the register-transport incident
 # chain on source_register_part2.csv (4b0944e8 prefix -> abe16c94/c5bfb683 truncations) is recorded here for the architect - the ledger
 # mirrors git, and those commits stand as evidence.
 # Parsing: CSV readers must skip the leading comment lines above the column-header row.
@@ -43,7 +41,6 @@ d6,Docs,35c64d505464,2026-12-03T06:24:43Z,Gate 000: fix delivery manifest typo �
 d7,Docs,1906c424808c,2026-12-03T10:11:23Z,Gate 000-R1: record architect revision round R1 (R1.1-R1.6 spec pending re-paste — BLOCKED) + ADR-00...
 s3,Stonk,0af53039a189,2026-12-03T10:12:26Z,"Gate 000-R1: memory mirror — R1 intake recorded (R1.1-R1.6 re-paste pending, BLOCKED); d7 SHA logged..."
 d8,Docs,1af6bfab817b,2026-12-03T10:27:59Z,Gate 000-R1: timestamp corrections to GitHub server time (sandbox clock ~3h behind — clock note adde...
-s4,Stonk,a2ff07be612d,2026-12-03T10:35:27Z,"Gate 000-R1: mirror — timestamp corrections (GitHub server time), d8 SHA logged; R1 intake recorded ..."
 d9,Docs,6a08c71372d7,2026-12-03T11:18:23Z,"Gate 000 verification pass (1/2): conflicts C-02/C-03/C-07 RESOLVED, C-01 improved; verified_facts u..."
 d10,Docs,368f83c4ddba,2026-12-03T15:04:36Z,"Gate 000 verification pass (2/3): cost/tax model (C-02/C-07 resolved, worked example recomputed), re..."
 d11,Docs,d50bf00320d9,2026-12-03T15:10:01Z,Gate 000 verification pass (3/3a): literature rewritten — ALL method citations verified; RL-on-NEPSE...
@@ -251,8 +248,8 @@ d224,Docs,99f5f04b9e9b,2026-12-11T16:55:01Z,"source_register_part2.csv correctiv
 d225,Docs,d90957a17a0e,2026-12-11T17:05:43Z,"source_register_part2.csv second corrective for 99f5f04b (RULING 9 registration, RECOVERY ORDER step..."
 d226,Docs,344b08d320f9,2026-12-11T17:11:06Z,"source_register_part2.csv third corrective for d90957a (RULING 9 registration, RECOVERY ORDER step 2..."
 d227,Docs,51d762e6732f,2026-12-11T19:23:33Z,"source_register_part2.csv fourth corrective for 344b08d3 (RULING 9 registration, RECOVERY ORDER step..."
-d228,Docs,9ae97fa23f11,2026-12-11T19:27:59Z,"RULING 9 registration (RECOVERY ORDER step 2, payload 2 of 3) — RESEARCH_LOCK.md: the prepared paylo..."
-d229,Docs,2990708a6091,2026-12-11T19:29:27Z,"RULING 9 registration (RECOVERY ORDER step 2, payload 3 of 3) — research/cost_tax_model.md pushed BY..."
+d228,Docs,9ae97fa23f11,2026-12-11T19:27:59Z,RULING 9 registration (RECOVERY ORDER step 2, payload 2 of 3) — RESEARCH_LOCK.md: the prepared paylo...
+d229,Docs,2990708a6091,2026-12-11T19:29:27Z,RULING 9 registration (RECOVERY ORDER step 2, payload 3 of 3) — research/cost_tax_model.md pushed BY...
 d230,Docs,97f5bf60be54,2026-12-11T19:33:10Z,cost_tax_model.md corrective for 2990708a (RECOVERY ORDER step 2 payload 3 of 3 — read-back-caught):...
 d231,Docs,1a50dc05e252,2026-12-11T19:39:54Z,"RECOVERY ORDER step 3 — the 155->159 COUNT SYNC (architect ruling, mechanical edits only; ONE commit..."
 d232,Docs,b355070a6ce5,2026-12-11T20:08:47Z,COUNT SYNC completion (RECOVERY ORDER step 3) — source_register.csv + source_register_part3.csv prea...
@@ -270,3 +267,36 @@ d242,Docs,7357e47ce693,2026-12-12T02:42:52Z,R3.5d FIRST ACTION (2/2): add the R3
 d243,Docs,4b0944e8c7c7,2026-12-12T04:06:34Z,R3.5d register part-2 update (1 of 2 - this push carries the preamble + rows A38-A58; the A59-B33 ro...
 d244,Docs,abe16c948c25,2026-12-12T04:12:13Z,"R3.5d register part-2 corrective for 4b0944e8 (transport-rule violation, disclosed): the previous pu..."
 d245,Docs,c5bfb68399fc,2026-12-12T04:20:33Z,R3.5d register part-2 second corrective for 4b0944e8/abe16c94: the first corrective was itself trunc...
+d246,Docs,da1c24b917f0,2026-12-12T05:53:39Z,"RULING 11 executed — the mandatory ledger refresh (R3.5d session, 2026-12-12): commit_ledger.csv reg..."
+d247,Docs,450323494235,2026-12-12T05:57:39Z,"commit_ledger.csv corrective for da1c24b9 (the RULING 11 refresh, read-back-caught): the byte-level ..."
+d248,Docs,5e0ccc9198c2,2026-12-12T06:01:48Z,"commit_ledger.csv second corrective for 45032349 (the RULING 11 refresh, read-back-caught): the prev..."
+d249,Docs,fcba765080b2,2026-12-12T06:10:13Z,"commit_ledger.csv third corrective for 5e0ccc91 (the RULING 11 refresh, read-back-caught): the previ..."
+d250,Docs,cbecf2658aa8,2026-12-12T07:38:41Z,R3.5d session-end PROJECT_STATE.md update: the R3.5b-full-acceptance input recorded (assessments/R3....
+d251,Docs,cdb957586711,2026-12-12T08:02:31Z,PROJECT_STATE.md corrective for cbecf265 (read-back-caught): the first emission of the R3.5d session...
+d252,Docs,d74e7fd76053,2026-12-12T08:17:47Z,PROJECT_STATE.md second corrective for cbecf265/cdb95758 (read-back-caught): the first corrective st...
+s14,Stonk,0fe6a5e90057,2026-12-12T08:46:09Z,"PROJECT_MEMORY.md mirror (s14, R3.5d close) — byte-copy of Docs/PROJECT_STATE.md at its d74e7fd7 pus..."
+d253,Docs,bed2678402ac,2026-12-12T09:39:35Z,R3.5e FIRST ACTION (1/2): create specs/architect_specs/assessments/R3.5e.md with the architect's R3....
+d254,Docs,ec5221d5fa15,2026-12-12T10:00:34Z,R3.5e FIRST ACTION (2/2): add the R3.5e ASSESSMENT INDEX line to specs/architect_specs/GATE-000-R3.m...
+d255,Docs,c3cf2b32d007,2026-12-12T10:06:36Z,R3.5e sequence step 1 (RULING 12): create review/gate-000/register_manifest.md - the mechanical comp...
+d256,Docs,9f424d07fcee,2026-12-12T10:15:13Z,"R3.5e sequence step 2 (RULING 13, ordering binding): publish source_register_part4.csv COMPLETE FIRS..."
+d257,Docs,cb58ab227c28,2026-12-12T10:22:11Z,"R3.5e sequence step 2 CORRECTIVE for 9f424d0 (read-back-caught, disclosed): the first part-4 emissio..."
+d258,Docs,505164f0bdb1,2026-12-12T10:44:15Z,"R3.5e sequence step 3 (RULING 13, ordering binding): trim source_register_part2.csv to A38-A66 - 29 ..."
+d259,Docs,4e9d86e25827,2026-12-12T10:50:59Z,"R3.5e sequence step 3 CORRECTIVE for 505164f0 (read-back-caught, disclosed): the first part-2 trim e..."
+d260,Docs,a2fd7d7530d1,2026-12-12T10:52:33Z,R3.5e manifest regeneration (RULING 12: regenerate at EVERY register touch) - this regeneration cove...
+d261,Docs,8eaa656ecfaa,2026-12-12T11:26:52Z,R3.5e sequence step 4 (RULING 13 count-sync: all register preambles): update source_register.csv (pa...
+d262,Docs,6a3d8ab1293b,2026-12-12T11:32:42Z,"R3.5e step 4 CORRECTIVE for 8eaa656e (read-back-caught, disclosed): the part-1 preamble re-emission ..."
+d263,Docs,31e6343b9f62,2026-12-12T12:26:24Z,"R3.5e step 4 SECOND CORRECTIVE for 6a3d8ab (read-back-caught, disclosed): the first corrective (whic..."
+d264,Docs,c5b55f252698,2026-12-12T12:29:56Z,R3.5e sequence step 4 (RULING 13 count-sync: all register preambles): update source_register_part3.c...
+d265,Docs,6740423f5a5e,2026-12-12T12:38:21Z,"R3.5e step 4 CORRECTIVE for c5b55f2 (read-back-caught, disclosed): the part-3 preamble re-emission c..."
+d266,Docs,b32c121bb4d8,2026-12-12T12:44:12Z,"R3.5e step 4 SECOND CORRECTIVE for 6740423 (read-back-caught, disclosed): the first part-3 correctiv..."
+d267,Docs,bfc8962f0bc2,2026-12-12T12:51:07Z,"R3.5e step 4 THIRD CORRECTIVE for b32c121 (read-back-caught, disclosed): the second corrective (whic..."
+d268,Docs,5fe98f86c10a,2026-12-12T13:12:06Z,R3.5e manifest regeneration v3 (RULING 12: regenerate at EVERY register touch) - this regeneration cove...
+d269,Docs,bbbf63974d61,2026-12-12T13:17:05Z,"R3.5e manifest v3 CORRECTIVE for 5fe98f8 (read-back-caught, disclosed): the v3 emission regressed FO..."
+d270,Docs,4d48d3496a49,2026-12-12T13:29:03Z,"R3.5e sequence step 5 (RULING 10 record landing, part 1 of 4): research/cost_tax_model.md — the R3.5..."
+d271,Docs,17b6ddb9acfb,2026-12-12T14:17:58Z,"R3.5e sequence step 5 (records landing, part 2 of 4): research/verified_facts.md — the R3.5d-held pa..."
+d272,Docs,0c886b6ca7ee,2026-12-12T14:23:59Z,"R3.5e sequence step 5 (records landing, part 3 of 4): research/data_source_inventory.md — the R3.5d-..."
+d273,Docs,26d1704d5032,2026-12-12T14:42:13Z,"R3.5e sequence step 5 (records landing, part 4 of 4): RESEARCH_LOCK.md — the R3.5d-held payload land..."
+d274,Docs,35c5795b9aed,2026-12-12T15:31:29Z,"R3.5e sequence step 6 (the primary_extracts sync-rule evaluation — RULING 13's citation-list item, p..."
+d275,Docs,443d88f8acb0,2026-12-12T16:55:59Z,"R3.5e step 6 CORRECTIVE for 35c5795 (read-back-caught, disclosed): the preamble-note emission carrie..."
+d276,Docs,1f3529f10a0f,2026-12-12T17:38:45Z,"R3.5e sequence step 7 (vlog split, publish-new-first per the architect's directive): create review/g..."
+d277,Docs,4f07551761c4,2026-12-12T17:57:21Z,"R3.5e sequence step 7 (vlog split, publish-new-first — the SECOND push, after verification_log_part2..."
