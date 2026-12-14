@@ -143,7 +143,6 @@ source_type: official_pdf
 status: PRIMARY_CONFIRMED
 affects_module: reference
 confidence: medium-high
-confidence: medium-high
 accessed_at_utc: 2026-12-11T02:05:00Z  accessed_at_npt: 2026-12-11T07:50:00+05:45
 exact_quote: Issued at Fixed Price, normally Rs.100 ... the depositories provide to the concerned company/ RTA, the details of the investors and their electronic holdings as on record / book closure date for reckoning the entitlement of corporate benefit. ... Ex-Dividend Once the issuing company announces a date of record for their dividend, the first day of trading after that date is exdividend for that security.
 notes: R3.5c (A.10 context pass). Located via web search of sebon.gov.np-hosted PDFs. Fetch: curl --http1.1 + browser UA over https (HTTP 200, 795,596 bytes, 132 pages, Adobe PDF Library 10.0.1, typed English text layer - no OCR needed). CAVEATS per the evidence rule: (1) the handbook is a 2020 educational publication, not a legislative instrument - it describes; it does not legislate; (2) the glossary ex-dividend definition is the generic international convention (US-style record-date/ex-date), NOT evidence of NEPSE's ex-date practice - flagged to prevent misuse; (3) 'rights at fixed price normally Rs.100' corroborates the Rs-100 right-issue price used by practitioner calculators (A31/A70/A71). The handbook contains NO NEPSE price-adjustment formula and NO NEPSE ex-date rule.
