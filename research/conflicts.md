@@ -31,7 +31,7 @@ Last updated: 2026-12-14 (R4-tail session, ORDER 7: C-06 RESOLVED to the R4.7-co
 ## C-03 Pre-Apr-2026 index circuit-breaker regimes — **RESOLVED** (time-tiered 4%/5%/6% regime confirmed)
 - New regime (since 20 Apr 2026) is consistent across sources: ±5% within first 2 hours → 15-minute halt; ±8% any time → close for day [A02, A07, A08, A09; re-corroborated A42, A43, A44].
 - **Resolution (2026-12-03 verification pass):** the pre-2026-04-20 regime was **time-tiered**: **4% either way during 11:00–12:00 → 20-minute halt; 5% during 12:00–13:00 → 40-minute halt; 6% after 13:00 → trading stopped for the day** [A38 nepsense; A39 myrepublica; A40 firdieye 2020 table; A41 dated ShareSansar event report 2025-09-18 confirming the 4%-first-hour 20-minute rule still active]. A10's "5% within first hour" was the outlier reading (likely a mis-dated account of the 12:00–13:00 tier or of the 2020 transition).
-- Residual (Gate 002): the exact start date of the 4%/5%/6% regime (2020 or earlier — A40 dated 2020-05) is not pinned; only needed if backtests extend that far back. NEPSE circulars/notices by date to be catalogued at Gate 002.
+- Residual (Gate 002): the exact start date of the 4%/5%/6% regime (2020 or earlier — A40 dated 2020-05) is not pinned; only needed if backtests extend that far back. NEPSE circulars/notices by date to be catalogued at Gate 002. Forward simulation uses the new regime only.
 
 ## C-04 Trading hours April 2026: "9:00–17:00" vs 11:00–15:00 — RESOLVED
 - "9 am–5 pm" reports are government office hours under the new Cabinet schedule; trading remains 11:00–15:00 (pre-open 10:30–11:00) [A01, A02]. No action needed.
