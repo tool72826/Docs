@@ -53,7 +53,7 @@ completeness verification surface both sides can read. Strict parse: skip the
 - preamble lines: 5; header 11-column: OK; malformed rows: 0
 - measured rows: 12 (A77-A88)
 - ordered source_id list (12):
-  A77,A78,A79,A80,A81,A82,A83,A84,A86,A87,A88
+  A77,A78,A79,A80,A81,A82,A83,A84,A85,A86,A87,A88
 - statuses: SECONDARY_VERIFIED 7, SECONDARY 3, PRIMARY_CONFIRMED 1, SOURCE_CONFIRMED 1
 
 ### source_register_part6.csv (26 data rows measured; preamble declares 26; A89-A114) - MATCH
