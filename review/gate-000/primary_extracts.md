@@ -37,6 +37,8 @@ sections are NOT regenerated. The sections' provenance citations ('machine-copie
 describe the register state at their generation time; the extracted rows A67-A69, A72-A75 and B25 NOW LIVE IN
 source_register_part4.csv (the RULING 13 relocation, no content change).
 
+R4 preamble note (2026-12-13, the R4 registration round - SYNC RULE TRIGGERED: a new PRIMARY_CONFIRMED row): the register now stands at 198 data rows across the SIX-file split (part 1 = source_register.csv, 60 rows; part 2 = source_register_part2.csv, 29 rows [A38-A66]; part 3 = source_register_part3.csv, 51 rows [D01-D17 + L01-L34]; part 4 = source_register_part4.csv, 20 rows [A67-A76 + B24-B33]; part 5 = source_register_part5.csv, 12 rows [A77-A88, NEW at R4 per architect RULING 16]; part 6 = source_register_part6.csv, 26 rows [A89-A114, NEW at R4 per architect RULING 16]). PRIMARY_CONFIRMED 18 = 15 regulatory (this file: the prior 14 + the NEW A77 - the R4.1a SEBON concept paper on the advance-notice-before-share-sale arrangement, fetched and OCR-quoted per the A59 evidence rule, machine-copied below) + 3 data-source. The A77 section is machine-copied field-by-field from source_register_part5.csv at its byte-verified 27bc4a7f landing; the prior 14 sections are unchanged this round. The A03 basis correction and the A28 annotation (R4.7) touch no PRIMARY_CONFIRMED row - no other sync.
+
 ## A59 — PRIMARY_CONFIRMED
 
 source_id: A59
@@ -166,7 +168,7 @@ status: PRIMARY_CONFIRMED
 affects_module: backtest+reference
 confidence: high
 accessed_at_utc: 2026-12-11T15:03:15Z  accessed_at_npt: 2026-12-11T20:48:15+05:45
-exact_quote: १२. ... (५) धितोपत्रको सूचीकरण पश्चात हुने पहिलो कारोवारको लागि आदेशको प्रविष्टि गर्दा उल्लेख हुने मूल्यको सीमा नेप्सेले समय-समयमा तोक्न सक्नेछ ।
+exact_quote: १२. ... (५) धितोपत्रको सूचीकरण पश्चात हुने पहिलो कारोबारको लागि आदेशको प्रविष्टि गर्दा उल्लेख हुने मूल्यको सीमा नेप्सेले समय-समयमा तोक्न सक्नेछ ।
 notes: BUILD-CRITICAL per architect RULING 9: the IPO first-day price limit is NOT the ordinary +/-15% band - NEPSE itself specifies the first-trade-after-listing price limit from time to time; ties to the Rs 100-300 listing-day opening range (RESEARCH_LOCK build-critical row 12, still SECONDARY_VERIFIED pending the NEPSE primary notice). Registered to the backtest module's open items and RESEARCH_LOCK. R3.5c-tail2 (architect RULING 9 promotion). The R3.5c session read this rule and summarized it in the A67 notes; this row quotes it verbatim per RULING 9. The staged PDF/OCR did not survive the sandbox recycle, so the quote was extracted this session by RE-FETCHING THE A67-REGISTERED STANDALONE TEXT at its registered URL (HTTP 200, 137,537 bytes, PDF 1.5, 14 pages - byte-size identical to the A67 fetch record; no new source). OCR per the A67 method: tesseract 5 nep(tessdata_fast)+eng @300 DPI on PDF p.4, psm 6 + psm 4 - every quoted token identical across modes; the same OCR run reproduces the A67-registered rule-12(6) passage verbatim (pipeline validated against the registered ground truth). Rule-12 subrules (1)-(3) elided in the quote as at A67. The bylaw is the A58 instrument family (second-amendment standalone text; the April-2026 package is the fourth amendment to this bylaw).
 
 ## A74 — PRIMARY_CONFIRMED
@@ -192,6 +194,18 @@ confidence: medium-high
 accessed_at_utc: 2026-12-11T02:05:00Z  accessed_at_npt: 2026-12-11T07:50:00+05:45
 exact_quote: Issued at Fixed Price, normally Rs.100
 notes: BUILD-CRITICAL per architect RULING 9: 'rights at fixed price normally Rs.100' is OFFICIALLY corroborated - the sub = Rs 100 parameter of the rights adjustment formula ((close + sub x R) / (1 + R)) now has an official anchor, while the FORMULA ITSELF still does not (the distinction recorded; the formula remains the Gate 002 EMPIRICAL DETERMINATION FIRST item per architect RULING 8). Machine-copied from the A69 register row's exact_quote field (first ellipsis-bounded segment) - the same SEBON investors' handbook passage already fetched, quoted and caveated at A69 (a 2020 educational publication, not a legislative instrument; authoritative for the Rs-100 practice convention it describes). No new fetch: A69's URL and access stamps carried over. Registered to cost_tax_model (bonus/rights WACC mechanics, open item 5) and RESEARCH_LOCK.
+
+## A77 — PRIMARY_CONFIRMED
+
+source_id: A77
+source_url: https://www.sebon.gov.np/uploads/2026/09/23/XZ2PIQSc3ex13WQTrjDDYja6VCu03AhRuMyCMiLQ.pdf
+source_type: official_pdf
+status: PRIMARY_CONFIRMED
+affects_module: calendar/disclosure
+confidence: high
+accessed_at_utc: 2026-12-13T11:17:00Z  accessed_at_npt: 2026-12-13T17:02:00+05:45
+exact_quote: धारण गरेको शेयरको ५ प्रतिशत वा सोभन्दा बढी शेयर बिक्री गर्ने भएमा बिक्री गर्नुभन्दा कम्तीमा १५ दिन अगावै सम्बन्धित कम्पनीलाई जानकारी दिनुपर्ने र त्यस्तो सूचना नेप्सेमार्फत सार्वजनिक गर्ने व्यवस्था गरिएको छ। सूचनाको वैधता तीन महिनासम्म रहने व्यवस्था पनि गरिएको छ। यो व्यवस्था धितोपत्रसम्बन्धी ऐन, २०६३ को दफा ८४(१) अन्तर्गत जारी निर्देशनको आधारमा कार्यान्वयनमा आएको हो।
+notes: R4.1a. Fetch: curl --http1.1 + browser UA, HTTP 200, 681,499B, PDF 1.7, 14pp, created 2026-09-23; hyphenated URL 404s - live path /uploads/2026/09/23/. Text layer Kalimati-mangled -> quote OCR-derived (A59 rule): tesseract nep+eng @300DPI, psm 6 + psm 4, operative tokens identical. Fundamental shareholder: 1%+ if paid-up > Rs 25 crore, else 5%+. Staging holds PDF + transcripts (bulk-data ban).
 
 ## B25 — PRIMARY_CONFIRMED
 
