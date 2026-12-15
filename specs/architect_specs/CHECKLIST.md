@@ -121,9 +121,9 @@ item. L02 Nepal provenance was inferred, not confirmed -> verify or downgrade.
     rows), ONE push from a programmatically built payload, published ONCE.
 [x] ORDER 4 - source_register_part6.csv COMPLETE (R4.5 + R4.6 rows), ONE push.
 [x] ORDER 5 - R4.7 corrections to existing rows, minimal diff, baseline-derived
-    (row 12/A03 IPO basis 3x book not 3x face; A28 scope-narrowing annotation + the
-    two directive dates; any margin-not-live row -> LIVE 2026-02-13; any
-    lilami-prints framing -> off-exchange).
+    (row 12/A03 IPO basis 3x book not 3x face; A28 annotation with the scope
+    narrowing + the two directive dates; any margin-not-live row -> LIVE
+    2026-02-13; any lilami-prints framing -> off-exchange).
 [x] ORDER 6 - count-sync pass (verified_facts, data_source_inventory,
     RESEARCH_LOCK, PROJECT_STATE, primary_extracts preamble, ALL register
     preambles) + register_manifest.md regeneration + primary_extracts sections
