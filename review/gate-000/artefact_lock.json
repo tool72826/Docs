@@ -2,19 +2,19 @@
   "_comment": "Path -> sha256 (content bytes) for the Docs research artefacts. Generated mechanically from the landed bytes at the commit named in generated_at_commit. Values are sha256 of the raw file bytes, NOT git blob ids. BINDING RULE (the architect's AUDIT-CI ORDER 1): regenerate this file IN THE SAME COMMIT as any covered file changes; tests/test_artefacts.py re-verifies every entry on every run.",
   "generated_at_commit": "be64c43dbe987b050b2b00dc0808155d0c895d5b1e9606fb10cb57acfe0c66e7",
   "files": {
-    "PROJECT_STATE.md": "af23b7d99144f3974339110528dbdd56b78d05409d85834a0c6d1c379f8a3e14",
-    "RESEARCH_LOCK.md": "585273821f21262184296f21ab4113b455bd530baf8d68e01ff2f9c025452a7a",
-    "review/gate-000/commit_ledger.csv": "1b46af858aedca87bf7e10be0c586e16ea96f39b6bcdbf8faa69c9f0483d60f6",
-    "review/gate-000/commit_ledger_part2.csv": "b0e3eb0121c8e6702531b2b5909f6c65afba8a756582d493f8b9d331a1ef7f06",
-    "review/gate-000/primary_extracts.md": "f8eba423ccbc4401400d7db6957b2e1b1a915d5988990dd3383904e5762f4c3a",
-    "review/gate-000/register_manifest.md": "fb37bf4cf5b6c1e0e0d1dd3e2bdf3d1b39a541296d17edc67f1a52f9d1a1a07a",
+    "PROJECT_STATE.md": "af23b7d99144f3973cc3555e7a0c83591eee03837bec7c7ea76b19338932066d",
+    "RESEARCH_LOCK.md": "585273821f212621eef18f70ed712fd05995ae716f1e94e9f3527cc805323929",
+    "review/gate-000/commit_ledger.csv": "1b46af858aedca87fcf3e9eb033c6c37d7364aaaefea97f2ae769ae14913a880",
+    "review/gate-000/commit_ledger_part2.csv": "b0e3eb0121c8e670d000bb7192d05e32c5538820909831171ff20185e304c875",
+    "review/gate-000/primary_extracts.md": "f8eba423ccbc4401d59b120729d3a3d87334bfc1efb72f8744e5e028829cb907",
+    "review/gate-000/register_manifest.md": "fb37bf4cf5b6c1e07b6e3d96d8c40d5443688a3bd6741edbfb29c8de6853d201",
     "source_register.csv": "15e2fcef1b66ca8374a22db03878f234fa4b1d14c0d4d37d4636debc6e29ab6e",
     "source_register_part2.csv": "e0d3fa9ee2dc0575e5ccae732769295a6ec048d45faa8a49f6e07bd01787967a",
     "source_register_part3.csv": "eaf227edf15440252484526465266f066a931f9174b91463fc81e7ec1f85c8bd",
     "source_register_part4.csv": "bfb246f0e0a6e85446634d512ec95ea582c2cb9d2281b648444ca322b2238ad3",
     "source_register_part5.csv": "60ffe062ad8cede4451af755123f606859dbe22bd43617747ba0f36cdb32659c",
     "source_register_part6.csv": "8f6b3a4bd9279f00e4647e73f037881d762fd9486aca2aacd3e8fa54d6b6a794",
-    "specs/architect_specs/ASSESSMENT_INDEX.md": "11885db841b3e0702eb3583180905ecda5959a1a0e5147175d0a4d99f7a95f7f",
-    "specs/architect_specs/CHECKLIST.md": "b2931c5b0a0fc0e1ac4a26c8a4c23dbf8dd4267416793fcb231eaaa6d9ee26a"
+    "specs/architect_specs/ASSESSMENT_INDEX.md": "11885db841b3e070e7aed1bf459b29a5f12e447a0ade765aff2a7baf7893aec6",
+    "specs/architect_specs/CHECKLIST.md": "b2931c5b0a0fc0e1cf0415cabc8e751839aacd0363e8fa2b09478a9d65ce1ece"
   }
 }
