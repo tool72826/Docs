@@ -137,13 +137,13 @@ item. L02 Nepal provenance was inferred, not confirmed -> verify or downgrade.
 # pytest; one push per item, the workflow push LAST and ISOLATED; Gate 000 stays OPEN until the
 # architect reviews after this round; GATE-000-R3.md frozen).
 
-[ ] AUDIT-CI FIRST ACTION - assessments/AUDIT-CI.md (architect block verbatim) + ONE
+[x] AUDIT-CI FIRST ACTION - assessments/AUDIT-CI.md (architect block verbatim) + ONE
     ASSESSMENT_INDEX.md line + this AUDIT-CI section.
-[ ] Item 1 (ORDER 1) - review/gate-000/artefact_lock.json: path -> sha256 for the 6
+[x] Item 1 (ORDER 1) - review/gate-000/artefact_lock.json: path -> sha256 for the 6
     register CSVs, both commit_ledger parts, register_manifest.md,
     primary_extracts.md, CHECKLIST.md, ASSESSMENT_INDEX.md, RESEARCH_LOCK.md,
     PROJECT_STATE.md - generated mechanically from the landed bytes at the current head.
-[ ] Item 2 (ORDER 2) - tests/test_artefacts.py: pytest, stdlib + pytest only, no
+[x] Item 2 (ORDER 2) - tests/test_artefacts.py: pytest, stdlib + pytest only, no
     network; per-register strict parse + preamble counts/series + required fields +
     the 9-value taxonomy + the NPT instant invariant + PRIMARY_CONFIRMED official* +
     non-N/A quote; cross-file unique IDs + counts == manifest; cross-surface counts
@@ -152,13 +152,13 @@ item. L02 Nepal provenance was inferred, not confirmed -> verify or downgrade.
     PROJECT_STATE; ledger 5 fields + unique labels + 12-hex SHAs; artefact_lock
     entries == recomputed sha256; derive, never hardcode 198 or 18; the tautology
     caveat in the docstring; split at the ~52KB cap.
-[ ] Item 3 (ORDER 3) - tests/README.md: how to run (pytest -q), what each invariant
+[x] Item 3 (ORDER 3) - tests/README.md: how to run (pytest -q), what each invariant
     protects, the incident class it came from.
-[ ] Item 4 (ORDER 4, LAST, ISOLATED) - .github/workflows/audit.yml: on push +
+[x] Item 4 (ORDER 4, LAST, ISOLATED) - .github/workflows/audit.yml: on push +
     pull_request, ubuntu-latest, checkout, setup-python 3.11, pip install pytest,
     pytest -q; REPORT-ONLY non-blocking; no network in the test run; if 403/404 =
     the token's workflow scope - stop and report.
-[ ] Close - vlog #23 (this round + the stale-main incident + the tautology caveat) +
+[x] Close - vlog #23 (this round + the stale-main incident + the tautology caveat) +
     the ledger refresh per the snapshot convention + PROJECT_STATE + the Stonk
     mirror + the RESEARCH_LOCK session-scoped surface sync (RULING 21 durable rule)
     + these CHECKLIST ticks. Gate 000 NOT ticked closed.
