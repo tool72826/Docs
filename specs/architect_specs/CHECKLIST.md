@@ -170,18 +170,18 @@ item. L02 Nepal provenance was inferred, not confirmed -> verify or downgrade.
 ASSESSMENT_INDEX.md line + this GREEN-SUITE section + the same-commit artefact_lock.json
 regeneration (the 9b73bd5 partial push completed: its message claimed four payloads, the tree
 shows two landed - the CHECKLIST section and the lock regen were missing; disclosed in vlog #24).
-[ ] ORDER 1 - research/data_source_inventory.md: the R3.5e four-file split (160 = 60+29+20+51,
+[x] ORDER 1 - research/data_source_inventory.md: the R3.5e four-file split (160 = 60+29+20+51,
 'part 1 of 4') corrected to the measured six-file 198 = 60+29+51+20+12+26; baseline-derived,
 minimal diff, data sections untouched.
-[ ] ORDER 2 - review/gate-000/primary_extracts.md REGENERATED programmatically from the register
+[x] ORDER 2 - review/gate-000/primary_extracts.md REGENERATED programmatically from the register
 per the R3.5b sync rule (all 15 sections machine copies; the A67 notes strict-prefix gap closed,
 no hand-splice of the R3.5d deep-pass addendum).
-[ ] ORDER 3 - review/gate-000/artefact_lock.json coverage EXTENDED to verified_facts.md,
+[x] ORDER 3 - review/gate-000/artefact_lock.json coverage EXTENDED to verified_facts.md,
 conflicts.md, cost_tax_model.md, data_source_inventory.md, regulatory_timeline.md (19 entries),
 regenerated mechanically from landed bytes; tests/test_artefacts.py covered-set and
 tests/README.md synced in the same commit (a strengthening extension; no invariant weakened).
-[ ] ORDER 4 - the suite re-run: 50/50 PASS, zero failures; no test weakened to make it green.
-[ ] Close - vlog #24 (the clobber incident + the no-sentinel rule + the coverage extension + the
+[x] ORDER 4 - the suite re-run: 50/50 PASS, zero failures; no test weakened to make it green.
+[x] Close - vlog #24 (the clobber incident + the no-sentinel rule + the coverage extension + the
 stale-NEXT-UNCHECKED correction + the partial-push disclosure) + the ledger refresh per the
 snapshot convention + PROJECT_STATE + the Stonk mirror + the RESEARCH_LOCK session-scoped
 surface sync (RULING 21 durable rule) + these CHECKLIST ticks. Gate 000 NOT ticked closed.
