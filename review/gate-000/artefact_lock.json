@@ -1,6 +1,6 @@
 {
   "_comment": "Path -> sha256 (content bytes) for the Docs research artefacts. Generated mechanically from the landed bytes at the commit named in generated_at_commit. Values are sha256 of the raw file bytes, NOT git blob ids. BINDING RULE (the architect's AUDIT-CI ORDER 1): regenerate this file IN THE SAME COMMIT as any covered file changes; tests/test_artefacts.py re-verifies every entry on every run.",
-  "generated_at_commit": "5e96e2358bad2c42df391bd78ba01d8d8ddf50daac671195d2034aa74968b755",
+  "generated_at_commit": "e9210217b465f74257629fe7b3d417ba099da1e1e5aeddd53fb24327885ff561",
   "files": {
     "PROJECT_STATE.md": "1dc9804fd6a86dd1893a35198e6df26d5eff60c8b672a08d2a7a28f352dbaf7e",
     "RESEARCH_LOCK.md": "2d5d7450ed27b5515403a93410b46d8b1aefb56bc0077b8f68a9d88d10a21604",
@@ -20,7 +20,7 @@
     "source_register_part5.csv": "60ffe062ad8cede4451af755123f606859dbe22bd43617747ba0f36cdb32659c",
     "source_register_part6.csv": "8f6b3a4bd9279f00e4647e73f037881d762fd9486aca2aacd3e8fa54d6b6a794",
     "specs/architect_specs/ASSESSMENT_INDEX.md": "84d210bc06b5725ef1030e546bd3634ecdfc59a24e75f656629711f238785312",
-    "specs/architect_specs/CHECKLIST.md": "9d92726f7174b21006b6e69bcce3eed11d6b7158fcadfced7d84d162bbdd08b2",
+    "specs/architect_specs/CHECKLIST.md": "785fc8682905bdac51e145e15deb5c2721c3fd4791650aed223bdedfc8b0c22d",
     "specs/architect_specs/GATE-000-R3.md": "25ab449da981e6b431d8c9429e127d54d6e277fda1fe15d7381bf4e3722928d7"
   }
 }
