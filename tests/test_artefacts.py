@@ -413,7 +413,7 @@ def test_cross_surface_counts_project_state(registers, measured_status_totals):
     assert m, "PROJECT_STATE register declaration not found"
     total = int(m.group(1))
     assert total == mt, f"PROJECT_STATE declares {total}, measured {mt}"
-    seg = text[m.start() - 400:m.start() + 400]
+    seg = text[m.start():m.start() + 400]
     parts = [int(x) for x in re.findall(r"(\d+) \(part \d", seg)]
     assert len(parts) == len(REG_FILES) and sum(parts) == mt, \
         f"PROJECT_STATE per-part breakdown {parts} != measured total {mt}"
