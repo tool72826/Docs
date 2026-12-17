@@ -25,8 +25,8 @@ pull_request (REPORT-ONLY, non-blocking, for now).
 | `test_cross_file_unique_ids` | zero cross-file duplicate source_ids | The register splits (every row in exactly one file at every instant) |
 | `test_manifest_agreement` / `_totals` | manifest per-file counts, ordered ID lists, per-file + overall status totals, bytes and sha256 == recomputed from the actual CSVs | RULING 12 (the manifest settled the 29-vs-48 question with bytes); the register-touch-without-regen class; the dropped-ID-token manifest corrective (the missing `A85,` at dffbdab4) |
 | `test_extracts_set_and_quotes` | extract section set == the PRIMARY_CONFIRMED regulatory row set; each quote/status byte-identical to its register row | The va/ba Devanagari drift (कारोवार vs कारोबार — the A73/A74 correctives); the R3.5b sync rule |
-| `test_extracts_field_identity` | every machine-copied extract field byte-identical to its register row (extension beyond the mandated set+quote check) | **The CURRENT standing finding**: the A67 notes predate the register's R3.5d deep-pass addendum (a strict-prefix relationship) — this test FAILS until the architect rules the sync |
-| `test_cross_surface_counts_verified_facts` / `_research_lock` / `_project_state` / `_data_source_inventory` | every current register-count declaration on each surface == measured (declaration, breakdown, PRIMARY_CONFIRMED, the verified_facts status table) | The stale-surface class; **the CURRENT standing finding**: data_source_inventory still declares the R3.5e four-file split (160 = 60+29+20+51) against the measured 198 — this test FAILS until the count-sync lands |
+| `test_extracts_field_identity` | every machine-copied extract field byte-identical to its register row (extension beyond the mandated set+quote check) | The AUDIT-CI disclosed finding (the A67 notes predate the register's R3.5d deep-pass addendum, a strict-prefix relationship) - resolved at the GREEN-SUITE round by the full programmatic regeneration at fe6d2e7b |
+| `test_cross_surface_counts_verified_facts` / `_research_lock` / `_project_state` / `_data_source_inventory` | every current register-count declaration on each surface == measured (declaration, breakdown, PRIMARY_CONFIRMED, the verified_facts status table) | The stale-surface class; the AUDIT-CI disclosed finding (data_source_inventory still declaring the R3.5e four-file split 160 = 60+29+20+51 against the measured 198) - resolved at the GREEN-SUITE round by the six-file count sync at 99ad2015 |
 | `test_extracts_preamble_declaration` | the extracts R4 preamble note (total, per-part list, PC split) == measured | The R4 ORDER 6 count-sync pass |
 | `test_checklist_project_state_consistency` | every PROJECT_STATE checklist/section completion claim has its CHECKLIST section fully ticked | The lock-runs-behind-the-checklist class (RULING 18/21 lineage) |
 | `test_ledger_format` | every ledger row exactly 5 fields; labels unique across both parts; every SHA 12-hex | The RULING 11 sanitise class (CSV-escape collapses), the 100-char summary cap, the dropped-duplicate-line class (s10/s11), SHA digit swaps |
@@ -50,24 +50,25 @@ the lock gains its entry IN THE SAME COMMIT as the new file.
 ## The lock regeneration rule (binding)
 
 `review/gate-000/artefact_lock.json` must be regenerated IN THE SAME COMMIT as
-any covered file changes. The lock does not cover itself. The covered set:
-the 6 register CSVs, both commit_ledger parts, register_manifest.md,
-primary_extracts.md, CHECKLIST.md, ASSESSMENT_INDEX.md, RESEARCH_LOCK.md,
-PROJECT_STATE.md.
+any covered file changes. The lock does not cover itself. The covered set
+(19 entries since the GREEN-SUITE ORDER 3 extension): the 6 register CSVs,
+both commit_ledger parts, register_manifest.md, primary_extracts.md,
+CHECKLIST.md, ASSESSMENT_INDEX.md, RESEARCH_LOCK.md, PROJECT_STATE.md, and
+the five research surfaces - research/verified_facts.md, research/conflicts.md,
+research/cost_tax_model.md, research/data_source_inventory.md,
+research/regulatory_timeline.md.
 
-## Current standing failures (disclosed findings, not build breaks)
+## Disclosed findings - resolved at the root (GREEN-SUITE round, 2026-12-17)
 
-The CI is REPORT-ONLY for now. Exactly two tests fail on the current repo
-state, and both failures are REAL pre-existing drift the suite exists to
-catch, disclosed for the architect's ruling:
+Both AUDIT-CI-era disclosed findings were REAL pre-existing drift the suite
+caught; both were resolved at the root by the architect's GREEN-SUITE round,
+and the suite now runs 50/50:
 
-1. `test_cross_surface_counts_data_source_inventory` —
-   `research/data_source_inventory.md` still declares the R3.5e four-file
-   split (160 = 60+29+20+51) against the measured six-file 198-row state; the
-   R4 ORDER 6 count-sync pass missed this surface.
-2. `test_extracts_field_identity` — the A67 section's notes in
-   `review/gate-000/primary_extracts.md` predate the register row's R3.5d
-   deep-pass addendum (the extracts file carries a strict prefix of the
-   register's notes field); the R3.5b sync rule was not triggered at R3.5d.
-
-Everything else passes: 48 of 50.
+1. `test_cross_surface_counts_data_source_inventory` - RESOLVED at 99ad2015:
+   `research/data_source_inventory.md`'s header line now declares the measured
+   six-file 198 = 60+29+51+20+12+26 state (the R3.5e four-file 160 =
+   60+29+20+51 declaration was the stale surface the R4 ORDER 6 pass missed).
+2. `test_extracts_field_identity` - RESOLVED at fe6d2e7b: the whole
+   `review/gate-000/primary_extracts.md` regenerated programmatically from
+   the register; the A67 notes now carry the full register value (the
+   strict-prefix gap closed, no hand-splice of the R3.5d deep-pass addendum).

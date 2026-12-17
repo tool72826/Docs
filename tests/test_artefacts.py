@@ -524,7 +524,13 @@ def test_ledger_format():
 def test_artefact_lock():
     lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
     files = lock["files"]
+    # GREEN-SUITE ORDER 3 (architect): the five research surfaces joined the
+    # covered set (19 entries) - the lock is now their drift guard too.
     fixed = ["PROJECT_STATE.md", "RESEARCH_LOCK.md",
+             "research/conflicts.md", "research/cost_tax_model.md",
+             "research/data_source_inventory.md",
+             "research/regulatory_timeline.md",
+             "research/verified_facts.md",
              "review/gate-000/primary_extracts.md",
              "review/gate-000/register_manifest.md",
              "specs/architect_specs/ASSESSMENT_INDEX.md",
