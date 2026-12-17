@@ -413,10 +413,10 @@ def test_cross_surface_counts_project_state(registers, measured_status_totals):
     assert m, "PROJECT_STATE register declaration not found"
     total = int(m.group(1))
     assert total == mt, f"PROJECT_STATE declares {total}, measured {mt}"
-    seg = text[m.start():m.start() + 400]
+    seg = text[m.start() - 400:m.start() + 400]
     parts = [int(x) for x in re.findall(r"(\d+) \(part \d", seg)]
     assert len(parts) == len(REG_FILES) and sum(parts) == mt, \
-        f"PROJECT_STATE per-part breakdown {parts} != measured"
+        f"PROJECT_STATE per-part breakdown {parts} != measured total {mt}"
     pc = int(re.search(r"PRIMARY_CONFIRMED (\d+)", text).group(1))
     assert pc == measured_status_totals.get("PRIMARY_CONFIRMED", 0), \
         "PROJECT_STATE PRIMARY_CONFIRMED count != measured"
@@ -526,6 +526,8 @@ def test_artefact_lock():
     files = lock["files"]
     # GREEN-SUITE ORDER 3 (architect): the five research surfaces joined the
     # covered set (19 entries) - the lock is now their drift guard too.
+    # GATE-001 RIDER (architect): the frozen GATE-000-R3.md joined the
+    # covered set (20 entries) - the freeze mechanically enforced.
     fixed = ["PROJECT_STATE.md", "RESEARCH_LOCK.md",
              "research/conflicts.md", "research/cost_tax_model.md",
              "research/data_source_inventory.md",
@@ -534,7 +536,8 @@ def test_artefact_lock():
              "review/gate-000/primary_extracts.md",
              "review/gate-000/register_manifest.md",
              "specs/architect_specs/ASSESSMENT_INDEX.md",
-             "specs/architect_specs/CHECKLIST.md"]
+             "specs/architect_specs/CHECKLIST.md",
+             "specs/architect_specs/GATE-000-R3.md"]
     derived = sorted([str(p.relative_to(REPO)) for p in REG_FILES] +
                      [str(p.relative_to(REPO)) for p in LEDGER_FILES] + fixed)
     assert sorted(files) == derived, \

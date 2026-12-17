@@ -1,74 +1,73 @@
-# Docs artefact tests — how to run, what each invariant protects
+# Docs artefact tests — how to run and what each invariant protects
 
 ## How to run
 
+From the repo root (or any directory containing `review/gate-000/`):
+
 ```
-pytest -q
+python3 -m pytest tests/ -q
 ```
 
-Python 3.11+, stdlib + pytest only, NO network — every read is local to the
-repository checkout (gate legality: these tests are AUDIT TOOLING over the
-Docs research artefacts — no Stonk src/ code, no market logic, no data
-pipeline). CI: `.github/workflows/audit.yml` runs the suite on every push and
-pull_request (REPORT-ONLY, non-blocking, for now).
+Toolchain: Python 3.11, stdlib + pytest only, NO network access — every read is
+local to the checkout. 50 tests.
 
-## Invariant -> what it protects -> the incident class it came from
+## What each invariant protects (and the incident class it came from)
 
-| Test | Protects | Origin incident class |
+| Test | Protects | Incident class it locks out |
 | --- | --- | --- |
-| `test_register_strict_parse` (x6 files) | `#`-preamble skipped, exactly one 11-column header, every data row exactly 11 fields, zero malformed | The R3.5e truncation incident (the 49-row part-2 payload truncated at the ~52KB emission cap — the 29-physical-vs-48-declared gap); the dropped/unterminated-quote rows class (rows silently parsing as >5 fields) |
-| `test_register_preamble_count_and_series` | line-1 declared count == measured; measured IDs == the declared ID ranges in order; the cross-file total declaration == measured | The stale-preamble class ("136 rows" wording, R3.4c1); the RULING 13 four-file split count-sync |
-| `test_register_required_fields` | no empty required field (all columns except `notes`); `source_url` non-empty | Dropped/blank fields in re-emissions |
-| `test_register_status_taxonomy` | every `status` in the 9-value taxonomy — DERIVED from the verified_facts taxonomy line, never hardcoded | Invented/renamed statuses |
-| `test_register_npt_invariant` | `instant(accessed_at_npt) == instant(accessed_at_utc)` for EVERY row | The R3.4b3 NPT repair (76 generator-origin rows carried wrong Nepal-time values) |
-| `test_register_primary_confirmed_shape` | PRIMARY_CONFIRMED rows: `official*` source_type + a non-N/A exact_quote | The tagging rule (PRIMARY_CONFIRMED reserved for fetched official text) |
-| `test_cross_file_unique_ids` | zero cross-file duplicate source_ids | The register splits (every row in exactly one file at every instant) |
-| `test_manifest_agreement` / `_totals` | manifest per-file counts, ordered ID lists, per-file + overall status totals, bytes and sha256 == recomputed from the actual CSVs | RULING 12 (the manifest settled the 29-vs-48 question with bytes); the register-touch-without-regen class; the dropped-ID-token manifest corrective (the missing `A85,` at dffbdab4) |
-| `test_extracts_set_and_quotes` | extract section set == the PRIMARY_CONFIRMED regulatory row set; each quote/status byte-identical to its register row | The va/ba Devanagari drift (कारोवार vs कारोबार — the A73/A74 correctives); the R3.5b sync rule |
-| `test_extracts_field_identity` | every machine-copied extract field byte-identical to its register row (extension beyond the mandated set+quote check) | The AUDIT-CI disclosed finding (the A67 notes predate the register's R3.5d deep-pass addendum, a strict-prefix relationship) - resolved at the GREEN-SUITE round by the full programmatic regeneration at fe6d2e7b |
-| `test_cross_surface_counts_verified_facts` / `_research_lock` / `_project_state` / `_data_source_inventory` | every current register-count declaration on each surface == measured (declaration, breakdown, PRIMARY_CONFIRMED, the verified_facts status table) | The stale-surface class; the AUDIT-CI disclosed finding (data_source_inventory still declaring the R3.5e four-file split 160 = 60+29+20+51 against the measured 198) - resolved at the GREEN-SUITE round by the six-file count sync at 99ad2015 |
-| `test_extracts_preamble_declaration` | the extracts R4 preamble note (total, per-part list, PC split) == measured | The R4 ORDER 6 count-sync pass |
-| `test_checklist_project_state_consistency` | every PROJECT_STATE checklist/section completion claim has its CHECKLIST section fully ticked | The lock-runs-behind-the-checklist class (RULING 18/21 lineage) |
-| `test_ledger_format` | every ledger row exactly 5 fields; labels unique across both parts; every SHA 12-hex | The RULING 11 sanitise class (CSV-escape collapses), the 100-char summary cap, the dropped-duplicate-line class (s10/s11), SHA digit swaps |
+| `test_register_strict_parse` | 11-field header + 11 fields per row in every register CSV | Dropped/duplicated/miscounted rows — the R3.5e Blocker #7 class (declared-but-absent rows) |
+| `test_register_preamble_count_and_series` | every file's line-1 preamble: declared count == measured; declared ID ranges == measured IDs in order; total == sum of parts == cross-file measured total | Preamble/rows drift (the 29-vs-48 measurement; the stale part-2 preamble) |
+| `test_register_required_fields` | non-empty required fields (all but `notes`) + non-empty `source_url` | Silent evidence gaps |
+| `test_register_status_taxonomy` | every `status` value in the 9-value R3.3 taxonomy | Tag drift (PRIMARY_CONFIRMED vs SECONDARY_VERIFIED confusion) |
+| `test_register_npt_invariant` | `accessed_at_utc == accessed_at_npt` instants for every row | R3.4b3: 76 generator-origin rows carried a +5:45-shifted NPT value |
+| `test_register_primary_confirmed_shape` | PRIMARY_CONFIRMED rows: `source_type` starts `official`, `exact_quote` non-empty and not N/A | PRIMARY_CONFIRMED without an official first-party text (R3.3 rule) |
+| `test_cross_file_unique_ids` | unique source_ids across all parts | Cross-file duplicates after a split/trim |
+| `test_manifest_agreement` / `test_manifest_totals` | manifest sections == measured per file: counts, ordered IDs, statuses, bytes, sha256; totals + unique + status totals | Register changed without manifest regeneration; partial pushes |
+| `test_extracts_set_and_quotes` / `_field_identity` | primary_extracts.md sections == the regulatory PRIMARY_CONFIRMED set; every machine-copied field byte-identical to its register row | The va/ba Devanagari drift; hand-splice drift (R3.5b sync rule) |
+| `test_extracts_preamble_declaration` | extracts preamble latest note: six-file total + per-part counts + PC split vs verified_facts | Stale preamble surface (the R4 extension landing while the preamble still declared four files) |
+| `test_cross_surface_counts_*` (verified_facts / RESEARCH_LOCK / PROJECT_STATE / data_source_inventory) | the CURRENT (pre-`Prior:`) declaration of row counts, per-part breakdown, status totals, PC count on every governance surface | Stale-surface class: a surface still declaring the R3.5e four-file split after the R4 six-file extension (AUDIT-CI disclosed finding 1) |
+| `test_checklist_project_state_consistency` | every PROJECT_STATE claim of a checklist/section COMPLETE/all-ticked corresponds to a CHECKLIST section whose boxes are all `[x]` | The GREEN-SUITE partial-push class: PROJECT_STATE recorded completion while CHECKLIST boxes were unticked |
+| `test_ledger_format` | 5 fields, `d`/`s` labels, unique across parts, 12-hex SHAs | Ledger row drift after the two-file split (RULING 20) |
 | `test_artefact_lock` / `_manifest_agreement` | the lock key set == the derived covered set (globbed registers + ledgers + the fixed surfaces); every entry == the recomputed sha256 of the landed bytes; the lock's register values == the manifest's sha256 lines | **This round's own live incident**: the lock's first landing carried 8 fabricated SHA tails beyond the 16-char generation-log prefixes (corrective 1 at 43215dd4) — the exact corruption class the lock automates; also catches any covered file changing without lock regeneration in the same commit (the partial-push class) |
 
-## The tautology caveat (binding)
+## Standing honesty caveats
 
-`register_manifest.md` and the register CSVs are produced by the same
-generator, so manifest-agreement alone is partly tautological — a generator
-bug would corrupt both sides identically. The LOCK HASH
+The same-generator tautology: the register CSVs and register_manifest.md are
+produced by the same generator, so manifest agreement alone cannot catch a
+generator-side bug. The LOCK HASH
 (`review/gate-000/artefact_lock.json`) is the independent guard: it pins the
 landed bytes of every covered artefact and is re-verified on every run. The
-agreement checks catch PARTIAL PUSHES and STALE SURFACES, not generator-side
-corruption.
-
-Nothing is hardcoded — no row counts, no status-count numbers; every
-expectation is derived from the artefacts on each run. A future register part 7
-flows through automatically once it exists, the manifest is regenerated, and
-the lock gains its entry IN THE SAME COMMIT as the new file.
+agreement checks catch PARTIAL PUSHES and STALE SURFACES, not
+generator-side corruption.
 
 ## The lock regeneration rule (binding)
 
 `review/gate-000/artefact_lock.json` must be regenerated IN THE SAME COMMIT as
 any covered file changes. The lock does not cover itself. The covered set
-(19 entries since the GREEN-SUITE ORDER 3 extension): the 6 register CSVs,
+(20 entries since the GATE-001 rider): the 6 register CSVs,
 both commit_ledger parts, register_manifest.md, primary_extracts.md,
-CHECKLIST.md, ASSESSMENT_INDEX.md, RESEARCH_LOCK.md, PROJECT_STATE.md, and
+CHECKLIST.md, ASSESSMENT_INDEX.md, RESEARCH_LOCK.md, PROJECT_STATE.md,
 the five research surfaces - research/verified_facts.md, research/conflicts.md,
 research/cost_tax_model.md, research/data_source_inventory.md,
-research/regulatory_timeline.md.
+research/regulatory_timeline.md - and the frozen
+specs/architect_specs/GATE-000-R3.md (GATE-001 rider: the freeze is
+mechanically enforced, not just declared).
 
 ## Disclosed findings - resolved at the root (GREEN-SUITE round, 2026-12-17)
 
-Both AUDIT-CI-era disclosed findings were REAL pre-existing drift the suite
-caught; both were resolved at the root by the architect's GREEN-SUITE round,
-and the suite now runs 50/50:
+The suite landed with 2 real failures — both disclosed to the architect, both
+resolved at the root by the GREEN-SUITE round:
 
-1. `test_cross_surface_counts_data_source_inventory` - RESOLVED at 99ad2015:
-   `research/data_source_inventory.md`'s header line now declares the measured
-   six-file 198 = 60+29+51+20+12+26 state (the R3.5e four-file 160 =
-   60+29+20+51 declaration was the stale surface the R4 ORDER 6 pass missed).
-2. `test_extracts_field_identity` - RESOLVED at fe6d2e7b: the whole
-   `review/gate-000/primary_extracts.md` regenerated programmatically from
-   the register; the A67 notes now carry the full register value (the
-   strict-prefix gap closed, no hand-splice of the R3.5d deep-pass addendum).
+1. **data_source_inventory four-file declaration** (stale surface, fixed at
+   99ad2015): the inventory's line-3 current declaration still carried the
+   R3.5e four-file split (160 = 60+29+20+51) after the R4 six-file extension
+   (198 = 60+29+51+20+12+26). Fixed by syncing the current declaration to the
+   measured six-file state; the historical chain preserved as `Prior:`.
+2. **primary_extracts A67 notes strict-prefix** (fixed at fe6d2e7b): the A67
+   extract section's `notes` field was a strict prefix of the register value
+   (pre-dating the R3.5d deep-pass addendum). Fixed by the full programmatic
+   regeneration of primary_extracts.md from the register per the R3.5b sync
+   rule — all 15 sections machine copies, no hand-splice.
+
+No test was weakened to make the suite green. The covered-set extension
+(GATE-001 rider) adds a path to the derived set — a strengthening extension.
