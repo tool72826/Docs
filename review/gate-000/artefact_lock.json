@@ -1,6 +1,6 @@
 {
   "_comment": "Path -> sha256 (content bytes) for the Docs research artefacts. Generated mechanically from the landed bytes at the commit named in generated_at_commit. Values are sha256 of the raw file bytes, NOT git blob ids. BINDING RULE (the architect's AUDIT-CI ORDER 1): regenerate this file IN THE SAME COMMIT as any covered file changes; tests/test_artefacts.py re-verifies every entry on every run.",
-  "generated_at_commit": "cc2b09458ad5fcebbf8e6cede30ff7a2810e61563441ad60682fd176fc49c8ef",
+  "generated_at_commit": "384084cb8b9d2a89db23734d61f69cd9a98755583deb4f2188886308695965b2",
   "files": {
     "PROJECT_STATE.md": "1dc9804fd6a86dd1893a35198e6df26d5eff60c8b672a08d2a7a28f352dbaf7e",
     "RESEARCH_LOCK.md": "2d5d7450ed27b5515403a93410b46d8b1aefb56bc0077b8f68a9d88d10a21604",
@@ -13,6 +13,7 @@
     "review/gate-000/commit_ledger_part2.csv": "80106d57655580137b4235078fd1ff89c46369232e1bc626f81a3d8118fafe27",
     "review/gate-000/primary_extracts.md": "70f80cd5ef97462b0d17ddfeac4619ac7231c98d999018409859e4c9c3c8869b",
     "review/gate-000/register_manifest.md": "fb37bf4cf5b6c1e07b6e3d96d8c40d5443688a3bd6741edbfb29c8de6853d201",
+    "review/gate-001/skeleton_extracts.md": "9177aa99eaae34f75fe1c6de3ffb8278a783eea73db173bc09dc9e7123e242ac",
     "source_register.csv": "15e2fcef1b66ca8374a22db03878f234fa4b1d14c0d4d37d4636debc6e29ab6e",
     "source_register_part2.csv": "e0d3fa9ee2dc0575e5ccae732769295a6ec048d45faa8a49f6e07bd01787967a",
     "source_register_part3.csv": "eaf227edf15440252484526465266f066a931f9174b91463fc81e7ec1f85c8bd",
