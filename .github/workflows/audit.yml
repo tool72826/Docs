@@ -7,13 +7,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Fetch source tarball (HTTPS — bypasses git SHA-256 negotiation)
+        run: |
+          curl -sSL "https://codeload.github.com/${GITHUB_REPOSITORY}/tar.gz/${GITHUB_SHA}" -o s.tgz
+          mkdir -p src && tar xzf s.tgz -C src --strip-components=1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install pytest
       - name: Artefact tests
+        working-directory: src
         run: pytest -q
         continue-on-error: true
