@@ -69,7 +69,7 @@ def declared_count_and_ranges(path: Path):
 
 
 def declared_total(path: Path):
-    m = re.search(r"total (?:register rows: )?(\d+) = ([^.;]+)",
+    m = re.search(r"total (?:register rows: )(\d+) = ([^.;]+)",
                   path.read_text(encoding="utf-8"))
     assert m, f"{path.name}: preamble total declaration not found"
     parts = [int(re.match(r"\s*(\d+)", seg).group(1))
@@ -195,7 +195,7 @@ def _parse_manifest():
             r"### (\S+\.csv) \((\d+) data rows measured; preamble declares (\d+);"
             r" ([^)]*)\) - (MATCH|MISMATCH)\n(.*?)(?=###|\Z)", text, re.S):
         name, measured, declared, ranges, verdict, body = m.groups()
-        idm = re.search(r"ordered source_id list \(\d+\):\n((?:  .*\n)+)", body)
+        idm = re.search(r"ordered source_id list \((\d+)\):\n((?:  .*\n)+)", body)
         ids = []
         if idm:
             ids = [tok.strip() for tok in idm.group(1).replace("\n", "").split(",")]
@@ -530,7 +530,10 @@ def test_artefact_lock():
     # covered set (20 entries) - the freeze mechanically enforced.
     # GATE-001-audit ORDER 5 (architect): the gate-001 evidence surface
     # joined the covered set (21 entries) - the merge blocker guarded.
-    fixed = ["PROJECT_STATE.md", "RESEARCH_LOCK.md",
+    # RULING-22 ORDER 1 (architect): the RESEARCH_LOCK split - the history
+    # file joined the covered set (22 entries) - the append-only
+    # session-chain home, the lock growth-disease fix.
+    fixed = ["PROJECT_STATE.md", "RESEARCH_LOCK.md", "RESEARCH_LOCK_HISTORY.md",
              "research/conflicts.md", "research/cost_tax_model.md",
              "research/data_source_inventory.md",
              "research/regulatory_timeline.md",

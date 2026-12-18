@@ -52,9 +52,12 @@ the lock gains its entry IN THE SAME COMMIT as the new file.
 
 `review/gate-000/artefact_lock.json` must be regenerated IN THE SAME COMMIT as
 any covered file changes. The lock does not cover itself. The covered set
-(21 entries since the GATE-001-audit evidence surface): the 6 register CSVs,
+(22 entries since the RULING-22 history file): the 6 register CSVs,
 both commit_ledger parts, register_manifest.md, primary_extracts.md,
 CHECKLIST.md, ASSESSMENT_INDEX.md, RESEARCH_LOCK.md, PROJECT_STATE.md,
+RESEARCH_LOCK_HISTORY.md (the RULING-22 split: the append-only session-chain
+home - the lock's accumulated Updated/Prior session chain moved there
+verbatim, mechanically extracted; the lock's growth-disease fix),
 the five research surfaces - research/verified_facts.md, research/conflicts.md,
 research/cost_tax_model.md, research/data_source_inventory.md,
 research/regulatory_timeline.md - the frozen
