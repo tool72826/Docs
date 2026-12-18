@@ -195,7 +195,7 @@ def _parse_manifest():
             r"### (\S+\.csv) \((\d+) data rows measured; preamble declares (\d+);"
             r" ([^)]*)\) - (MATCH|MISMATCH)\n(.*?)(?=###|\Z)", text, re.S):
         name, measured, declared, ranges, verdict, body = m.groups()
-        idm = re.search(r"ordered source_id list \(\d+\):\n((?:  .*\n)+)", body)
+        idm = re.search(r"ordered source_id list \((\d+)\):\n((?:  .*\n)+)", body)
         ids = []
         if idm:
             ids = [tok.strip() for tok in idm.group(1).replace("\n", "").split(",")]
@@ -528,6 +528,8 @@ def test_artefact_lock():
     # covered set (19 entries) - the lock is now their drift guard too.
     # GATE-001 RIDER (architect): the frozen GATE-000-R3.md joined the
     # covered set (20 entries) - the freeze mechanically enforced.
+    # GATE-001-audit ORDER 5 (architect): the gate-001 evidence surface
+    # joined the covered set (21 entries) - the merge blocker guarded.
     fixed = ["PROJECT_STATE.md", "RESEARCH_LOCK.md",
              "research/conflicts.md", "research/cost_tax_model.md",
              "research/data_source_inventory.md",
@@ -535,6 +537,7 @@ def test_artefact_lock():
              "research/verified_facts.md",
              "review/gate-000/primary_extracts.md",
              "review/gate-000/register_manifest.md",
+             "review/gate-001/skeleton_extracts.md",
              "specs/architect_specs/ASSESSMENT_INDEX.md",
              "specs/architect_specs/CHECKLIST.md",
              "specs/architect_specs/GATE-000-R3.md"]

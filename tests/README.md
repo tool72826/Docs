@@ -51,14 +51,17 @@ the lock gains its entry IN THE SAME COMMIT as the new file.
 
 `review/gate-000/artefact_lock.json` must be regenerated IN THE SAME COMMIT as
 any covered file changes. The lock does not cover itself. The covered set
-(20 entries since the GATE-001 rider): the 6 register CSVs,
+(21 entries since the GATE-001-audit evidence surface): the 6 register CSVs,
 both commit_ledger parts, register_manifest.md, primary_extracts.md,
 CHECKLIST.md, ASSESSMENT_INDEX.md, RESEARCH_LOCK.md, PROJECT_STATE.md,
 the five research surfaces - research/verified_facts.md, research/conflicts.md,
 research/cost_tax_model.md, research/data_source_inventory.md,
-research/regulatory_timeline.md - and the frozen
+research/regulatory_timeline.md - the frozen
 specs/architect_specs/GATE-000-R3.md (GATE-001 rider: the freeze is
-mechanically enforced, not just declared).
+mechanically enforced, not just declared) - and
+review/gate-001/skeleton_extracts.md (GATE-001-audit ORDER 5: the
+merge-blocker evidence surface built from the Stonk branch bytes,
+now lock-guarded).
 
 ## Disclosed findings - resolved at the root (GREEN-SUITE round, 2026-12-17)
 
