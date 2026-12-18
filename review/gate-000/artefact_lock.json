@@ -1,8 +1,8 @@
 {
   "_comment": "Path -> sha256 (content bytes) for the Docs research artefacts. Generated mechanically from the landed bytes at the commit named in generated_at_commit. Values are sha256 of the raw file bytes, NOT git blob ids. BINDING RULE (the architect's AUDIT-CI ORDER 1): regenerate this file IN THE SAME COMMIT as any covered file changes; tests/test_artefacts.py re-verifies every entry on every run.",
-  "generated_at_commit": "384084cb8b9d2a89db23734d61f69cd9a98755583deb4f2188886308695965b2",
+  "generated_at_commit": "e069cc6b1cd67a1f7f2f12a83e0cb6efccf7691c0870ee6bca6a4e049f553960",
   "files": {
-    "PROJECT_STATE.md": "1dc9804fd6a86dd1893a35198e6df26d5eff60c8b672a08d2a7a28f352dbaf7e",
+    "PROJECT_STATE.md": "f75060300f8a4f99b977cc233000f701948fdee766c4270466576e882bd23783",
     "RESEARCH_LOCK.md": "2d5d7450ed27b5515403a93410b46d8b1aefb56bc0077b8f68a9d88d10a21604",
     "research/conflicts.md": "92a94616148130155f58c20c08f2b0729b816ab35d424c1b40930e48f46b0f98",
     "research/cost_tax_model.md": "687a3b93e8d1f0ea4291bc0d15a642999c4685f6ee618ea7eb0b73a2011e1b59",
