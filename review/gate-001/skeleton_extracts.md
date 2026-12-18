@@ -241,7 +241,7 @@ withholding_taxes:
   debenture_bond_interest_pct: 6.0
   mutual_fund_distributions_natural_persons_pct: 5.0
   dividends_pct: 5.0
-  windfall_gains_pct: 25.0
+  windfall_ginds_pct: 25.0
   bonus_wht:
     variants: {five_pct_of_face_value: true, untaxed_at_issuance: true}
     variant_note: "CONFLICTED (C-08) — the contract-note reconciliation at Gate 002"
@@ -487,7 +487,7 @@ YAML parses; effective-dated rows are well-formed and dated; the lock's
 binding duals are carried and labelled; every value row carries its
 source row ID and tag. NO market assertions — structural checks only.
 No network.
-""
+"""
 import datetime
 import pathlib
 
