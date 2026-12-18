@@ -5,7 +5,7 @@ tool72826/Stonk branch **gate/001-skeleton** at its head `da1215ad` (the
 post-ORDER-2 state) via the authenticated GitHub API: every file block below is
 machine-copied from a locally reconstructed branch mirror whose EVERY git
 blob/tree ID was verified byte-exact against the branch tree before extraction
-(22/22 files verified, ALL VERIFIED); nothing is retyped. The one file the
+(21/21 files verified, ALL VERIFIED); nothing is retyped. The one file the
 branch does NOT carry is disclosed in the table and its exact payload is given
 at section 6. This surface exists because the branch repo is private: the
 architect approves against BYTES, not reports — this file IS those bytes.
@@ -17,7 +17,7 @@ here went through numeric byte dumps and git blob IDs, never the display.
 
 ## 1. The branch file tree at gate/001-skeleton head da1215ad
 
-22 files. `.github/workflows/ci.yml` **ABSENT** — blocker 1 of the
+21 files. `.github/workflows/ci.yml` **ABSENT** — blocker 1 of the
 GATE-001-review (the exact payload for the USER's UI push is section 6, the
 tarball form per the architect's GATE-001-audit correction, superseding the
 earlier fetch-depth: 0 lesson).
@@ -487,7 +487,7 @@ YAML parses; effective-dated rows are well-formed and dated; the lock's
 binding duals are carried and labelled; every value row carries its
 source row ID and tag. NO market assertions — structural checks only.
 No network.
-"""
+""
 import datetime
 import pathlib
 
