@@ -195,7 +195,7 @@ def _parse_manifest():
             r"### (\S+\.csv) \((\d+) data rows measured; preamble declares (\d+);"
             r" ([^)]*)\) - (MATCH|MISMATCH)\n(.*?)(?=###|\Z)", text, re.S):
         name, measured, declared, ranges, verdict, body = m.groups()
-        idm = re.search(r"ordered source_id list \(\d+\):\n((?:  .*\n)+)", body)
+        idm = re.search(r"ordered source_id list \((\d+)\):\n((?:  .*\n)+)", body)
         ids = []
         if idm:
             ids = [tok.strip() for tok in idm.group(1).replace("\n", "").split(",")]
@@ -563,3 +563,24 @@ def test_artefact_lock_manifest_agreement():
     for name, sec in sections.items():
         assert lock[name] == sec["sha256"], \
             f"{name}: lock sha256 != manifest sha256"
+
+
+# --------------------------------------------- SKELETON EXTRACTS
+
+def test_skeleton_extracts_count_derived():
+    """GATE-001-cas ORDER 1 (architect): the extracts' prose file counts
+    must be DERIVED from the section-1 table, never hardcoded — the '22
+    files' / '22/22 files verified' literals were hardcoded in the
+    builder's header template against the 21-row table (the off-by-one
+    disclosed at 7174bc82; corrected at GATE-001-cas ORDER 1 with this
+    invariant pinning the derivation)."""
+    text = (REPO / "review/gate-001/skeleton_extracts.md").read_text(
+        encoding="utf-8")
+    section1 = text.split("## 1.")[1].split("\n## 2.")[0]
+    rows = [ln for ln in section1.splitlines() if ln.startswith("| `")]
+    assert rows, "section-1 table rows not found"
+    n = len(rows)
+    assert f"({n}/{n} files verified, ALL VERIFIED)" in text, \
+        "the preamble verified-count literal != the derived table row count"
+    assert re.search(rf"^{n} files\.", text, re.M), \
+        "the section-1 file-count lead != the derived table row count"
