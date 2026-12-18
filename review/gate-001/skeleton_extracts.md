@@ -637,7 +637,7 @@ jobs:
 
 Every row below was verified against the parsed branch YAML by code before this
 file was emitted (the builder asserts each value; the branch test suite 10/10
- covers the structural subset — parse, dated rows, duals present, source_row+tag
+covers the structural subset — parse, dated rows, duals present, source_row+tag
 on every value row).
 
 | # | assertion | status | the config line (branch bytes) | source row ID + tag |
