@@ -31,6 +31,7 @@ pull_request (REPORT-ONLY, non-blocking, for now).
 | `test_checklist_project_state_consistency` | every PROJECT_STATE checklist/section completion claim has its CHECKLIST section fully ticked | The lock-runs-behind-the-checklist class (RULING 18/21 lineage) |
 | `test_ledger_format` | every ledger row exactly 5 fields; labels unique across both parts; every SHA 12-hex | The RULING 11 sanitise class (CSV-escape collapses), the 100-char summary cap, the dropped-duplicate-line class (s10/s11), SHA digit swaps |
 | `test_artefact_lock` / `_manifest_agreement` | the lock key set == the derived covered set (globbed registers + ledgers + the fixed surfaces); every entry == the recomputed sha256 of the landed bytes; the lock's register values == the manifest's sha256 lines | **This round's own live incident**: the lock's first landing carried 8 fabricated SHA tails beyond the 16-char generation-log prefixes (corrective 1 at 43215dd4) — the exact corruption class the lock automates; also catches any covered file changing without lock regeneration in the same commit (the partial-push class) |
+| `test_skeleton_extracts_count_derived` | the extracts prose file-count literals == the section-1 table row count, derived per run | The GATE-001-audit off-by-one: the '22 files' / '22/22 files verified' literals hardcoded in the builder's header template against the 21-row table — disclosed at 7174bc82, corrected at GATE-001-cas ORDER 1 |
 
 ## The tautology caveat (binding)
 
@@ -62,6 +63,27 @@ mechanically enforced, not just declared) - and
 review/gate-001/skeleton_extracts.md (GATE-001-audit ORDER 5: the
 merge-blocker evidence surface built from the Stonk branch bytes,
 now lock-guarded).
+
+## The single-writer + pre-push CAS rule (binding; the GATE-001-cas round, 2026-12-18)
+
+The artefact lock has a LIMIT the GATE-001 concurrency collision exposed: it
+proves SELF-CONSISTENCY (a landed file matches the lock entry pushed in the
+same commit), NOT CORRECTNESS-OF-INTENT. Two chats built against the same
+baseline; the second (bd634d76) overwrote the first and updated the lock to
+match its own stale bytes — internally consistent, factually wrong. The lock
+cannot prevent that class; the protocol must:
+
+1. ONE writer at a time. If another session may hold write intent, STOP and
+   report.
+2. Immediately BEFORE every push: re-fetch head. If head != the baseline you
+   built against, DO NOT PUSH — rebuild from the new head and report the abort.
+3. Never rebuild a payload from a summary. Read the baseline bytes at the
+   current explicit head, every time.
+
+The masking class (proven, recorded in vlog #27): the 98ca5daf commit message
+reported the suite green ("50/50 expected") while the landed head ran 49/50 —
+a report is not a run; only the fetch+cmp byte-compare at the explicit
+post-push SHA proves a landing.
 
 ## Disclosed findings - resolved at the root (GREEN-SUITE round, 2026-12-17)
 
