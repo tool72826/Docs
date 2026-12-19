@@ -69,7 +69,7 @@ def declared_count_and_ranges(path: Path):
 
 
 def declared_total(path: Path):
-    m = re.search(r"total (?:register rows: )(\d+) = ([^.;]+)",
+    m = re.search(r"total (?:register rows: )?(\d+) = ([^.;]+)",
                   path.read_text(encoding="utf-8"))
     assert m, f"{path.name}: preamble total declaration not found"
     parts = [int(re.match(r"\s*(\d+)", seg).group(1))
@@ -144,7 +144,7 @@ def test_register_required_fields(path):
         for idx, col in enumerate(HEADER):
             if col in REQUIRED:
                 assert row[idx].strip(), \
-                    f"{path.name} {row[0]}: empty required field {col}"
+                f"{path.name} {row[0]}: empty required field {col}"
     assert all(row[2].strip() for row in data), f"{path.name}: empty source_url"
 
 
@@ -554,7 +554,7 @@ def test_artefact_lock():
     for path, expected in files.items():
         actual = hashlib.sha256((REPO / path).read_bytes()).hexdigest()
         assert actual == expected, \
-            f"{path}: lock sha256 != recomputed (file changed without lock " \
+            f"{path}: lock sha256 != recomputed (file changed without lock " 
             "regeneration, or emission drift in the lock)"
 
 
