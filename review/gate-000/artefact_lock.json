@@ -1,6 +1,6 @@
 {
   "_comment": "Path -> sha256 (content bytes) for the Docs research artefacts. Generated mechanically from the landed bytes at the commit named in generated_at_commit. Values are sha256 of the raw file bytes, NOT git blob ids. BINDING RULE (the architect's AUDIT-CI ORDER 1): regenerate this file IN THE SAME COMMIT as any covered file changes; tests/test_artefacts.py re-verifies every entry on every run.",
-  "generated_at_commit": "2922044e23f01979dc0edf86c9e23114ca82819712dba4fa94d7b7bdf6688dae",
+  "generated_at_commit": "c15af4dbcfc8b4a30924e9590da72b2211489327a3057037bf876988d8799477",
   "files": {
     "PROJECT_STATE.md": "a4714a5f5f6b3f7e0ea054f4a2414c81f942aa1d60fef1e6a987fcabb4920369",
     "RESEARCH_LOCK.md": "d871f891aba8a5622de88164fbb759701b07c15c4c1371cf7d3b71cd4166695e",
@@ -10,7 +10,7 @@
     "research/regulatory_timeline.md": "e5633a58dc1911c8b3ef02d64843c0736fdd6a9f3981f303e81b32b4e827407c",
     "research/verified_facts.md": "9cb460ae77251077bc7d21d427a08460737a32a48e5838e14cb19207646b3357",
     "review/gate-000/commit_ledger.csv": "1b46af858aedca87fcf3e9eb033c6c37d7364aaaefea97f2ae769ae14913a880",
-    "review/gate-000/commit_ledger_part2.csv": "d4455355f2267fe71241210195d8bb3ad65f6b27d6b076f1b941b6cb012e5dfb",
+    "review/gate-000/commit_ledger_part2.csv": "00ee76e3f4a938155b11b4e8f87c6ffde47ab2f19d70b1406353cac6c1f40219",
     "review/gate-000/primary_extracts.md": "70f80cd5ef97462b0d17ddfeac4619ac7231c98d999018409859e4c9c3c8869b",
     "review/gate-000/register_manifest.md": "fb37bf4cf5b6c1e07b6e3d96d8c40d5443688a3bd6741edbfb29c8de6853d201",
     "review/gate-001/skeleton_extracts.md": "5545499af77dccca73e298f51be096cb7cdc399b687bae2d90f5465989af0339",
