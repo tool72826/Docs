@@ -144,7 +144,7 @@ def test_register_required_fields(path):
         for idx, col in enumerate(HEADER):
             if col in REQUIRED:
                 assert row[idx].strip(), \
-                f"{path.name} {row[0]}: empty required field {col}"
+                    f"{path.name} {row[0]}: empty required field {col}"
     assert all(row[2].strip() for row in data), f"{path.name}: empty source_url"
 
 
@@ -195,7 +195,7 @@ def _parse_manifest():
             r"### (\S+\.csv) \((\d+) data rows measured; preamble declares (\d+);"
             r" ([^)]*)\) - (MATCH|MISMATCH)\n(.*?)(?=###|\Z)", text, re.S):
         name, measured, declared, ranges, verdict, body = m.groups()
-        idm = re.search(r"ordered source_id list \((\d+)\):\n((?:  .*\n)+)", body)
+        idm = re.search(r"ordered source_id list \(\d+\):\n((?:  .*\n)+)", body)
         ids = []
         if idm:
             ids = [tok.strip() for tok in idm.group(1).replace("\n", "").split(",")]
@@ -554,7 +554,7 @@ def test_artefact_lock():
     for path, expected in files.items():
         actual = hashlib.sha256((REPO / path).read_bytes()).hexdigest()
         assert actual == expected, \
-            f"{path}: lock sha256 != recomputed (file changed without lock " 
+            f"{path}: lock sha256 != recomputed (file changed without lock " \
             "regeneration, or emission drift in the lock)"
 
 
