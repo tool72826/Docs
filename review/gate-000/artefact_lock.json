@@ -1,6 +1,6 @@
 {
   "_comment": "Path -> sha256 (content bytes) for the Docs research artefacts. Generated mechanically from the landed bytes at the commit named in generated_at_commit. Values are sha256 of the raw file bytes, NOT git blob ids. BINDING RULE (the architect's AUDIT-CI ORDER 1): regenerate this file IN THE SAME COMMIT as any covered file changes; tests/test_artefacts.py re-verifies every entry on every run.",
-  "generated_at_commit": "7613efcaed08c3e2924eceb88b91b5827b4d906120aab11ed91c0fa18db2cef4",
+  "generated_at_commit": "ff2b21dd72d79b0290108b8a7dabf72d22c1cab983b1633e1d0bd4574ef1a31e",
   "files": {
     "PROJECT_STATE.md": "06fc253255fd1de8fe26dcb98f594dfcdb3b0e1d00ac25f9995a200451297726",
     "RESEARCH_LOCK.md": "d871f891aba8a5622de88164fbb759701b07c15c4c1371cf7d3b71cd4166695e",
@@ -17,10 +17,10 @@
     "source_register.csv": "15e2fcef1b66ca8374a22db03878f234fa4b1d14c0d4d37d4636debc6e29ab6e",
     "source_register_part2.csv": "e0d3fa9ee2dc0575e5ccae732769295a6ec048d45faa8a49f6e07bd01787967a",
     "source_register_part3.csv": "eaf227edf15440252484526465266f066a931f9174b91463fc81e7ec1f85c8bd",
-    "source_register_part4.csv": "bfb246f0e0a6e85446634d512ec95ea582c2cb9d2281b648444ca322b2238ad3",
+    "source_register_part4.csv": "bfb246f0e0a6e85446634d512ec95ea582c2cb9d228b648444ca322b2238ad3",
     "source_register_part5.csv": "60ffe062ad8cede4451af755123f606859dbe22bd43617747ba0f36cdb32659c",
     "source_register_part6.csv": "8f6b3a4bd9279f00e4647e73f037881d762fd9486aca2aacd3e8fa54d6b6a794",
-    "specs/architect_specs/ASSESSMENT_INDEX.md": "1b090f4b5631dc3f6623867c920b14d4f555fe07a735a13aca5aebd8d4a5f380",
+    "specs/architect_specs/ASSESSMENT_INDEX.md": "936c9fc6a0449371de48906800b0d961e8f27ce85a0481483d4f774e1d517e36",
     "specs/architect_specs/CHECKLIST.md": "1087df820e7446ff0115b80e32942796cf9d9304611c0a61192bb2f0f84af4c6",
     "specs/architect_specs/GATE-000-R3.md": "25ab449da981e6b431d8c9429e127d54d6e277fda1fe15d7381bf4e3722928d7",
     "RESEARCH_LOCK_HISTORY.md": "c42315c454a715db92ff595c411cae8ac6f8e0b09d060de3751a6af552dbc8df"
