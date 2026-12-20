@@ -100,8 +100,8 @@ Settle Asoj 5 vs Bhadra 31, 2083 AND the 2026-09-22 source showing 10%/7.5% on
 the same date window 3 claims 5%/3.75%. Update research/conflicts.md C-01.
 
 [x] R3.5c Corporate-action adjustment formula + ex-date rule (A.10/A31 UNKNOWN).
-Retrieve NEPSE's official methodology. State the formula explicitly or mark
-UNKNOWN with a concrete fetch plan. NO implementation.
+    Retrieve NEPSE's official methodology. State the formula explicitly or mark
+    UNKNOWN with a concrete fetch plan. NO implementation.
 
 [x] R3.6 RECORD ONLY, do not resolve: universe-size discrepancy 362 (NepView
 D09) vs 918 (ShareHub mini-screener) vs ~272 listed equities -> Gate 002 audit
@@ -148,9 +148,9 @@ item. L02 Nepal provenance was inferred, not confirmed -> verify or downgrade.
 [x] Item 2 (ORDER 2) - tests/test_artefacts.py: pytest, stdlib + pytest only, no
     network; per-register strict parse + preamble counts/series + required fields +
     the 9-value taxonomy + the NPT instant invariant + PRIMARY_CONFIRMED official* +
-    non-N/A quote; cross-file unique IDs + counts == manifest; cross-surface counts
-    (verified_facts / RESEARCH_LOCK / PROJECT_STATE / data_source_inventory / all
-    preambles) + primary_extracts set + byte-identical quotes + CHECKLIST vs
+    non-N/A quote; cross-file unique IDs + counts == manifest; cross-surface
+    counts (verified_facts / RESEARCH_LOCK / PROJECT_STATE / data_source_inventory /
+    all preambles) + primary_extracts set + byte-identical quotes + CHECKLIST vs
     PROJECT_STATE; ledger 5 fields + unique labels + 12-hex SHAs; artefact_lock
     entries == recomputed sha256; derive, never hardcode 198 or 18; the tautology
     caveat in the docstring; split at the ~52KB cap.
@@ -212,8 +212,8 @@ surface sync (RULING 21 durable rule) + these CHECKLIST ticks. Gate 000 NOT tick
     flagged UNRESOLVED); every value carrying its source row ID and tag.
 [x] Item 3 - tests/ - reachability + config-loading only: imports resolve, YAML parses,
     effective-dated rows well-formed and dated, no network; NO market assertions.
-[ ] Item 4 - pinned deps (requirements.txt) + the GitHub Actions CI on Stonk.
-[ ] Item 5 - the Docs audit.yml flipped to BLOCKING (continue-on-error removed) -
+[x] Item 4 - pinned deps (requirements.txt) + the GitHub Actions CI on Stonk.
+[x] Item 5 - the Docs audit.yml flipped to BLOCKING (continue-on-error removed) -
     the suite green, so red = a real regression.
 [x] Close - vlog #25 + the ledger refresh per the snapshot convention + PROJECT_STATE +
     the Stonk mirror + the RESEARCH_LOCK session-scoped surface sync (RULING 21 durable
