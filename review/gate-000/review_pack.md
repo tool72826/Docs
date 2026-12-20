@@ -53,7 +53,7 @@ Contextual bandit → offline constrained RL (BCQ/CQL/IQL/DT, d3rlpy) on the aud
 | --- | --- | --- | --- |
 | d1 | Docs | `7e865b0a5e24f75a116759c222d06464ae11653488792614a9497b7f8bf85654` | README.md (repo init; published status) |
 | d2 | Docs | `8d01243a85545b427f064d8aa0b839390b59f05865bf6ac208029c4958bdee40` | source_register.csv (60 sources) + RESEARCH_LOCK.md |
-| d3 | Docs | `ae9ff1886027fd7d0091a8bd48429d26b456ebdc373194bf27b553d8acfbbf1` | research/{verified_facts, conflicts, cost_tax_model, regulatory_timeline, data_source_inventory}.md |
+| d3 | Docs | `ae9ff1886027fd7d0091a8bd48429d26b456ebdc3731914bf278553d8acfbbf1` | research/{verified_facts, conflicts, cost_tax_model, regulatory_timeline, data_source_inventory}.md |
 | d4 | Docs | `5aabe57f8c7bba8dbfb7d8ebf9bc7250fde7030f2456c389cb75ca2f72b7539f` | research/literature/×2, architecture/, safety/, decisions/ |
 | s1 | Stonk | `09345543c2b98f5c2f8e0c0449fb0893e0e97fbd513ca1f2ed234b90200c0e69` | README.md + .gitignore (repo init) |
 | d5 | Docs | this commit | review/gate-000/review_pack.md + PROJECT_STATE.md + review/gate-000/MANIFEST.md |
