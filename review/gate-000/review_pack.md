@@ -15,7 +15,7 @@ Approve / reject the Gate 000 research lock: **PASS_WITH_CONDITIONS** per [RESEA
 2. **Bands:** ±10% → **±15%** on 2026-04-20. [A02, A04, A05, A06, A08]
 3. **Circuit breakers (new, 2026-04-20):** ±5% within first 2 hours → 15-min halt; ±8% any time → market closes for day. Old regimes CONFLICTED (C-03). [A02, A07, A08, A09]
 4. **Settlement:** T+2 (T+1 pipeline-only). [A22, A24, A21]
-5. **CGT (C-01 resolved):** resident individuals, listed: 5/7.5 (≤2026-07-16) → 7.5/10 (2026-07-17–09-21) → **5/3.75 (≥2026-09-22)**; final tax; withheld at settlement; WACC basis; oldest-lot-first; 365-day boundary from buy settlement. [B01, B02, B03, B04, B12, B14]
+5. **CGT (C-01 resolved):** resident individuals, listed: long_term 5 / short_term 7.5 (≤2026-07-16) → long_term 7.5 / short_term 10 (2026-07-17–09-21) → **long_term 3.75 / short_term 5 (≥2026-09-22)**; final tax; withheld at settlement; WACC basis; oldest-lot-first; 365-day boundary from buy settlement. [B01, B02, B03, B04, B12, B14]
 6. **Fees:** SEBON 0.015% both sides; DP Rs 25/scrip/transfer day; commission split 79.4/20/0.6. Commission schedule CONFLICTED (C-02): 0.40/0.37/0.34 (Jestha 2081) vs 0.36/0.33 (checked 2026-08-19). [B04, B05, B06, B07, B08, B09, B11]
 7. **Compliance (hard constraint):** SEBON Aug 2026 directive suspended AI-based order entry; no official TMS API. [A13, A14, A16]
 8. **Scope:** intraday/short/SLB/margin not live (draft Intraday Regulations 2083, published 2026-11-05, comments closed 2026-11-20). [A18, A19]
@@ -53,7 +53,7 @@ Contextual bandit → offline constrained RL (BCQ/CQL/IQL/DT, d3rlpy) on the aud
 | --- | --- | --- | --- |
 | d1 | Docs | `7e865b0a5e24f75a116759c222d06464ae11653488792614a9497b7f8bf85654` | README.md (repo init; published status) |
 | d2 | Docs | `8d01243a85545b427f064d8aa0b839390b59f05865bf6ac208029c4958bdee40` | source_register.csv (60 sources) + RESEARCH_LOCK.md |
-| d3 | Docs | `ae9ff1886027fd7d0091a8bd48429d26b456ebdc3731914bf278553d8acfbbf1` | research/{verified_facts, conflicts, cost_tax_model, regulatory_timeline, data_source_inventory}.md |
+| d3 | Docs | `ae9ff1886027fd7d0091a8bd48429d26b456ebdc373194bf27b553d8acfbbf1` | research/{verified_facts, conflicts, cost_tax_model, regulatory_timeline, data_source_inventory}.md |
 | d4 | Docs | `5aabe57f8c7bba8dbfb7d8ebf9bc7250fde7030f2456c389cb75ca2f72b7539f` | research/literature/×2, architecture/, safety/, decisions/ |
 | s1 | Stonk | `09345543c2b98f5c2f8e0c0449fb0893e0e97fbd513ca1f2ed234b90200c0e69` | README.md + .gitignore (repo init) |
 | d5 | Docs | this commit | review/gate-000/review_pack.md + PROJECT_STATE.md + review/gate-000/MANIFEST.md |
