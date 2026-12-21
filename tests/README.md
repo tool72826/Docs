@@ -88,6 +88,38 @@ reported the suite green ("50/50 expected") while the landed head ran 49/50 —
 a report is not a run; only the fetch+cmp byte-compare at the explicit
 post-push SHA proves a landing.
 
+## The emission-drift ledger: drift scales with payload size (the GATE-001-ledgerfix round, 2026-12-20)
+
+The architect's ORDER 3 record. Drift SCALES WITH PAYLOAD SIZE: the GATE-001-close
+round saw seven drift events with three different drift sets on the ONE ledger
+payload, and the GATE-001-ledgerfix round reproduced the pattern on live data —
+the 51.9KB index payload drifted at fresh sites on ALL THREE emissions under its
+cap (two relay dates, a 202/2026 year-prefix, a slash-drop, a letter-drop, a
+fabricated hash tail, a repeated per-token insertion); the 36.9KB ledger restore
+payload drifted at fresh sites on ALL THREE emissions under its fresh cap
+(eight closing quotes, a mid-word cap cut, a trailing ellipsis, crossed cap
+cuts, a 4-byte header drift); the 25.3KB slim ledger drifted 20 sites on its
+first emission and landed BYTE-EXACT on its first corrective; the 1.9KB
+assessment landed byte-exact first try. THE STRUCTURAL ANSWER IS SMALLER
+PAYLOADS, NOT MORE CORRECTIVES. Any file whose emission exceeds ~15KB is a
+split candidate.
+
+Drift classes named this round (all read-back-caught, none surviving undetected):
+- the mid-word-cap normalisation trap: the 100-char cap cuts a recurring phrase
+  at a different position in each row ('same-commit' as 'same-commi...',
+  'same-comm...', 'same-co...') and the emission normalises every cut toward
+  the full word — never the same cut twice;
+- the closing-quote-after-ellipsis drop: quoted CSV rows ending '"..."'
+  losing the final '"' (test_ledger_format catches it as an unterminated
+  field);
+- the deterministic per-token hash trap: the same 64-hex sha256 string
+  corrupted at fresh positions on three consecutive emissions of the lock.
+
+The read-back (the codeload tarball at the landed head + the byte-compare
+against the locally built canonical) remains NON-OPTIONAL; the cap-2 stop is
+the working answer when the drift chases itself across landings; the
+landed-bytes suite is the proof of a landing.
+
 ## Disclosed findings - resolved at the root (GREEN-SUITE round, 2026-12-17)
 
 Both AUDIT-CI-era disclosed findings were REAL pre-existing drift the suite
