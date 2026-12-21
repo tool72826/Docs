@@ -1,6 +1,6 @@
 {
   "_comment": "Path -> sha256 (content bytes) for the Docs research artefacts. Generated mechanically from the landed bytes at the commit named in generated_at_commit. Values are sha256 of the raw file bytes, NOT git blob ids. BINDING RULE (the architect's AUDIT-CI ORDER 1): regenerate this file IN THE SAME COMMIT as any covered file changes; tests/test_artefacts.py re-verifies every entry on every run.",
-  "generated_at_commit": "573e5012d3a71568b41c7700ac908781928e99c35dc89321f0b1f1d58ce3ed85",
+  "generated_at_commit": "0f2037de4fddfe8c4d18fa82c47a7e44006c54647ad2d7cfde1f9c93b820bad3",
   "files": {
     "PROJECT_STATE.md": "3ca356d2b765eb652cd87cdef23cb17e6738a855a7db3ee8d596a9478bebf9f3",
     "RESEARCH_LOCK.md": "e58f2fe7f680ff910e52512f03e78bed666f3857cdcc4b579dca2bc8fb72da58",
@@ -20,7 +20,7 @@
     "source_register_part4.csv": "bfb246f0e0a6e85446634d512ec95ea582c2cb9d2281b648444ca322b2238ad3",
     "source_register_part5.csv": "60ffe062ad8cede4451af755123f606859dbe22bd43617747ba0f36cdb32659c",
     "source_register_part6.csv": "8f6b3a4bd9279f00e4647e73f037881d762fd9486aca2aacd3e8fa54d6b6a794",
-    "specs/architect_specs/ASSESSMENT_INDEX.md": "7a9499585ce70011deb381a321e166eb0ff658cc52c2f478bc398a0bb81b9b2e",
+    "specs/architect_specs/ASSESSMENT_INDEX.md": "edd4e8427b829a8204fd34696fd5e72bf27a36f46eb9de6e951d4b611070aa77",
     "specs/architect_specs/ASSESSMENT_INDEX_archive.md": "38b96302da8a298beb7450e1f1affe386afdeee6d0acfa87d52d72241553abcb",
     "specs/architect_specs/CHECKLIST.md": "8ebca2940bf6c076498a0143da2cc9231b981c0ecbadc19f7c23b3484903a525",
     "specs/architect_specs/GATE-000-R3.md": "25ab449da981e6b431d8c9429e127d54d6e277fda1fe15d7381bf4e3722928d7",
