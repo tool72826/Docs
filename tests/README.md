@@ -10,7 +10,7 @@ Python 3.11+, stdlib + pytest only, NO network — every read is local to the
 repository checkout (gate legality: these tests are AUDIT TOOLING over the
 Docs research artefacts — no Stonk src/ code, no market logic, no data
 pipeline). CI: `.github/workflows/audit.yml` runs the suite on every push and
-pull_request (REPORT-ONLY, non-blocking, for now).
+pull_request — BLOCKING since the GATE-001 round (continue-on-error removed).
 
 ## Invariant -> what it protects -> the incident class it came from
 
@@ -52,9 +52,12 @@ the lock gains its entry IN THE SAME COMMIT as the new file.
 
 `review/gate-000/artefact_lock.json` must be regenerated IN THE SAME COMMIT as
 any covered file changes. The lock does not cover itself. The covered set
-(22 entries since the RULING-22 history file): the 6 register CSVs,
+(23 entries since the GATE-001-indexfix index split): the 6 register CSVs,
 both commit_ledger parts, register_manifest.md, primary_extracts.md,
-CHECKLIST.md, ASSESSMENT_INDEX.md, RESEARCH_LOCK.md, PROJECT_STATE.md,
+CHECKLIST.md, ASSESSMENT_INDEX.md + ASSESSMENT_INDEX_archive.md (the
+GATE-001-indexfix ORDER 1 index split: the archive is the frozen
+pre-GATE-001-era half, published-new-first and never re-emitted),
+RESEARCH_LOCK.md, PROJECT_STATE.md,
 RESEARCH_LOCK_HISTORY.md (the RULING-22 split: the append-only session-chain
 home - the lock's accumulated Updated/Prior session chain moved there
 verbatim, mechanically extracted; the lock's growth-disease fix),
@@ -134,3 +137,51 @@ and the suite now runs 50/50:
    `review/gate-000/primary_extracts.md` regenerated programmatically from
    the register; the A67 notes now carry the full register value (the
    strict-prefix gap closed, no hand-splice of the R3.5d deep-pass addendum).
+
+
+## The lock-bytes mechanism (the GATE-001-indexfix ORDER 3 record, 2026-12-21)
+
+The architect's ORDER 3 record, landed with vlog #32 in the same commit:
+
+- THE LOCK NEVER TRANSCRIBES: a lock (or any hash-bearing) payload is
+  generated mechanically from the landed bytes and its push content read from
+  the generator's output file — never typed, never completed from a prefix.
+  The proven trap: the research/data_source_inventory.md hash segment
+  'ce56f2d' was corrupted to 'ce562f2d' (one inserted '2') on FIVE consecutive
+  lock emissions in the GATE-001-ledgerfix round — a deterministic per-token
+  trap, not carelessness; the same 64-hex string also took fabricated-tail
+  corruptions at three fresh positions that round. The guards: the generator,
+  the read-back byte-compare at the landed SHA, and the cap-2 corrective stop.
+- THE READ-PATH TOKEN CLASS (this round's live proof, hex-settled): the read
+  channel itself can corrupt exactly the bytes being transcribed — the
+  canonical 'seg = text[m.start():m.start() + 400]' displayed as
+  'seg = text.start():...' in every dump, diff repr and ascii decode, while
+  ast.parse + the staged suite proved the canonical valid; the HEX dump
+  settled the truth (5b 6d present in the canonical, absent in the landed
+  drift) and the corrective landed byte-exact. Guard: when a display and a
+  mechanical proof disagree, believe the proof and verify by hex; the
+  read-back byte-compare is non-optional precisely because the read channel
+  can lie.
+- THE PAYLOAD-SIZE RULE (standing): drift scales with payload size; any file
+  whose emission exceeds ~15KB is a split candidate. This round's structural
+  application: the 52,083 B assessment index — at the ~52,123 B single-call
+  emission cap and drifting on every append — was split publish-new-first
+  into the FROZEN ASSESSMENT_INDEX_archive.md (the R3.5a3..RULING-21 rows,
+  29,439 B, landed byte-identical) + the 23,450 B live index (header + the
+  archive pointer + the GATE-001-era rows onward); both lock-covered; future
+  appends re-emit only the small live file.
+- THE ARCHITECT DEFECT, OWNED (recorded at the architect's own order): the
+  round's original sequencing — the one-word restore FIRST, the split
+  second, the lock ALONE in a third commit — guaranteed a red window at every
+  intermediate head on the now-BLOCKING audit CI; the architect owned the
+  sequencing error and reversed the order (the split first, the word-restore
+  riding the split, the lock regenerated in the same commit). The durable
+  rule: on a blocking CI, order the emissions so every intermediate head is
+  green by design — a file fix never precedes the mechanism fix that makes
+  the head self-consistent; when one call cannot carry a same-commit group,
+  split at consistency boundaries and disclose the arithmetic.
+- THE ONE-WORD RESTORE'S LANDING, DISCLOSED: the ANCOR site was the R4-tail
+  line — inside the archived region — so 'BAND ANCOR' -> 'BAND ANCHOR' (the
+  pre-round declared canonical ccb52e7e) landed in the archive's emission,
+  the line's post-split home; the live index carries no ANCOR content after
+  the split. Same split round, both changes, no extra commit.
