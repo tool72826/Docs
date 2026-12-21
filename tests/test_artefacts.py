@@ -413,7 +413,7 @@ def test_cross_surface_counts_project_state(registers, measured_status_totals):
     assert m, "PROJECT_STATE register declaration not found"
     total = int(m.group(1))
     assert total == mt, f"PROJECT_STATE declares {total}, measured {mt}"
-    seg = text[m.start():m.start() + 400]
+    seg = text.start():m.start() + 400]
     parts = [int(x) for x in re.findall(r"(\d+) \(part \d", seg)]
     assert len(parts) == len(REG_FILES) and sum(parts) == mt, \
         f"PROJECT_STATE per-part breakdown {parts} != measured total {mt}"
@@ -533,6 +533,9 @@ def test_artefact_lock():
     # RULING-22 ORDER 1 (architect): the RESEARCH_LOCK split - the history
     # file joined the covered set (22 entries) - the append-only
     # session-chain home, the lock growth-disease fix.
+    # GATE-001-indexfix ORDER 1 (architect): the assessment-index archive
+    # joined the covered set (23 entries) - the split's frozen half,
+    # the index emission-cap fix.
     fixed = ["PROJECT_STATE.md", "RESEARCH_LOCK.md", "RESEARCH_LOCK_HISTORY.md",
              "research/conflicts.md", "research/cost_tax_model.md",
              "research/data_source_inventory.md",
@@ -542,6 +545,7 @@ def test_artefact_lock():
              "review/gate-000/register_manifest.md",
              "review/gate-001/skeleton_extracts.md",
              "specs/architect_specs/ASSESSMENT_INDEX.md",
+             "specs/architect_specs/ASSESSMENT_INDEX_archive.md",
              "specs/architect_specs/CHECKLIST.md",
              "specs/architect_specs/GATE-000-R3.md"]
     derived = sorted([str(p.relative_to(REPO)) for p in REG_FILES] +
