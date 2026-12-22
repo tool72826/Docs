@@ -218,3 +218,46 @@ surface sync (RULING 21 durable rule) + these CHECKLIST ticks. Gate 000 NOT tick
 [x] Close - vlog #25 + the ledger refresh per the snapshot convention + PROJECT_STATE +
     the Stonk mirror + the RESEARCH_LOCK session-scoped surface sync (RULING 21 durable
     rule) + these CHECKLIST ticks. The merge of gate/001-skeleton awaits the architect.
+
+# RULING-23 checklist - added at the RULING-23 FIRST ACTION (the Gate 002 composition round: the RULING 19
+# TMS observation PERFORMED BY THE USER (the block's own words: PRIMARY EMPIRICAL EVIDENCE), the continuous-band
+# composition resolved TRAILING, the config + DIRECTION test, the bonus facts, the record; one push per ORDER
+# item; GATE-000-R3.md frozen; the round BUILT in the prior session under the LOCAL-CHAIN FORM (the GitHub push
+# channel down that session - the plugin disconnected, no push credentials; the verbatim block + the full
+# builder set persisted in the sandbox), the channel RESTORED this session - the FIRST ACTION landed green in
+# three pushes; ORDER 1 TRANSPORT-BLOCKED at the register-sync group (the same-commit group ~375KB vs the
+# ~52,123 B single-call emission cap - primary_extracts over the cap even alone; the arithmetic + the candidate
+# remedies in the round report; every structural transport remedy in this project's history is the ARCHITECT's
+# to rule - the RULING 13/16/22 class); the boxes below stay UNTICKED until each item actually lands - a tick
+# on unlanded work is the GATE-001-audit lesson).
+
+[ ] RULING-23 FIRST ACTION - assessments/RULING-23.md (architect block verbatim) + ONE
+    ASSESSMENT_INDEX.md line + this RULING-23 section + the same-commit artefact_lock
+    regeneration.
+[ ] ORDER 1 - the register row: A115 (source_type tms_live_observation; the verbatim
+    TMS error strings as exact_quote; the three LTP/range pairs, the timestamps, the
+    invariant fields; the tag reasoning disclosed; the three bonus facts) appended to
+    source_register_part6.csv + ALL six register preambles count-synced (198 -> 199,
+    part 6: 26 -> 27) + register_manifest.md regenerated + the count surfaces synced
+    (verified_facts incl. the status table, RESEARCH_LOCK register line, PROJECT_STATE
+    register section, data_source_inventory, the primary_extracts preamble note) + the
+    same-commit lock regen.
+[ ] ORDER 2 - RESEARCH_LOCK row 20: composition RESOLVED (trailing), citing A115;
+    row 2: the continuous layer's anchor corrected; the day-cap layer UNCHANGED; the
+    Updated line -> the RULING-23 round + the same-commit lock regen.
+[ ] ORDER 3 (Stonk) - configs/market_rules.yaml continuous layer: anchor ->
+    last_traded_price, anchor_mode -> trailing_per_trade, band_edge_tick_rounding ->
+    inward (low ceil, high floor) sourced to A115; composition_residual -> RESOLVED;
+    the day-cap layer UNTOUCHED; the stale UNRESOLVED test assertion updated in the
+    SAME commit (the green-intermediate-head rule).
+[ ] ORDER 4 (Stonk) - the DIRECTION/ANCHOR test asserting the continuous anchor is
+    LTP-trailing (the invariant that was wrong) added, proven RED on the pre-fix
+    config first, GREEN after.
+[ ] ORDER 5 - the three bonus facts recorded: inward tick rounding (the config +
+    the A115 row); five session tabs incl AFTER MARKET (the A115 row, extending the
+    A99 four-tab list); MKT exists alongside LMT (the A115 row, corroborating A99).
+[ ] ORDER 6 - vlog #33 + the ledger refresh per the snapshot convention +
+    PROJECT_STATE + the Stonk mirror + the RESEARCH_LOCK session-scoped surface sync
+    + the RESEARCH_LOCK_HISTORY round record. These boxes stay UNTICKED this
+    session: ORDER 1 transport-blocked (the register-sync group over the emission
+    cap); ORDERS 2-6 deferred to the architect's transport ruling.
