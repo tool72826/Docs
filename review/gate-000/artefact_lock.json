@@ -1,10 +1,10 @@
 {
   "_comment": "Path -> sha256 (content bytes) for the Docs research artefacts. Generated mechanically from the landed bytes at the commit named in generated_at_commit. Values are sha256 of the raw file bytes, NOT git blob ids. BINDING RULE (the architect's AUDIT-CI ORDER 1): regenerate this file IN THE SAME COMMIT as any covered file changes; tests/test_artefacts.py re-verifies every entry on every run.",
-  "generated_at_commit": "0bcc9386de519b4604c5ef7915572708ecd5965d1e31686d33ea9b2f5836ac35",
+  "generated_at_commit": "37f368bf9f60ee1bff8ed700d758ceac718323b206f4024c36e4a5202f7c9200",
   "files": {
     "PROJECT_STATE.md": "3ca356d2b765eb652cd87cdef23cb17e6738a855a7db3ee8d596a9478bebf9f3",
     "RESEARCH_LOCK.md": "e58f2fe7f680ff910e52512f03e78bed666f3857cdcc4b579dca2bc8fb72da58",
-    "research/conflicts.md": "09ba2ce0279e6816347428bd0b81680a9d122486ddea39e651c116a5ebcf2d58",
+    "research/conflicts.md": "09ba2ce0279e6816347428bd0b81680a9d122486ddea39e659c116a5ebcf2d58",
     "research/cost_tax_model.md": "687a3b93e8d1f0ea4291bc0d15a642999c4685f6ee618ea7eb0b73a2011e1b59",
     "research/data_source_inventory.md": "b5d6e4abc477bac72ce56f2d054063d409f44add19a5c8606045ef469c5d1359",
     "research/regulatory_timeline.md": "e5633a58dc1911c8b3ef02d64843c0736fdd6a9f3981f303e81b32b4e827407c",
@@ -20,7 +20,7 @@
     "source_register_part4.csv": "bfb246f0e0a6e85446634d512ec95ea582c2cb9d2281b648444ca322b2238ad3",
     "source_register_part5.csv": "60ffe062ad8cede4451af755123f606859dbe22bd43617747ba0f36cdb32659c",
     "source_register_part6.csv": "8f6b3a4bd9279f00e4647e73f037881d762fd9486aca2aacd3e8fa54d6b6a794",
-    "specs/architect_specs/ASSESSMENT_INDEX.md": "fa330d92aa6d98d2b2e279f6640b528ef261ec60b4b728b03d0b697f5a258445",
+    "specs/architect_specs/ASSESSMENT_INDEX.md": "51b4803c66c84ced323840df01245daadd39e59c8e4e21067398d8b2287b6c16",
     "specs/architect_specs/ASSESSMENT_INDEX_archive.md": "38b96302da8a298beb7450e1f1affe386afdeee6d0acfa87d52d72241553abcb",
     "specs/architect_specs/CHECKLIST.md": "f8eb8ab6033f0d2522af47cbecce65c2a9269d740eb4bc2b59913612fdfd17ce",
     "specs/architect_specs/GATE-000-R3.md": "25ab449da981e6b431d8c9429e127d54d6e277fda1fe15d7381bf4e3722928d7",
