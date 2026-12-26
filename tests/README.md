@@ -110,13 +110,13 @@ split candidate.
 Drift classes named this round (all read-back-caught, none surviving undetected):
 - the mid-word-cap normalisation trap: the 100-char cap cuts a recurring phrase
   at a different position in each row ('same-commit' as 'same-commi...',
-  'same-comm...', 'same-co...') and the emission normalises every cut toward
-  the full word — never the same cut twice;
+  'same-comm...', 'same-co...') and the emission normalises every cut toward the
+  full word — never the same cut twice;
 - the closing-quote-after-ellipsis drop: quoted CSV rows ending '"..."'
   losing the final '"' (test_ledger_format catches it as an unterminated
   field);
 - the deterministic per-token hash trap: the same 64-hex sha256 string
-  corrupted at fresh positions on three consecutive emissions of the lock.
+corrupted at fresh positions on three consecutive emissions of the lock.
 
 The read-back (the codeload tarball at the landed head + the byte-compare
 against the locally built canonical) remains NON-OPTIONAL; the cap-2 stop is
@@ -153,15 +153,25 @@ The architect's ORDER 3 record, landed with vlog #32 in the same commit:
   corruptions at three fresh positions that round. The guards: the generator,
   the read-back byte-compare at the landed SHA, and the cap-2 corrective stop.
 - THE READ-PATH TOKEN CLASS (this round's live proof, hex-settled): the read
-  channel itself can corrupt exactly the bytes being transcribed — the
-  canonical 'seg = text[m.start():m.start() + 400]' displayed as
-  'seg = text.start():...' in every dump, diff repr and ascii decode, while
-  ast.parse + the staged suite proved the canonical valid; the HEX dump
-  settled the truth (5b 6d present in the canonical, absent in the landed
-  drift) and the corrective landed byte-exact. Guard: when a display and a
-  mechanical proof disagree, believe the proof and verify by hex; the
-  read-back byte-compare is non-optional precisely because the read channel
-  can lie.
+  channel itself can corrupt exactly the bytes being transcribed — the canonical
+  'seg = text[m.start():m.start() + 400]' displayed as 'seg = text.start():...'
+  in every dump, diff repr and ascii decode, while ast.parse + the staged suite
+  proved the canonical valid; the HEX dump settled the truth (5b 6d present in
+  the canonical, absent in the landed drift) and the corrective landed
+  byte-exact. Guard: when a display and a mechanical proof disagree, believe the
+  proof and verify by hex; the read-back byte-compare is non-optional precisely
+  because the read channel can lie.
+- THE READ-PATH INSERTION CLASS (the RULING-27 round, recorded at the architect's
+  order 2026-12-26): the read channel lies in BOTH directions — after the deletion
+  class above, the architect's datum: the Read tool displayed the word 'The'
+  appearing where the canonical bytes have none (a fabricated token in a
+  verbatim-adjacent position — the third lie-class recorded beside the READ-PATH
+  deletion class above and the substitution class of the per-token traps; the
+  CREDIT paragraph of RULING-27, verbatim in
+  specs/architect_specs/assessments/RULING-27.md). Guard: unchanged — when a
+  display and a mechanical proof disagree, believe the proof and verify by hex;
+  the read-back byte-compare stays non-optional precisely because the read
+  channel can insert tokens as well as drop them.
 - THE PAYLOAD-SIZE RULE (standing): drift scales with payload size; any file
   whose emission exceeds ~15KB is a split candidate. This round's structural
   application: the 52,083 B assessment index — at the ~52,123 B single-call
@@ -177,8 +187,8 @@ The architect's ORDER 3 record, landed with vlog #32 in the same commit:
   sequencing error and reversed the order (the split first, the word-restore
   riding the split, the lock regenerated in the same commit). The durable
   rule: on a blocking CI, order the emissions so every intermediate head is
-  green by design — a file fix never precedes the mechanism fix that makes
-  the head self-consistent; when one call cannot carry a same-commit group,
+  green by design — a file fix never precedes the mechanism fix that makes the
+  head self-consistent; when one call cannot carry a same-commit group,
   split at consistency boundaries and disclose the arithmetic.
 - THE ONE-WORD RESTORE'S LANDING, DISCLOSED: the ANCOR site was the R4-tail
   line — inside the archived region — so 'BAND ANCOR' -> 'BAND ANCHOR' (the
