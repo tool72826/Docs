@@ -175,7 +175,7 @@ status: PRIMARY_CONFIRMED
 affects_module: execution+backtest
 confidence: high
 accessed_at_utc: 2026-12-11T15:03:15Z  accessed_at_npt: 2026-12-11T20:48:15+05:45
-exact_quote: १३. न्यूनतम मूल्य परिवर्तन : (१) धितोपत्र व्यवसायीले धितोपत्रको कारोबारको लागि विनियम १२ बमोजिम मूल्य परिवर्तन सीमा प्रविष्ट गर्दा न्यूनतम दश पैसा वा दश पैसाले भाग जाने मूल्यमा आदेश प्रविष्टी गर्नु पर्नेछ ।
+exact_quote: १३. न्यूनतम मूल्य परिवर्तन : (१) धितोपत्र व्यवसायीले धितोपत्रको कारोवारको लागि विनियम १२ बमोजिम मूल्य परिवर्तन सीमा प्रविष्ट गर्दा न्यूनतम दश पैसा वा दश पैसाले भाग जाने मूल्यमा आदेश प्रविष्टी गर्नु पर्नेछ ।
 notes: BUILD-CRITICAL per architect RULING 9: minimum tick 10 paisa (Rs 0.10) - every simulated limit price must be a multiple of Rs 0.10, an execution constraint for the order/fill logic (and for any optimizer output). Registered to the execution/backtest open items and RESEARCH_LOCK. OCR FLAG: psm 4 misreads the rule heading digits (the rule number १३. as १२. and the subrule marker (१) as ११) - the quote carries the psm 6 heading; the operative text after the subrule marker is identical across modes. R3.5c-tail2 (architect RULING 9 promotion). The R3.5c session read this rule and summarized it in the A67 notes; this row quotes it verbatim per RULING 9. The staged PDF/OCR did not survive the sandbox recycle, so the quote was extracted this session by RE-FETCHING THE A67-REGISTERED STANDALONE TEXT at its registered URL (HTTP 200, 137,537 bytes, PDF 1.5, 14 pages - byte-size identical to the A67 fetch record; no new source). OCR per the A67 method: tesseract 5 nep(tessdata_fast)+eng @300 DPI on PDF p.4, psm 6 + psm 4 - every quoted token identical across modes; the same OCR run reproduces the A67-registered rule-12(6) passage verbatim (pipeline validated against the registered ground truth). Rule-12 subrules (1)-(3) elided in the quote as at A67. The bylaw is the A58 instrument family (second-amendment standalone text; the April-2026 package is the fourth amendment to this bylaw).
 
 ## A75 — PRIMARY_CONFIRMED
@@ -198,7 +198,7 @@ source_type: official_pdf
 status: PRIMARY_CONFIRMED
 affects_module: calendar/disclosure
 confidence: high
-accessed_at_utc: 2026-12-13T11:17:00Z  accessed_at_npt: 2026-12-13T17:02:00+05:45
+accessed_at_utc: 2026-12-13T11:17:00Z  accessed_at_npt: 2026-12-13T13:02:00+05:45
 exact_quote: धारण गरेको शेयरको ५ प्रतिशत वा सोभन्दा बढी शेयर बिक्री गर्ने भएमा बिक्री गर्नुभन्दा कम्तीमा १५ दिन अगावै सम्बन्धित कम्पनीलाई जानकारी दिनुपर्ने र त्यस्तो सूचना नेप्सेमार्फत सार्वजनिक गर्ने व्यवस्था गरिएको छ। सूचनाको वैधता तीन महिनासम्म रहने व्यवस्था पनि गरिएको छ। यो व्यवस्था धितोपत्रसम्बन्धी ऐन, २०६३ को दफा ८४(१) अन्तर्गत जारी निर्देशनको आधारमा कार्यान्वयनमा आएको हो।
 notes: R4.1a. Fetch: curl --http1.1 + browser UA, HTTP 200, 681,499B, PDF 1.7, 14pp, created 2026-09-23; hyphenated URL 404s - live path /uploads/2026/09/23/. Text layer Kalimati-mangled -> quote OCR-derived (A59 rule): tesseract nep+eng @300DPI, psm 6 + psm 4, operative tokens identical. Fundamental shareholder: 1%+ if paid-up > Rs 25 crore, else 5%+. Staging holds PDF + transcripts (bulk-data ban).
 
