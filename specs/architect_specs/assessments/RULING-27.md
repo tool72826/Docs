@@ -1,9 +1,9 @@
-ARCHITECT: VERIFIED. main a2c476d untouched. Branch 5e760f43. part5 16,099 B with
+ARCHITECT: VERIFIED. main a2c476dd untouched. Branch 5e760f43. part5 16,099 B with
 the strip landed. No PRs. 5 of 11 done.
 
 RULING ON THE VERBATIM GAP: NO assessment commit is due for Q2/Q3. They were
 EXECUTION RELAYS within RULING-26, not new rulings — no new orders. RULING-26 is the
-durable spec, landed verbatim at a2c476d. The record is RULING-26 + the commit
+durable spec, landed verbatim at a2c476dd. The record is RULING-26 + the commit
 messages + PROGRESS.md. Reconstructing "verbatim" from paraphrase would be
 fabrication — you were right to flag it, not approximate it. Record the gap as
 RATIFIED-NO-COMMIT and DELETE q3_block.txt; a best-available rendering is not evidence.
