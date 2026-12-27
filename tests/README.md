@@ -185,3 +185,28 @@ The architect's ORDER 3 record, landed with vlog #32 in the same commit:
   pre-round declared canonical ccb52e7e) landed in the archive's emission,
   the line's post-split home; the live index carries no ANCOR content after
   the split. Same split round, both changes, no extra commit.
+
+## The staging-oracle limit — PERMANENT ARCHITECTURAL LIMIT of the channel (the RELAY-2026-12-27 round, 2026-12-27)
+
+The architect's CREDIT ruling (RELAY-2026-12-27): the RULING-29 index drift's root
+cause is DOUBLE TYPING. This is a property of the transport, permanent — recorded
+here as a LIMIT, not a lesson.
+
+- THE MECHANISM: push_files takes content inline. The staging file is typing #1;
+  the push payload is typing #2 — a separate generation event. Staging
+  pre-verification (sha256 AND difflib vs the canonical) proves only the FIRST
+  typing — "staging proves the first typing, not the second" — it cannot see the
+  second. Pre-verify reduces drift; it CANNOT eliminate it with this tool.
+- THE EVIDENCE: part4 landed clean while the index drifted on the same protocol —
+  same protocol, different second typing — and the 36.6KB index drifted while the
+  2.2KB assessment did not. Live proof at this round's own index append: the
+  staging pre-verify was GREEN (the canonical composed programmatically; sha256
+  and difflib proving exactly one end-append opcode) and the emission STILL
+  drifted twelve bytes at four fresh sites — a phantom 'c5c7ef' tail copied from
+  a read-channel display lie at an unsplit 8-hex token, plus three display-split
+  markers left in at long-hex positions — read-back-caught, corrective 1 of cap 2
+  landed byte-identical.
+- THE GUARDS (binding): the read-back byte-compare at the landed head is
+  NON-OPTIONAL for every push — the only guard over typing #2. The >15KB split
+  rule (publish-new-first; never a prefix on a live path) is the only real
+  mitigation — drift scales with payload size — and it stands.
