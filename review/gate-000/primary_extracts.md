@@ -198,7 +198,7 @@ source_type: official_pdf
 status: PRIMARY_CONFIRMED
 affects_module: calendar/disclosure
 confidence: high
-accessed_at_utc: 2026-12-13T11:17:00Z  accessed_at_npt: 2026-12-13T13:02:00+05:45
+accessed_at_utc: 2026-12-13T11:17:00Z  accessed_at_npt: 2026-12-13T17:02:00+05:45
 exact_quote: धारण गरेको शेयरको ५ प्रतिशत वा सोभन्दा बढी शेयर बिक्री गर्ने भएमा बिक्री गर्नुभन्दा कम्तीमा १५ दिन अगावै सम्बन्धित कम्पनीलाई जानकारी दिनुपर्ने र त्यस्तो सूचना नेप्सेमार्फत सार्वजनिक गर्ने व्यवस्था गरिएको छ। सूचनाको वैधता तीन महिनासम्म रहने व्यवस्था पनि गरिएको छ। यो व्यवस्था धितोपत्रसम्बन्धी ऐन, २०६३ को दफा ८४(१) अन्तर्गत जारी निर्देशनको आधारमा कार्यान्वयनमा आएको हो।
 notes: R4.1a. Fetch: curl --http1.1 + browser UA, HTTP 200, 681,499B, PDF 1.7, 14pp, created 2026-09-23; hyphenated URL 404s - live path /uploads/2026/09/23/. Text layer Kalimati-mangled -> quote OCR-derived (A59 rule): tesseract nep+eng @300DPI, psm 6 + psm 4, operative tokens identical. Fundamental shareholder: 1%+ if paid-up > Rs 25 crore, else 5%+. Staging holds PDF + transcripts (bulk-data ban).
 
