@@ -17,17 +17,19 @@ pull_request — BLOCKING since the GATE-001 round (continue-on-error removed).
 | Test | Protects | Origin incident class |
 | --- | --- | --- |
 | `test_register_strict_parse` (x6 files) | `#`-preamble skipped, exactly one 11-column header, every data row exactly 11 fields, zero malformed | The R3.5e truncation incident (the 49-row part-2 payload truncated at the ~52KB emission cap — the 29-physical-vs-48-declared gap); the dropped/unterminated-quote rows class (rows silently parsing as >5 fields) |
-| `test_register_preamble_count_and_series` | line-1 declared count == measured; measured IDs == the declared ID ranges in order; the cross-file total declaration == measured | The stale-preamble class ("136 rows" wording, R3.4c1); the RULING 13 four-file split count-sync |
+| `test_register_preamble_own_count_series_pointer` (x6 files) | line-1 declared count == measured; measured IDs == the declared ID ranges in order; the manifest pointer present; NO global total or six-file arithmetic anywhere in the preamble (RULING 24) | The stale-preamble class ("136 rows" wording, R3.4c1); the RULING-24 transport-wall cure (the cross-file restatement that made every row addition a 364KB atomic group) |
 | `test_register_required_fields` | no empty required field (all columns except `notes`); `source_url` non-empty | Dropped/blank fields in re-emissions |
 | `test_register_status_taxonomy` | every `status` in the 9-value taxonomy — DERIVED from the verified_facts taxonomy line, never hardcoded | Invented/renamed statuses |
 | `test_register_npt_invariant` | `instant(accessed_at_npt) == instant(accessed_at_utc)` for EVERY row | The R3.4b3 NPT repair (76 generator-origin rows carried wrong Nepal-time values) |
 | `test_register_primary_confirmed_shape` | PRIMARY_CONFIRMED rows: `official*` source_type + a non-N/A exact_quote | The tagging rule (PRIMARY_CONFIRMED reserved for fetched official text) |
 | `test_cross_file_unique_ids` | zero cross-file duplicate source_ids | The register splits (every row in exactly one file at every instant) |
 | `test_manifest_agreement` / `_totals` | manifest per-file counts, ordered ID lists, per-file + overall status totals, bytes and sha256 == recomputed from the actual CSVs | RULING 12 (the manifest settled the 29-vs-48 question with bytes); the register-touch-without-regen class; the dropped-ID-token manifest corrective (the missing `A85,` at dffbdab4) |
-| `test_extracts_set_and_quotes` | extract section set == the PRIMARY_CONFIRMED regulatory row set; each quote/status byte-identical to its register row | The va/ba Devanagari drift (कारोवार vs कारोबार — the A73/A74 correctives); the R3.5b sync rule |
+| `test_extracts_set_and_quotes` | extract section set == the PRIMARY_CONFIRMED regulatory row set, DERIVED from the register's own ID series (A/B regulatory, D/L data-source — never from a prose restatement); each quote/status byte-identical to its register row | The va/ba Devanagari drift (कारोवार vs कारोबार — the A73/A74 correctives); the R3.5b sync rule; the RULING-28 authorship (the retired verified_facts enumeration line) |
 | `test_extracts_field_identity` | every machine-copied extract field byte-identical to its register row (extension beyond the mandated set+quote check) | The AUDIT-CI disclosed finding (the A67 notes predate the register's R3.5d deep-pass addendum, a strict-prefix relationship) - resolved at the GREEN-SUITE round by the full programmatic regeneration at fe6d2e7b |
-| `test_cross_surface_counts_verified_facts` / `_research_lock` / `_project_state` / `_data_source_inventory` | every current register-count declaration on each surface == measured (declaration, breakdown, PRIMARY_CONFIRMED, the verified_facts status table) | The stale-surface class; the AUDIT-CI disclosed finding (data_source_inventory still declaring the R3.5e four-file split 160 = 60+29+20+51 against the measured 198) - resolved at the GREEN-SUITE round by the six-file count sync at 99ad2015 |
-| `test_extracts_preamble_declaration` | the extracts R4 preamble note (total, per-part list, PC split) == measured | The R4 ORDER 6 count-sync pass |
+| `test_prose_surface_manifest_pointer` (x5 surfaces) | each prose surface carries the manifest pointer (RULING 24 (3)) | The RULING-24 transport wall: the prose surfaces once restated the totals the manifest now owns |
+| `test_no_global_register_arithmetic` (x5 surfaces) | the six-file count arithmetic (any spacing), any 'total N = ...' declaration, 'register landed as N', the '<measured total> unique IDs' form — forbidden EVERYWHERE on the five prose surfaces | The RULING-24 class: one restated global total made every row addition a 364KB atomic re-emission group |
+| `test_current_declaration_no_total` (x5 surfaces) | each surface's OPERATIVE declaration region (the Register line / the Last-updated + status-counts lines / the Register section / the extracts operative header) carries the pointer and states no register total in ANY form, the bare forms included | The stale-surface class; the RULING-28/31 user-edit surfaces (the retired narratives, status table and enumerations) |
+| `test_extracts_sole_authority` | the monolith the sole primary-extracts authority — the RULING-31 authority note present in the operative header; no primary_extracts_s*.md siblings (the abandoned s1-s4 split must not recur; the covered-set sync) | The RULING-30/31 abandoned split: four near-identical files with no declared authority cost the USER a confused edit |
 | `test_checklist_project_state_consistency` | every PROJECT_STATE checklist/section completion claim has its CHECKLIST section fully ticked | The lock-runs-behind-the-checklist class (RULING 18/21 lineage) |
 | `test_ledger_format` | every ledger row exactly 5 fields; labels unique across both parts; every SHA 12-hex | The RULING 11 sanitise class (CSV-escape collapses), the 100-char summary cap, the dropped-duplicate-line class (s10/s11), SHA digit swaps |
 | `test_artefact_lock` / `_manifest_agreement` | the lock key set == the derived covered set (globbed registers + ledgers + the fixed surfaces); every entry == the recomputed sha256 of the landed bytes; the lock's register values == the manifest's sha256 lines | **This round's own live incident**: the lock's first landing carried 8 fabricated SHA tails beyond the 16-char generation-log prefixes (corrective 1 at 43215dd4) — the exact corruption class the lock automates; also catches any covered file changing without lock regeneration in the same commit (the partial-push class) |
@@ -153,8 +155,8 @@ The architect's ORDER 3 record, landed with vlog #32 in the same commit:
   corruptions at three fresh positions that round. The guards: the generator,
   the read-back byte-compare at the landed SHA, and the cap-2 corrective stop.
 - THE READ-PATH TOKEN CLASS (this round's live proof, hex-settled): the read
-  channel itself can corrupt exactly the bytes being transcribed — the canonical
-  'seg = text[m.start():m.start() + 400]' displayed as 'seg = text.start():...'
+  channel itself can corrupt exactly the bytes being transcribed — the
+  canonical 'seg = text[m.start():m.start() + 400]' displayed as 'seg = text.start():...'
   in every dump, diff repr and ascii decode, while ast.parse + the staged suite
   proved the canonical valid; the HEX dump settled the truth (5b 6d present in
   the canonical, absent in the landed drift) and the corrective landed
@@ -195,3 +197,69 @@ The architect's ORDER 3 record, landed with vlog #32 in the same commit:
   pre-round declared canonical ccb52e7e) landed in the archive's emission,
   the line's post-split home; the live index carries no ANCOR content after
   the split. Same split round, both changes, no extra commit.
+
+## The staging-oracle limit — PERMANENT ARCHITECTURAL LIMIT of the channel (the RELAY-2026-12-27 round, 2026-12-27)
+
+The architect's CREDIT ruling (RELAY-2026-12-27): the RULING-29 index drift's root
+cause is DOUBLE TYPING. This is a property of the transport, permanent — recorded
+here as a LIMIT, not a lesson.
+
+- THE MECHANISM: push_files takes content inline. The staging file is typing #1;
+  the push payload is typing #2 — a separate generation event. Staging
+  pre-verification (sha256 AND difflib vs the canonical) proves only the FIRST
+  typing — "staging proves the first typing, not the second" — it cannot see
+  the second. Pre-verify reduces drift; it CANNOT eliminate it with this tool.
+- THE EVIDENCE: part4 landed clean while the index drifted on the same protocol —
+  same protocol, different second typing — and the 36.6KB index drifted while
+  the 2.2KB assessment did not. Live proof at this round's own index append: the
+  staging pre-verify was GREEN (the canonical composed programmatically; sha256
+  and difflib proving exactly one end-append opcode) and the emission STILL
+  drifted twelve bytes at four fresh sites — a phantom 'c5c7ef' tail copied from
+  a read-channel display lie at an unsplit 8-hex token, plus three display-split
+  markers left in at long-hex positions — read-back-caught, corrective 1 of cap 2
+  landed byte-identical.
+- THE GUARDS (binding): the read-back byte-compare at the landed head is
+  NON-OPTIONAL for every push — the only guard over typing #2. The >15KB split
+  rule (publish-new-first; never a prefix on a live path) is the only real
+  mitigation — drift scales with payload size — and it stands.
+
+## The crore-token runaway - a named deterministic generation trap (RULING-31/32, 2026-12-29)
+
+The architect's item-4 record for the abandoned-split recovery round.
+
+- THE NAMED TRAP (deterministic generation, self-reinforcing): the RULING-30 split ordered four section files machine-copied from the 50,945 B primary_extracts.md monolith. The push-4 file landed 65,640 B against its 12,799 B canonical - runaway repetition of a single high-frequency token (the 'crore' of the commission-schedule quotes): a DETERMINISTIC GENERATION TRAP, not carelessness - the same payload through the same channel reproduces the runaway. The mechanism is SELF-REINFORCING: once repetition enters a landed payload, every corrective re-types the file and risks a fresh drift site - the RULING-30 finding that THE LOOP CANNOT CONVERGE (a one-byte fix on a 51KB mixed-script file re-introduces a fresh byte elsewhere, expected drift ~1 per emission) - and the runaway escaped its own file when the USER, facing four near-identical files with no declared authority, pasted the 54,577 B s4 into the monolith mid-edit. The loop ends only when the payload is no longer re-typed: programmatic extraction only, or the emission abandoned - the RULING-31/32 round chose abandonment (the split deleted, the monolith the sole authority).
+- THE NAMING LESSON: a split that produces near-identical files WITHOUT a declared authority is itself a defect, independent of any drift. Four near-identical copies made the authority undecidable at the point of editing, and it cost the USER a confused edit. Durable rules: one artefact, one authority, declared in the artefact's own preamble (the RULING-31 authority note this round's edit-pair table inserts into primary_extracts.md); a split must give every new file an unambiguous, declared role BEFORE content lands; and a split that cannot state what each file uniquely is must not land.
+
+## The RULING-24 suite — the manifest-as-sole-authority guard (2026-12-29)
+
+AUTHORSHIP (architect RULING 28): the rebuilt suite is AUTHORED from the
+RULING-24 invariant, not transcribed from the pre-refactor suite. The
+invariant: each register preamble declares ONLY its own row count and ID
+range; review/gate-000/register_manifest.md is the SOLE authority for
+register totals; the five prose surfaces (verified_facts / RESEARCH_LOCK /
+PROJECT_STATE / data_source_inventory / the primary_extracts preamble)
+POINT to the manifest, never restate a register total.
+
+- THE STRICT GUARD runs at two scopes. WHOLE-FILE (anywhere on the five
+  surfaces): the six-file count arithmetic in any spacing, any
+  'total N = ...' declaration, 'register landed as N', and the
+  '<measured total> unique IDs' form. REGION-SCOPED (each surface's
+  OPERATIVE declaration region): the bare-total forms ('<N> data rows',
+  '<N> rows', 'total N').
+- THE SCOPING DISCLOSURE: review/gate-000/primary_extracts.md carries DATED
+  HISTORICAL preamble notes (R3.5e 2026-12-12, R4 2026-12-13, GREEN-SUITE
+  2026-12-17) whose narrative leads still mention past register totals
+  (160, 198). They are landed append-only evidence OUTSIDE the operative
+  header (which ends before 'Register state at generation:'), pinned as
+  history by the guard's scoping — never trimmed by a test.
+- THE EXTRACTS-SET DERIVATION: the regulatory / data-source partition of
+  PRIMARY_CONFIRMED rows is derived from the register's own ID series
+  (A/B regulatory, D/L data-source). The retired verified_facts
+  enumeration line ('Of the 18 PRIMARY_CONFIRMED rows, 15 are regulatory
+  ...') was itself a restatement of this partition.
+- THE COVERED-SET SYNC (RULING-31/32): no s1-s4 entries anywhere — the
+  deleted split files are pinned gone by test_extracts_sole_authority's
+  sibling glob; the lock's covered set stays the 23 files below.
+- The suite's TRUE count is reported from each run and reflows with the
+  artefacts (nothing hardcoded); at the RULING-33 round it stands at 62
+  collected tests.

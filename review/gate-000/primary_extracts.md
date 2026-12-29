@@ -7,10 +7,9 @@ verbatim verification. Built PROGRAMMATICALLY from source_register_part2.csv
 (no re-typing; every field a machine copy). Sync rule: regenerate at every future
 register touch that changes a PRIMARY_CONFIRMED row.
 
-Register state at generation: R3.5c-tail2 register state (159 data rows = 60 + 48 + 51, the three-file split:
-source_register.csv part 1 [A01-A37 + B01-B23], source_register_part2.csv part 2 [A38-A75 + B24-B33 — A72-A75
-added per architect RULING 9], source_register_part3.csv part 3 [D01-D17 + L01-L34]; PRIMARY_CONFIRMED 17 = 14
-regulatory [this file: A59-A64, A67, A68, A69, A72, A73, A74, A75, B25] + 3 data-source [D05, D06, D17]).
+RULING-31 authority note: THIS FILE IS THE SOLE PRIMARY-EXTRACTS AUTHORITY - one monolith, no section files. Never re-create a split; register touches regenerate THIS file programmatically per the sync rule above. Per-file register counts and totals live in review/gate-000/register_manifest.md (the sole authority, architect RULING 24).
+
+Register state at generation: R3.5c-tail2 register state ; per-file row counts, ID ranges, and register totals live in review/gate-000/register_manifest.md (the sole authority, architect RULING 24).
 Regenerated 2026-12-11, R3.5c-tail2 session: A72 (bylaw rule 12(4): after 15 CONSECUTIVE no-trade days NEPSE may
 open the price-change limit for the first trade — the band-exemption case the fill logic must handle), A73 (bylaw
 rule 12(5): NEPSE itself specifies the price limit for the FIRST TRADE AFTER LISTING), A74 (bylaw rule 13(1):
@@ -24,11 +23,7 @@ the register row; the A62/A63 notes fields retain the architect RULING 4 actor/s
 re-tag (SOURCE_CONFIRMED) and the 7 R3.5c deviation fixes (B30, L12, L25-L29) triggered no sync).
 
 R3.5e preamble note (2026-12-12, the four-file-split remedy session — the count-sync for this file's register-state
-declaration; NOT a regeneration): the register now stands at 160 data rows across the FOUR-file split
-(source_register.csv part 1 [A01-A37 + B01-B23, 60 rows], source_register_part2.csv part 2 [A38-A66, 29 rows],
-source_register_part3.csv part 3 [D01-D17 + L01-L34, 51 rows] and source_register_part4.csv part 4 [A67-A76 +
-B24-B33, 20 rows — created at R3.5e per architect RULING 13, the Blocker #7 remedy: part 4 published COMPLETE
-FIRST, part 2 trimmed to A38-A66 SECOND]); PRIMARY_CONFIRMED 17 unchanged = 14 regulatory (this file) + 3
+declaration; NOT a regeneration): the register now stands at 160 data rows across the FOUR-file split; per-file row counts, ID ranges, and register totals live in review/gate-000/register_manifest.md (the sole authority, architect RULING 24); PRIMARY_CONFIRMED 17 unchanged = 14 regulatory (this file) + 3
 data-source. SYNC-RULE EVALUATION at R3.5e: NOT TRIGGERED — the new row A76 is SOURCE_CONFIRMED, and the
 A59/A60/A61/A65 Devanagari restorations of the R3.5e re-emissions returned those rows to the canonical bytes these
 extracts already carry (machine-verified this session: every one of the 14 sections' exact_quote + status fields
@@ -37,9 +32,9 @@ sections are NOT regenerated. The sections' provenance citations ('machine-copie
 describe the register state at their generation time; the extracted rows A67-A69, A72-A75 and B25 NOW LIVE IN
 source_register_part4.csv (the RULING 13 relocation, no content change).
 
-R4 preamble note (2026-12-13, the R4 registration round - SYNC RULE TRIGGERED: a new PRIMARY_CONFIRMED row): the register now stands at 198 data rows across the SIX-file split (part 1 = source_register.csv, 60 rows; part 2 = source_register_part2.csv, 29 rows [A38-A66]; part 3 = source_register_part3.csv, 51 rows [D01-D17 + L01-L34]; part 4 = source_register_part4.csv, 20 rows [A67-A76 + B24-B33]; part 5 = source_register_part5.csv, 12 rows [A77-A88, NEW at R4 per architect RULING 16]; part 6 = source_register_part6.csv, 26 rows [A89-A114, NEW at R4 per architect RULING 16]). PRIMARY_CONFIRMED 18 = 15 regulatory (this file: the prior 14 + the NEW A77 - the R4.1a SEBON concept paper on the advance-notice-before-share-sale arrangement, fetched and OCR-quoted per the A59 evidence rule, machine-copied below) + 3 data-source. The A77 section is machine-copied field-by-field from source_register_part5.csv at its byte-verified 27bc4a7f landing; the prior 14 sections are unchanged this round. The A03 basis correction and the A28 annotation (R4.7) touch no PRIMARY_CONFIRMED row - no other sync.
+R4 preamble note (2026-12-13, the R4 registration round - SYNC RULE TRIGGERED: a new PRIMARY_CONFIRMED row): the register now stands at 198 data rows across the SIX-file split ; per-file row counts, ID ranges, and register totals live in review/gate-000/register_manifest.md (the sole authority, architect RULING 24). PRIMARY_CONFIRMED 18 = 15 regulatory (this file: the prior 14 + the NEW A77 - the R4.1a SEBON concept paper on the advance-notice-before-share-sale arrangement, fetched and OCR-quoted per the A59 evidence rule, machine-copied below) + 3 data-source. The A77 section is machine-copied field-by-field from source_register_part5.csv at its byte-verified 27bc4a7f landing; the prior 14 sections are unchanged this round. The A03 basis correction and the A28 annotation (R4.7) touch no PRIMARY_CONFIRMED row - no other sync.
 
-GREEN-SUITE preamble note (2026-12-17, the audit-tooling CI green round - SYNC RULE TRIGGERED by the disclosed finding): the register stands at 198 data rows across the SIX-file split (part 1 = source_register.csv, 60 rows; part 2 = source_register_part2.csv, 29 rows [A38-A66]; part 3 = source_register_part3.csv, 51 rows [D01-D17 + L01-L34]; part 4 = source_register_part4.csv, 20 rows [A67-A76 + B24-B33]; part 5 = source_register_part5.csv, 12 rows [A77-A88]; part 6 = source_register_part6.csv, 26 rows [A89-A114]); PRIMARY_CONFIRMED 18 = 15 regulatory (this file) + 3 data-source [D05, D06, D17]. The A67 section's notes had become a strict PREFIX of the register row's notes - the R3.5d deep-pass addendum never synced here (the R3.5b sync rule not triggered at R3.5d; caught by the AUDIT-CI suite's test_extracts_field_identity as disclosed finding 2). Per the architect's GREEN-SUITE ORDER 2 the whole file is REGENERATED programmatically from the register, no hand-splice of the addendum: all 15 sections machine-copied field-by-field from the current register bytes - A67.notes now the full register value; every other section byte-identical to its landed bytes (machine-verified before the push).
+GREEN-SUITE preamble note (2026-12-17, the audit-tooling CI green round - SYNC RULE TRIGGERED by the disclosed finding): the register stands at 198 data rows across the SIX-file split ; per-file row counts, ID ranges, and register totals live in review/gate-000/register_manifest.md (the sole authority, architect RULING 24); PRIMARY_CONFIRMED 18 = 15 regulatory (this file) + 3 data-source [D05, D06, D17]. The A67 section's notes had become a strict PREFIX of the register row's notes - the R3.5d deep-pass addendum never synced here (the R3.5b sync rule not triggered at R3.5d; caught by the AUDIT-CI suite's test_extracts_field_identity as disclosed finding 2). Per the architect's GREEN-SUITE ORDER 2 the whole file is REGENERATED programmatically from the register, no hand-splice of the addendum: all 15 sections machine-copied field-by-field from the current register bytes - A67.notes now the full register value; every other section byte-identical to its landed bytes (machine-verified before the push).
 
 ## A59 — PRIMARY_CONFIRMED
 

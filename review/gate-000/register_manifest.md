@@ -1,16 +1,13 @@
 # Gate 000 - source-register manifest (mechanical completeness surface)
 
-Generated: 2026-12-14T06:32:00Z by scripts/r4/gen_manifest.py (R4 ORDER 6) from the
-register CSVs at Docs main 2c10dd1bf210affc7deac7bce99b7208dd564f36248b39a8af7c3ea03b836153.
-Per architect RULING 12 (relayed 2026-12-12): generated MECHANICALLY from the
-CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the
-completeness verification surface both sides can read. Strict parse: skip the
+Generated: 2026-12-22T13:00:00Z by the RULING-24/25 PATH A canonical build from the
+stripped register CSVs at Docs main cb11ce2ad7b18e501ae4ffc6f8f488d5568806560435019c4514136843046b19. Per architect RULING 12 (relayed 2026-12-12) and RULING 24 (relayed 2026-12-22): generated MECHANICALLY from the CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the SOLE AUTHORITY for register totals. Strict parse: skip the
 #-preamble lines, one 11-column header, every data row exactly 11 fields.
 
 ## Per-file measurement
 
 ### source_register.csv (60 data rows measured; preamble declares 60; A01-A37, B01-B23) - MATCH
-- bytes: 42440; sha256: 15e2fcef1b66ca8374a22db03878f234fa4b1d14c0d4d37d4636debc6e29ab6e
+- bytes: 42139; sha256: f8be3c2ae7453b2ab24c850d43d98837a04c2c38d08da380aa3dfe09805b4a66
 - preamble lines: 5; header 11-column: OK; malformed rows: 0
 - measured rows: 60 (A01-A37, B01-B23)
 - ordered source_id list (60):
@@ -21,7 +18,7 @@ completeness verification surface both sides can read. Strict parse: skip the
 - statuses: SECONDARY_VERIFIED 28, SECONDARY 21, CONFLICTED 5, PRIMARY_PENDING 3, UNKNOWN 2, SOURCE_CONFIRMED 1
 
 ### source_register_part2.csv (29 data rows measured; preamble declares 29; A38-A66) - MATCH
-- bytes: 51827; sha256: e0d3fa9ee2dc0575e5ccae732769295a6ec048d45faa8a49f6e07bd01787967a
+- bytes: 51659; sha256: c8d4947331c3fc2d1a7e277df9def4446eab946d8e71de94fd3bcbd13be00c6a
 - preamble lines: 5; header 11-column: OK; malformed rows: 0
 - measured rows: 29 (A38-A66)
 - ordered source_id list (29):
@@ -30,7 +27,7 @@ completeness verification surface both sides can read. Strict parse: skip the
 - statuses: SECONDARY 16, PRIMARY_CONFIRMED 6, SECONDARY_VERIFIED 4, PRIMARY_PENDING 2, SOURCE_CONFIRMED 1
 
 ### source_register_part3.csv (51 data rows measured; preamble declares 51; D01-D17, L01-L34) - MATCH
-- bytes: 40530; sha256: eaf227edf15440252484526465266f066a931f9174b91463fc81e7ec1f85c8bd
+- bytes: 40356; sha256: da84ad6c139fd493e815675019626ac30a356170cef0428c471d1fb58c4adc85
 - preamble lines: 4; header 11-column: OK; malformed rows: 0
 - measured rows: 51 (D01-D17, L01-L34)
 - ordered source_id list (51):
@@ -40,7 +37,7 @@ completeness verification surface both sides can read. Strict parse: skip the
 - statuses: SOURCE_CONFIRMED 25, SECONDARY 21, PRIMARY_CONFIRMED 3, LOCATED 1, SECONDARY_VERIFIED 1
 
 ### source_register_part4.csv (20 data rows measured; preamble declares 20; A67-A76, B24-B33) - MATCH
-- bytes: 40942; sha256: bfb246f0e0a6e85446634d512ec95ea582c2cb9d2281b648444ca322b2238ad3
+- bytes: 40784; sha256: 8ac9749d7a5519bbf2d5aa8880273498d3f61ea13d5a097728b3a07cebe9549c
 - preamble lines: 4; header 11-column: OK; malformed rows: 0
 - measured rows: 20 (A67-A76, B24-B33)
 - ordered source_id list (20):
@@ -49,7 +46,7 @@ completeness verification surface both sides can read. Strict parse: skip the
 - statuses: PRIMARY_CONFIRMED 8, SECONDARY 8, SECONDARY_VERIFIED 3, SOURCE_CONFIRMED 1
 
 ### source_register_part5.csv (12 data rows measured; preamble declares 12; A77-A88) - MATCH
-- bytes: 16274; sha256: 60ffe062ad8cede4451af755123f606859dbe22bd43617747ba0f36cdb32659c
+- bytes: 16099; sha256: b8542d7cba7108158c659a5a0956cd02844469001127a8ccf5289889d9911d92
 - preamble lines: 5; header 11-column: OK; malformed rows: 0
 - measured rows: 12 (A77-A88)
 - ordered source_id list (12):
@@ -57,12 +54,12 @@ completeness verification surface both sides can read. Strict parse: skip the
 - statuses: SECONDARY_VERIFIED 7, SECONDARY 3, PRIMARY_CONFIRMED 1, SOURCE_CONFIRMED 1
 
 ### source_register_part6.csv (26 data rows measured; preamble declares 26; A89-A114) - MATCH
-- bytes: 23372; sha256: 8f6b3a4bd9279f00e4647e73f037881d762fd9486aca2aacd3e8fa54d6b6a794
+- bytes: 23454; sha256: b8dbce96720e515406bea4521bb2a1bc6bd3b81d170a33a2824dfcdcd5ec8413
 - preamble lines: 4; header 11-column: OK; malformed rows: 0
 - measured rows: 26 (A89-A114)
 - ordered source_id list (26):
-  A89,A90,A91,A92,A93,A94,A95,A96,A97,A98,A99,A100,A101,A102,A103,A104,A105,
-  A106,A107,A108,A109,A110,A111,A112,A113,A114
+  A89,A90,A91,A92,A93,A94,A95,A96,A97,A98,A99,A100,A101,A102,A103,A104,A105,A106,A107,
+  A108,A109,A110,A111,A112,A113,A114
 - statuses: SECONDARY 19, SECONDARY_VERIFIED 4, CONFLICTED 3
 
 ## Cross-file checks and totals
