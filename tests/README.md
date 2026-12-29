@@ -99,7 +99,7 @@ The architect's ORDER 3 record. Drift SCALES WITH PAYLOAD SIZE: the GATE-001-clo
 round saw seven drift events with three different drift sets on the ONE ledger
 payload, and the GATE-001-ledgerfix round reproduced the pattern on live data —
 the 51.9KB index payload drifted at fresh sites on ALL THREE emissions under its
-cap (two relay dates, a 202/2026 year-prefix, a slash-drop, a letter-drop, a
+cap (two relay dates, a 2026/2026 year-prefix, a slash-drop, a letter-drop, a
 fabricated hash tail, a repeated per-token insertion); the 36.9KB ledger restore
 payload drifted at fresh sites on ALL THREE emissions under its fresh cap
 (eight closing quotes, a mid-word cap cut, a trailing ellipsis, crossed cap
@@ -263,3 +263,29 @@ POINT to the manifest, never restate a register total.
 - The suite's TRUE count is reported from each run and reflows with the
   artefacts (nothing hardcoded); at the RULING-33 round it stands at 62
   collected tests.
+
+## The web editor strips the trailing newline - a named transport trap (RULING-35/36, 2026-12-29)
+
+The architect's item-2 record for the close round, ordered beside the
+double-typing limit and the crore-token runaway.
+
+- THE NAMED TRAP (UI transport, deterministic, not a typing event): GitHub's web
+  conflict editor strips the trailing newline on paste+commit. The USER merged
+  PR #1 through the web editor with the branch-side resolutions pasted exactly
+  as instructed (Ctrl+A/Ctrl+V) - and main landed RED: three files each missing
+  exactly one byte, the trailing newline (index 46,053 -> 46,052 B; lock 2,946
+  -> 2,945 B; tests/README.md 21,858 -> 21,857 B), the CI FAILURE at 6797aa98
+  the consequence. Nothing the implementer staged was wrong and no branch-side
+  read-back could catch it - the defect sat in the resolution mechanism itself.
+  A UI paste is not a byte-exact operation. The architect's own gap, recorded at
+  his order: a UI paste ordered without verifying the editor preserves bytes.
+- THE ONE-BYTE PROOF (the RULING-35 restore): for each of the three files the
+  landed main bytes + the one newline byte == the approved canonical sha256
+  (a3a803b5 / 3a0c161a / 08232003) - one byte per file, nothing else differed,
+  nothing retyped; the single assertion that closed the round: main's tree SHA
+  == d981f306 (the approved tree) at 1e39a2a7.
+- THE RESOLUTION (standing): the API (the push_files channel / git push) for
+  byte-exact work - a UI paste NEVER for a canonical payload; the web UI only
+  for human ASCII edits where a trailing newline can be re-checked before
+  committing. Verify the transport mechanism, not just the bytes it carried -
+  a merge instruction is a transport instruction.
