@@ -1,4 +1,19 @@
-"""Docs research-artefact invariants — the AUDIT-CI pytest suite (architect ORDER 2).
+"""Docs research-artefact invariants — the RULING-24 suite.
+
+AUTHORSHIP (architect RULING 28, binding): this suite is AUTHORED from the
+RULING-24 invariant, NOT transcribed from the pre-refactor suite. The invariant
+(verbatim in specs/architect_specs/assessments/RULING-24.md):
+1. Each register preamble declares ONLY its own row count and ID range. NO
+   global total, NO six-file arithmetic.
+2. review/gate-000/register_manifest.md is the SOLE authority for register
+   totals.
+3. The prose surfaces (verified_facts / RESEARCH_LOCK / PROJECT_STATE /
+   data_source_inventory / the primary_extracts preamble) POINT to the
+   manifest, never restate a register total.
+4. Tests: (a) each register's own preamble count == its measured rows;
+   (b) manifest totals == measured across all files; (c) a guard that NO
+   prose surface states a global register total — the restatement drift
+   class becomes structurally impossible, not merely detectable.
 
 Gate legality: these tests are AUDIT TOOLING over the Docs repo's CSV/markdown
 research artefacts. No Stonk src/ code, no market logic, no data pipeline, no
@@ -9,18 +24,38 @@ register_manifest.md are produced by the same generator, so manifest-agreement
 alone is partly tautological — a generator bug would corrupt both sides
 identically. The LOCK HASH (review/gate-000/artefact_lock.json) is the
 independent guard: it pins the landed bytes of every covered artefact and is
-re-verified here on every run. The agreement checks catch PARTIAL PUSHES and
-STALE SURFACES, not generator-side corruption.
+re-verified here on every run.
 
-Every count is DERIVED from the artefacts on each run; nothing is hardcoded (no
-198, no 18) — a future register addition reflows every assertion automatically.
+GUARD SCOPING (disclosed): the global-total guard runs WHOLE-FILE for the
+arithmetic class (the six-file count arithmetic in any spacing, any
+'total N = ...' declaration, 'register landed as N', the '<N> unique IDs'
+form) and REGION-SCOPED for the bare-total forms ('<N> data rows', '<N> rows')
+to each surface's OPERATIVE declaration region — the register line, the
+status-counts line, the Last-updated line, the Register section, the extracts
+operative header. review/gate-000/primary_extracts.md additionally carries
+DATED HISTORICAL preamble notes (R3.5e 2026-12-12, R4 2026-12-13, GREEN-SUITE
+2026-12-17) whose narrative leads still mention past register totals — landed
+append-only evidence OUTSIDE the operative header, pinned as history by this
+scoping, never trimmed by a test.
+
+EXTRACTS-SET DERIVATION (authorship basis, disclosed): the regulatory /
+data-source partition of PRIMARY_CONFIRMED rows is DERIVED from the register's
+own ID series — A/B-series rows are the regulatory rows, D/L-series rows are
+the data-source rows. The retired verified_facts enumeration line ('Of the N
+PRIMARY_CONFIRMED rows, 15 are regulatory ...') was itself a restatement of
+this same series partition; the suite reads the partition from the register,
+not from any prose restatement.
+
+Every count is DERIVED from the artefacts on each run; nothing is hardcoded
+(no 198, no 18) — a future register addition reflows every assertion
+automatically.
 
 Incident classes locked here (mapped to their origin in tests/README.md): the
-va/ba Devanagari drift, dropped/duplicated rows, dropped or unterminated quotes,
-truncated summaries, the 100-char ledger cap, the NPT timezone repair regression
-(R3.4b3: 76 generator-origin rows), the fabricated-SHA-tail class (this round's
-artefact_lock corrective 1), and the stale-surface class (a surface still
-declaring the four-file split).
+va/ba Devanagari drift, dropped/duplicated rows, dropped or unterminated
+quotes, truncated summaries, the 100-char ledger cap, the NPT timezone repair
+regression (R3.4b3: 76 generator-origin rows), the fabricated-SHA-tail class,
+the stale-surface class, and the RULING-24 class itself (a prose restatement
+of the global total forcing a 364KB atomic re-emission group).
 """
 from __future__ import annotations
 
@@ -45,11 +80,23 @@ REPO = _repo_root()
 REG_FILES = sorted(REPO.glob("source_register*.csv"))
 LEDGER_FILES = sorted(REPO.glob("review/gate-000/commit_ledger*.csv"))
 LOCK_PATH = REPO / "review" / "gate-000" / "artefact_lock.json"
+MANIFEST_PATH = REPO / "review" / "gate-000" / "register_manifest.md"
+MANIFEST_POINTER = "review/gate-000/register_manifest.md"
 
 HEADER = ["source_id", "claim", "source_url", "source_type", "accessed_at_utc",
           "accessed_at_npt", "exact_quote", "status", "affects_module",
           "confidence", "notes"]
 REQUIRED = [c for c in HEADER if c != "notes"]  # notes is the only optional field
+
+# RULING 24 (3): the five prose surfaces that must POINT to the manifest,
+# never restate a register total.
+PROSE_SURFACES = {
+    "RESEARCH_LOCK.md": "register line",
+    "research/verified_facts.md": "Last-updated line + status-counts line",
+    "research/data_source_inventory.md": "Last-updated line",
+    "PROJECT_STATE.md": "Register section",
+    "review/gate-000/primary_extracts.md": "operative header",
+}
 
 
 # ---------------------------------------------------------------- register IO
@@ -68,15 +115,6 @@ def declared_count_and_ranges(path: Path):
     return int(m.group(1)), [rng.strip() for rng in m.group(2).split(",")]
 
 
-def declared_total(path: Path):
-    m = re.search(r"total (?:register rows: )?(\d+) = ([^.;]+)",
-                  path.read_text(encoding="utf-8"))
-    assert m, f"{path.name}: preamble total declaration not found"
-    parts = [int(re.match(r"\s*(\d+)", seg).group(1))
-             for seg in m.group(2).split("+")]
-    return int(m.group(1)), parts
-
-
 def expand_range(rng: str):
     m = re.fullmatch(r"([A-Z]+)(\d+)-([A-Z]+)(\d+)", rng.replace(" ", ""))
     assert m and m.group(1) == m.group(3), f"bad range {rng!r}"
@@ -89,6 +127,12 @@ def status_taxonomy():
         if line.startswith("Tags (R3.3 taxonomy"):
             return re.findall(r"`([A-Z_]+)`", line)
     raise AssertionError("status taxonomy line not found in verified_facts.md")
+
+
+def register_preamble(path: Path) -> str:
+    lines = path.read_text(encoding="utf-8").split("\n")
+    hdr = next(i for i, l in enumerate(lines) if l.startswith("source_id,"))
+    return "\n".join(lines[:hdr])
 
 
 @pytest.fixture(scope="module")
@@ -109,6 +153,71 @@ def _per_file_status(path: Path, status: str) -> int:
     return sum(1 for row in load_register(path)[1] if row[7] == status)
 
 
+# ------------------------------------- the RULING-24 global-total guard forms
+
+def _measured_counts():
+    return [len(load_register(p)[1]) for p in REG_FILES]
+
+
+def _global_total_patterns():
+    """Every form a global-register-total statement takes. ALL derived from
+    the measured artefacts — nothing hardcoded."""
+    counts = _measured_counts()
+    total = sum(counts)
+    arith = r"\s*\+\s*".join(str(c) for c in counts)
+    return {
+        # the six-file arithmetic, any spacing (the 364KB-atomic-group class)
+        "six-file arithmetic": rf"\b{arith}\b",
+        # any 'total N = ...' / 'total register rows: N = ...' declaration
+        "total-arithmetic declaration":
+            r"\btotal\s+(?:register\s+rows?:\s*)?\d+\s*=",
+        # the data_source_inventory historical form
+        "register landed as N": r"\bregister\s+landed\s+as\s+\d+\b",
+        # the RESEARCH_LOCK historical form
+        "N unique IDs": rf"\b{total}\s+unique\s+IDs\b",
+    }
+
+
+def _bare_total_patterns():
+    """The bare-total forms, region-scoped to operative declarations."""
+    total = sum(_measured_counts())
+    pats = dict(_global_total_patterns())
+    pats.update({
+        "N data rows": rf"\b{total}\s+data\s+rows\b",
+        "total N": rf"\btotal\s+{total}\b",
+        "N rows": rf"\b{total}\s+rows\b",
+    })
+    return pats
+
+
+def _operative_region(rel: str) -> str:
+    """The surface's operative declaration region — the place that carries its
+    CURRENT register declaration (RULING 24 (3)); dated historical notes are
+    outside it by design (see module docstring)."""
+    text = (REPO / rel).read_text(encoding="utf-8")
+    if rel == "RESEARCH_LOCK.md":
+        m = [l for l in text.split("\n") if l.startswith("- **Register:**")]
+        assert len(m) == 1, f"expected one Register line, found {len(m)}"
+        return m[0]
+    if rel == "research/verified_facts.md":
+        lu = [l for l in text.split("\n") if l.startswith("Last updated:")]
+        rsc = [l for l in text.split("\n")
+               if l.startswith("Register status counts")]
+        assert len(lu) == 1 and len(rsc) == 1, (len(lu), len(rsc))
+        return lu[0] + "\n" + rsc[0]
+    if rel == "research/data_source_inventory.md":
+        lu = [l for l in text.split("\n") if l.startswith("Last updated:")]
+        assert len(lu) == 1, f"expected one Last-updated line, found {len(lu)}"
+        return lu[0]
+    if rel == "PROJECT_STATE.md":
+        i = text.index("## Register")
+        j = text.index("\n## ", i + 1)
+        return text[i:j]
+    if rel == "review/gate-000/primary_extracts.md":
+        return text.split("Register state at generation:")[0]
+    raise AssertionError(f"unknown surface {rel}")
+
+
 # ------------------------------------------------- PER REGISTER FILE (x N)
 
 @pytest.mark.parametrize("path", REG_FILES, ids=lambda p: p.name)
@@ -121,7 +230,10 @@ def test_register_strict_parse(path):
 
 
 @pytest.mark.parametrize("path", REG_FILES, ids=lambda p: p.name)
-def test_register_preamble_count_and_series(path):
+def test_register_preamble_own_count_series_pointer(path):
+    """RULING 24 (1)+(4a): the preamble declares ONLY its own row count and ID
+    range, carries the manifest pointer, and states no global register total
+    in any form (the six-file arithmetic / total declarations)."""
     _, data = load_register(path)
     declared, ranges = declared_count_and_ranges(path)
     assert declared == len(data), \
@@ -131,10 +243,14 @@ def test_register_preamble_count_and_series(path):
         expected_ids += expand_range(rng)
     ids = [row[0] for row in data]
     assert ids == expected_ids, f"{path.name}: measured IDs != preamble ranges"
-    total, parts = declared_total(path)
-    assert sum(parts) == total, f"{path.name}: preamble total breakdown != total"
-    assert total == sum(len(load_register(p)[1]) for p in REG_FILES), \
-        f"{path.name}: preamble total != measured cross-file total"
+    preamble = register_preamble(path)
+    assert MANIFEST_POINTER in preamble, \
+        f"{path.name}: preamble does not carry the manifest pointer"
+    for name, pat in _bare_total_patterns().items():
+        hits = re.findall(pat, preamble)
+        assert not hits, \
+            f"{path.name}: preamble states a global register total " \
+            f"({name}: {hits[:3]}) — RULING 24: the manifest is the sole authority"
 
 
 @pytest.mark.parametrize("path", REG_FILES, ids=lambda p: p.name)
@@ -188,8 +304,7 @@ def test_cross_file_unique_ids(registers):
 
 
 def _parse_manifest():
-    text = (REPO / "review/gate-000/register_manifest.md").read_text(
-        encoding="utf-8")
+    text = MANIFEST_PATH.read_text(encoding="utf-8")
     sections = {}
     for m in re.finditer(
             r"### (\S+\.csv) \((\d+) data rows measured; preamble declares (\d+);"
@@ -238,8 +353,8 @@ def test_manifest_agreement(registers):
 
 
 def test_manifest_totals(registers, measured_status_totals):
-    text = (REPO / "review/gate-000/register_manifest.md").read_text(
-        encoding="utf-8")
+    """RULING 24 (4b): manifest totals == measured across all files."""
+    text = MANIFEST_PATH.read_text(encoding="utf-8")
     all_rows_ = [row for _, data in registers.values() for row in data]
     fm = re.search(r"files: (\d+); total measured data rows: (\d+)", text)
     assert fm and int(fm.group(1)) == len(REG_FILES)
@@ -254,24 +369,58 @@ def test_manifest_totals(registers, measured_status_totals):
         f"manifest status totals {declared} != measured {measured_status_totals}"
 
 
+# --------------------------------------- RULING 24 (3)+(4c): the strict guard
+
+@pytest.mark.parametrize("rel", sorted(PROSE_SURFACES), ids=lambda r: r)
+def test_prose_surface_manifest_pointer(rel):
+    """Each prose surface carries the manifest pointer (whole file)."""
+    text = (REPO / rel).read_text(encoding="utf-8")
+    assert MANIFEST_POINTER in text, \
+        f"{rel}: the manifest pointer not present (RULING 24 (3))"
+
+
+@pytest.mark.parametrize("rel", sorted(PROSE_SURFACES), ids=lambda r: r)
+def test_no_global_register_arithmetic(rel):
+    """The arithmetic class of global-total restatement is forbidden EVERYWHERE
+    on the prose surfaces (whole file) — the form that made every row addition
+    a 364KB atomic re-emission group (RULING 24)."""
+    text = (REPO / rel).read_text(encoding="utf-8")
+    for name, pat in _global_total_patterns().items():
+        hits = re.findall(pat, text)
+        assert not hits, \
+            f"{rel}: global register total restated ({name}: {hits[:3]}) — " \
+            "the manifest is the sole authority (RULING 24)"
+
+
+@pytest.mark.parametrize("rel", sorted(PROSE_SURFACES), ids=lambda r: r)
+def test_current_declaration_no_total(rel):
+    """The OPERATIVE declaration region of each prose surface carries the
+    manifest pointer and states no register total in ANY form — including the
+    bare forms that dated historical notes legitimately carry outside the
+    operative region (see module docstring for the scoping disclosure)."""
+    region = _operative_region(rel)
+    assert MANIFEST_POINTER in region, \
+        f"{rel}: the operative declaration does not carry the manifest pointer"
+    for name, pat in _bare_total_patterns().items():
+        hits = re.findall(pat, region)
+        assert not hits, \
+            f"{rel}: operative declaration states a register total " \
+            f"({name}: {hits[:3]}) — point at the manifest, never restate"
+
+
 # ------------------------------------------------------- PRIMARY_EXTRACTS
 
-def _regulatory_and_datasource_pc_ids():
-    """Derive the regulatory/data-source split from verified_facts.md (the line
-    'Of the N PRIMARY_CONFIRMED rows, 15 are regulatory ... and 3 are
-    data-source facts')."""
-    for line in (REPO / "research/verified_facts.md").read_text(
-            encoding="utf-8").splitlines():
-        if line.startswith("Of the ") and "PRIMARY_CONFIRMED rows" in line:
-            head = line.split(" are data-source facts")[0]
-            reg = re.findall(r"\b([ADLB]\d{2})\b", head.split("regulatory", 1)[1])
-            tail = line.split(" are data-source facts", 1)[1]
-            ds = re.findall(r"\b([ADLB]\d{2})\b", tail)
-            n_of = int(re.match(r"Of the (\d+)", line).group(1))
-            n_reg = int(re.search(r"(\d+) are regulatory", line).group(1))
-            n_ds = int(re.search(r"(\d+) are data-source", line).group(1))
-            return n_of, n_reg, reg, n_ds, ds
-    raise AssertionError("regulatory/data-source PC enumeration line not found")
+def _regulatory_pc_ids(registers):
+    """Derive the regulatory/data-source PC partition from the register's own
+    ID series (A/B regulatory, D/L data-source) — never from a prose
+    restatement (the retired verified_facts enumeration line)."""
+    pc = {row[0]: row for _, data in registers.values() for row in data
+          if row[7] == "PRIMARY_CONFIRMED"}
+    reg = {sid for sid in pc if sid[0] in "AB"}
+    ds = {sid for sid in pc if sid[0] in "DL"}
+    assert reg | ds == set(pc), "series rule must cover the whole PC set"
+    assert not (reg & ds), "series rule must partition the PC set disjointly"
+    return pc, reg, ds
 
 
 def _extract_sections():
@@ -292,17 +441,35 @@ def _extract_sections():
     return out
 
 
+def test_extracts_sole_authority():
+    """RULING 31: one artefact, one authority, DECLARED in the preamble — the
+    monolith is the sole primary-extracts authority and the abandoned s1-s4
+    split files must not recur (the covered-set sync: the deleted files stay
+    deleted, no test, lock or glob may resurrect them)."""
+    text = (REPO / "review/gate-000/primary_extracts.md").read_text(
+        encoding="utf-8")
+    header = text.split("Register state at generation:")[0]
+    assert "THIS FILE IS THE SOLE PRIMARY-EXTRACTS AUTHORITY" in header, \
+        "the RULING-31 sole-authority note missing from the operative header"
+    assert MANIFEST_POINTER in header
+    siblings = sorted(p.name for p in
+                      (REPO / "review/gate-000").glob("primary_extracts*"))
+    assert siblings == ["primary_extracts.md"], \
+        f"abandoned split files present: {siblings} — the monolith is the " \
+        "sole extracts authority (RULING 31)"
+
+
 def test_extracts_set_and_quotes(registers):
-    n_of, n_reg, reg, n_ds, ds = _regulatory_and_datasource_pc_ids()
-    pc = {row[0]: row for _, data in registers.values() for row in data
-          if row[7] == "PRIMARY_CONFIRMED"}
-    assert n_of == len(pc), "verified_facts 'Of the N' != measured PC rows"
-    assert n_reg == len(reg) and n_ds == len(ds)
-    assert set(reg) | set(ds) == set(pc), "regulatory + data-source != PC set"
+    """The extract section set == the PRIMARY_CONFIRMED REGULATORY row set,
+    derived from the register's own ID series (see module docstring); each
+    quote/status byte-identical to its register row."""
+    pc, reg, ds = _regulatory_pc_ids(registers)
     extracts = _extract_sections()
-    assert set(extracts) == set(reg), \
-        f"extract sections != regulatory PC set: missing={set(reg)-set(extracts)} " \
-        f"extra={set(extracts)-set(reg)}"
+    assert set(extracts) == reg, \
+        f"extract sections != regulatory PC set: missing={reg - set(extracts)} " \
+        f"extra={set(extracts) - reg}"
+    assert not (set(extracts) & ds), \
+        "data-source PC rows must carry no extract section"
     for sid, sec in extracts.items():
         assert sec["fields"]["exact_quote"] == pc[sid][6], \
             f"{sid}: extract quote != register exact_quote (Devanagari drift?)"
@@ -311,11 +478,8 @@ def test_extracts_set_and_quotes(registers):
 
 
 def test_extracts_field_identity(registers):
-    """Extension beyond the mandated set+quote check: every machine-copied field
-    of an extract section must stay byte-identical to its register row (the
-    R3.5b sync rule). KNOWN STANDING FINDING at suite-landing time: the A67
-    notes predate the register's R3.5d deep-pass addendum (a strict-prefix
-    relationship) — reported to the architect, fix pending their ruling."""
+    """Every machine-copied extract field must stay byte-identical to its
+    register row (the R3.5b sync rule)."""
     pc = {row[0]: dict(zip(HEADER, row))
           for _, data in registers.values() for row in data
           if row[7] == "PRIMARY_CONFIRMED"}
@@ -328,142 +492,6 @@ def test_extracts_field_identity(registers):
                 f"vs register {len(row[field])} chars)"
         assert sec["utc"] == row["accessed_at_utc"], f"{sid}: accessed utc drift"
         assert sec["npt"] == row["accessed_at_npt"], f"{sid}: accessed npt drift"
-
-
-# ---------------------------------------------------------- CROSS-SURFACE
-
-def _measured_totals(registers):
-    return sum(len(data) for _, data in registers.values())
-
-
-def test_cross_surface_counts_verified_facts(registers, measured_status_totals):
-    text = (REPO / "research/verified_facts.md").read_text(encoding="utf-8")
-    current = text.split("Prior:")[0]
-    m = re.search(r"(\d+) data rows = ((?:\d+ \+ )+\d+)", current)
-    assert m, "verified_facts current declaration not parseable"
-    mt = _measured_totals(registers)
-    assert int(m.group(1)) == mt, \
-        f"verified_facts declares {m.group(1)} rows, measured {mt}"
-    per = [int(x) for x in m.group(2).split("+")]
-    assert sum(per) == mt and len(per) == len(REG_FILES), \
-        f"verified_facts breakdown {per} != measured"
-    pc = int(re.search(r"PRIMARY_CONFIRMED (\d+)", current).group(1))
-    assert pc == measured_status_totals.get("PRIMARY_CONFIRMED", 0), \
-        "verified_facts PRIMARY_CONFIRMED count != measured"
-    # the status table lives in the 'Register status counts' region, after the
-    # in-line Prior: history chain — parse the contiguous table block there
-    assert "Register status counts" in text, "verified_facts table region missing"
-    seg = text.split("Register status counts", 1)[1]
-    table_lines = []
-    for line in seg.splitlines():
-        if line.startswith("|"):
-            table_lines.append(line)
-        elif table_lines:
-            break
-    table = {}
-    totals_row = None
-    for line in table_lines:
-        tm = re.match(r"\| ([A-Z_]+) \|" + r" (\d+) \|" * 6 + r" (\d+) \|", line)
-        if tm:
-            table[tm.group(1)] = [int(tm.group(i)) for i in range(2, 9)]
-        tr = re.match(r"\| \*\*Total data rows\*\* \|" + r" \*\*(\d+)\*\* \|" * 6
-                      + r" \*\*(\d+)\*\* \|", line)
-        if tr:
-            totals_row = [int(tr.group(i)) for i in range(1, 8)]
-    assert table, "verified_facts status table not parsed"
-    for status, counts in table.items():
-        measured_per_part = [_per_file_status(p, status) for p in REG_FILES]
-        assert counts[:6] == measured_per_part, \
-            f"verified_facts table row {status} per-part {counts[:6]} " \
-            f"!= measured {measured_per_part}"
-        assert counts[6] == measured_status_totals.get(status, 0), \
-            f"verified_facts table row {status} total != measured"
-    assert totals_row is not None, "verified_facts totals row not parsed"
-    assert totals_row[:6] == [len(load_register(p)[1]) for p in REG_FILES]
-    assert totals_row[6] == mt
-
-
-def test_cross_surface_counts_research_lock(registers, measured_status_totals):
-    reg_line = None
-    for line in (REPO / "RESEARCH_LOCK.md").read_text(
-            encoding="utf-8").splitlines():
-        if line.startswith("- **Register:**"):
-            reg_line = line
-            break
-    assert reg_line, "RESEARCH_LOCK Register line not found"
-    mt = _measured_totals(registers)
-    total = int(re.match(r"- \*\*Register:\*\* (\d+) data rows", reg_line).group(1))
-    assert total == mt, \
-        f"RESEARCH_LOCK Register line declares {total}, measured {mt}"
-    parts = [int(x) for x in re.findall(r"(\d+) \(part \d", reg_line)]
-    assert len(parts) == len(REG_FILES) and sum(parts) == mt, \
-        f"RESEARCH_LOCK per-part breakdown {parts} != measured total {mt}"
-    sc_text = re.search(r"status counts: (.*?);", reg_line).group(1)
-    sc = {k: int(v) for k, v in re.findall(r"([A-Z_]+) (\d+)", sc_text)}
-    assert sc == measured_status_totals, \
-        f"RESEARCH_LOCK status counts {sc} != measured {measured_status_totals}"
-    unique = int(re.search(r"(\d+) unique IDs", reg_line).group(1))
-    assert unique == mt, "RESEARCH_LOCK unique IDs != measured total"
-
-
-def test_cross_surface_counts_project_state(registers, measured_status_totals):
-    text = (REPO / "PROJECT_STATE.md").read_text(encoding="utf-8")
-    mt = _measured_totals(registers)
-    m = re.search(r"(\d+) data rows = ", text)
-    assert m, "PROJECT_STATE register declaration not found"
-    total = int(m.group(1))
-    assert total == mt, f"PROJECT_STATE declares {total}, measured {mt}"
-    seg = text[m.start():m.start() + 400]
-    parts = [int(x) for x in re.findall(r"(\d+) \(part \d", seg)]
-    assert len(parts) == len(REG_FILES) and sum(parts) == mt, \
-        f"PROJECT_STATE per-part breakdown {parts} != measured total {mt}"
-    pc = int(re.search(r"PRIMARY_CONFIRMED (\d+)", text).group(1))
-    assert pc == measured_status_totals.get("PRIMARY_CONFIRMED", 0), \
-        "PROJECT_STATE PRIMARY_CONFIRMED count != measured"
-
-
-def test_cross_surface_counts_data_source_inventory(registers):
-    """The pre-audit inventory's CURRENT register declaration. KNOWN STANDING
-    FINDING at suite-landing time: this surface still declares the R3.5e
-    four-file split (160 = 60+29+20+51) — exactly the stale-surface class this
-    test exists to catch; reported to the architect, fix pending their ruling."""
-    text = (REPO / "research/data_source_inventory.md").read_text(encoding="utf-8")
-    current = text.split("Prior:")[0]
-    m = re.search(r"register landed as (\d+) = ((?:\d+ \+ )+\d+)", current)
-    assert m, "data_source_inventory current declaration not parseable"
-    declared_total = int(m.group(1))
-    declared_parts = [int(x) for x in m.group(2).split("+")]
-    mt = _measured_totals(registers)
-    assert declared_total == mt, \
-        f"data_source_inventory declares {declared_total} rows, measured {mt} " \
-        f"(stale surface: the four-file-split declaration predates the R4 " \
-        "six-file extension)"
-    assert sum(declared_parts) == declared_total
-
-
-def test_extracts_preamble_declaration(registers):
-    text = (REPO / "review/gate-000/primary_extracts.md").read_text(encoding="utf-8")
-    preamble = text.split("\n## ")[0]
-    anchors = list(re.finditer(r"(\d+) data rows across the SIX-file split",
-                               preamble))
-    assert anchors, "extracts R4 preamble note not found"
-    anchor = anchors[-1]
-    mt = _measured_totals(registers)
-    assert int(anchor.group(1)) == mt, \
-        "extracts preamble latest note total != measured"
-    tail = preamble[anchor.start():]
-    parts = {int(p): int(n) for p, n in
-             re.findall(r"part (\d) = [a-z_.0-9]+, (\d+) rows", tail)}
-    assert len(parts) == len(REG_FILES), "extracts preamble part-list arity"
-    assert parts == {i + 1: len(load_register(p)[1])
-                     for i, p in enumerate(REG_FILES)}, \
-        "extracts preamble per-part counts != measured"
-    n_of, n_reg, reg, n_ds, ds = _regulatory_and_datasource_pc_ids()
-    pm = re.search(r"PRIMARY_CONFIRMED (\d+) = (\d+) regulatory", tail)
-    assert pm, "extracts preamble PC declaration not found"
-    assert int(pm.group(1)) == n_of, "extracts preamble PC total != verified_facts"
-    assert int(pm.group(2)) == n_reg == len(reg), \
-        "extracts preamble regulatory count != enumerated set"
 
 
 # ------------------------------------------- CHECKLIST vs PROJECT_STATE
