@@ -7,6 +7,8 @@ verbatim verification. Built PROGRAMMATICALLY from source_register_part2.csv
 (no re-typing; every field a machine copy). Sync rule: regenerate at every future
 register touch that changes a PRIMARY_CONFIRMED row.
 
+RULING-31 authority note: THIS FILE IS THE SOLE PRIMARY-EXTRACTS AUTHORITY - one monolith, no section files. Never re-create a split; register touches regenerate THIS file programmatically per the sync rule above. Per-file register counts and totals live in review/gate-000/register_manifest.md (the sole authority, architect RULING 24).
+
 Register state at generation: R3.5c-tail2 register state ; per-file row counts, ID ranges, and register totals live in review/gate-000/register_manifest.md (the sole authority, architect RULING 24).
 Regenerated 2026-12-11, R3.5c-tail2 session: A72 (bylaw rule 12(4): after 15 CONSECUTIVE no-trade days NEPSE may
 open the price-change limit for the first trade — the band-exemption case the fill logic must handle), A73 (bylaw
