@@ -195,8 +195,8 @@ here as a LIMIT, not a lesson.
 - THE MECHANISM: push_files takes content inline. The staging file is typing #1;
   the push payload is typing #2 — a separate generation event. Staging
   pre-verification (sha256 AND difflib vs the canonical) proves only the FIRST
-  typing — "staging proves the first typing, not the second" — it cannot see the
-  second. Pre-verify reduces drift; it CANNOT eliminate it with this tool.
+  typing — "staging proves the first typing, not the second" — it cannot see
+  the second. Pre-verify reduces drift; it CANNOT eliminate it with this tool.
 - THE EVIDENCE: part4 landed clean while the index drifted on the same protocol —
   same protocol, different second typing — and the 36.6KB index drifted while the
   2.2KB assessment did not. Live proof at this round's own index append: the
@@ -210,3 +210,10 @@ here as a LIMIT, not a lesson.
   NON-OPTIONAL for every push — the only guard over typing #2. The >15KB split
   rule (publish-new-first; never a prefix on a live path) is the only real
   mitigation — drift scales with payload size — and it stands.
+
+## The crore-token runaway - a named deterministic generation trap (RULING-31/32, 2026-12-29)
+
+The architect's item-4 record for the abandoned-split recovery round.
+
+- THE NAMED TRAP (deterministic generation, self-reinforcing): the RULING-30 split ordered four section files machine-copied from the 50,945 B primary_extracts.md monolith. The push-4 file landed 65,640 B against its 12,799 B canonical - runaway repetition of a single high-frequency token (the 'crore' of the commission-schedule quotes): a DETERMINISTIC GENERATION TRAP, not carelessness - the same payload through the same channel reproduces the runaway. The mechanism is SELF-REINFORCING: once repetition enters a landed payload, every corrective re-types the file and risks a fresh drift site - the RULING-30 finding that THE LOOP CANNOT CONVERGE (a one-byte fix on a 51KB mixed-script file re-introduces a fresh byte elsewhere, expected drift ~1 per emission) - and the runaway escaped its own file when the USER, facing four near-identical files with no declared authority, pasted the 54,577 B s4 into the monolith mid-edit. The loop ends only when the payload is no longer re-typed: programmatic extraction only, or the emission abandoned - the RULING-31/32 round chose abandonment (the split deleted, the monolith the sole authority).
+- THE NAMING LESSON: a split that produces near-identical files WITHOUT a declared authority is itself a defect, independent of any drift. Four near-identical copies made the authority undecidable at the point of editing, and it cost the USER a confused edit. Durable rules: one artefact, one authority, declared in the artefact's own preamble (the RULING-31 authority note this round's edit-pair table inserts into primary_extracts.md); a split must give every new file an unambiguous, declared role BEFORE content lands; and a split that cannot state what each file uniquely is must not land.
