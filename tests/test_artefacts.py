@@ -564,6 +564,9 @@ def test_artefact_lock():
     # GATE-001-indexfix ORDER 1 (architect): the assessment-index archive
     # joined the covered set (23 entries) - the split's frozen half,
     # the index emission-cap fix.
+    # GATE-002b ORDER 0 (architect): the FORCED split - the second
+    # assessment-index archive joined the covered set (24 entries),
+    # publish-new-first at 65 B of headroom to the emission cap.
     fixed = ["PROJECT_STATE.md", "RESEARCH_LOCK.md", "RESEARCH_LOCK_HISTORY.md",
              "research/conflicts.md", "research/cost_tax_model.md",
              "research/data_source_inventory.md",
@@ -574,6 +577,7 @@ def test_artefact_lock():
              "review/gate-001/skeleton_extracts.md",
              "specs/architect_specs/ASSESSMENT_INDEX.md",
              "specs/architect_specs/ASSESSMENT_INDEX_archive.md",
+             "specs/architect_specs/ASSESSMENT_INDEX_archive2.md",
              "specs/architect_specs/CHECKLIST.md",
              "specs/architect_specs/GATE-000-R3.md"]
     derived = sorted([str(p.relative_to(REPO)) for p in REG_FILES] +
