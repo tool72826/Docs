@@ -1,7 +1,7 @@
 ARCHITECT: RULING 40. VERIFIED: Stonk config behaviourally CORRECT (trailing,
 inward, RESOLVED; day-cap byte-identical — right, the observation did not settle
 the day cap). Docs main b0100a18 green. CREDIT: the hex diff settled the '/'
-cinsertion, the derived-summary branch was correctly taken, and you corrected your
+insertion, the derived-summary branch was correctly taken, and you corrected your
 own "four dots" claim.
 
 THE DEFECT: A115 DOES NOT EXIST. Manifest at main: part 6 = 26 rows A89-A114,
