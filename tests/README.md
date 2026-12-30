@@ -289,3 +289,26 @@ double-typing limit and the crore-token runaway.
   for human ASCII edits where a trailing newline can be re-checked before
   committing. Verify the transport mechanism, not just the bytes it carried -
   a merge instruction is a transport instruction.
+
+## The cross-repo citation gap - a named coverage gap (RULING-40, 2026-12-30)
+
+- THE GAP: a Stonk config row may cite a Docs source-register ID that does not
+  exist. At RULING-39 the Stonk `configs/market_rules.yaml` continuous layer
+  landed citing `A115 tms_live_observation` with tag `SOURCE_CONFIRMED` while
+  Docs `source_register_part6.csv` still ended at A114 (26 rows). The Docs
+  manifest (198 rows) and the Stonk suite were both green: no test in either
+  repo checks that a `source_row` citation in a Stonk config resolves to a
+  register row in Docs. Two repos, CI green on both, while they disagreed.
+- WHY THE SUITES CANNOT SEE IT: each suite reads only its own checkout; the
+  Docs suite has no Stonk clone and the Stonk suite no Docs clone. The lock
+  covers Docs bytes, not cross-repo meaning.
+- THE RECORD: a dangling citation and an unbacked tag upgrade are a named
+  defect class. Until a cross-repo check exists, every Stonk config edit that
+  cites a register ID must be verified by hand against the landed register
+  (the ID present, the status it carries), and the register row must land
+  BEFORE or WITH the config that cites it.
+- THE REMEDY AT RULING-40: the A115 row is registered in Docs (27 rows,
+  A89-A115), so the citation resolves; the tag `SOURCE_CONFIRMED` was ratified by
+  the architect for first-party platform output directly read.
+- NOT BUILT: a mechanical cross-repo citation test. It is a future item for the
+  architect to open; nothing in either repo reads the other at test time today.
