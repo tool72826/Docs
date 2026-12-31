@@ -24,7 +24,7 @@ pull_request — BLOCKING since the GATE-001 round (continue-on-error removed).
 | `test_register_primary_confirmed_shape` | PRIMARY_CONFIRMED rows: `official*` source_type + a non-N/A exact_quote | The tagging rule (PRIMARY_CONFIRMED reserved for fetched official text) |
 | `test_cross_file_unique_ids` | zero cross-file duplicate source_ids | The register splits (every row in exactly one file at every instant) |
 | `test_manifest_agreement` / `_totals` | manifest per-file counts, ordered ID lists, per-file + overall status totals, bytes and sha256 == recomputed from the actual CSVs | RULING 12 (the manifest settled the 29-vs-48 question with bytes); the register-touch-without-regen class; the dropped-ID-token manifest corrective (the missing `A85,` at dffbdab4) |
-| `test_extracts_set_and_quotes` | extract section set == the PRIMARY_CONFIRMED regulatory row set, DERIVED from the register's own ID series (A/B regulatory, D/L data-source — never from a prose restatement); each quote/status byte-identical to its register row | The va/ba Devanagari drift (कारोवार vs कारोबार — the A73/A74 correctives); the R3.5b sync rule; the RULING-28 authorship (the retired verified_facts enumeration line) |
+| `test_extracts_set_and_quotes` | extract section set == the PRIMARY_CONFIRMED regulatory row set, DERIVED from the register's own ID series (A/B regulatory, D/L data-source — never from a prose restatement); each quote/status byte-identical to its register row | The va/ba Devanagari drift (\u0915\u093e\u0930\u094b\u0935\u093e\u0930 vs \u0915\u093e\u0930\u094b\u092c\u093e\u0930 — the A73/A74 correctives); the R3.5b sync rule; the RULING-28 authorship (the retired verified_facts enumeration line) |
 | `test_extracts_field_identity` | every machine-copied extract field byte-identical to its register row (extension beyond the mandated set+quote check) | The AUDIT-CI disclosed finding (the A67 notes predate the register's R3.5d deep-pass addendum, a strict-prefix relationship) - resolved at the GREEN-SUITE round by the full programmatic regeneration at fe6d2e7b |
 | `test_prose_surface_manifest_pointer` (x5 surfaces) | each prose surface carries the manifest pointer (RULING 24 (3)) | The RULING-24 transport wall: the prose surfaces once restated the totals the manifest now owns |
 | `test_no_global_register_arithmetic` (x5 surfaces) | the six-file count arithmetic (any spacing), any 'total N = ...' declaration, 'register landed as N', the '<measured total> unique IDs' form — forbidden EVERYWHERE on the five prose surfaces | The RULING-24 class: one restated global total made every row addition a 364KB atomic re-emission group |
@@ -312,3 +312,28 @@ double-typing limit and the crore-token runaway.
   the architect for first-party platform output directly read.
 - NOT BUILT: a mechanical cross-repo citation test. It is a future item for the
   architect to open; nothing in either repo reads the other at test time today.
+
+## The comma-in-an-unquoted-field splice - a named parse trap (GATE-002c-regen, 2027-01-01)
+
+- THE RULE (the architect's words, GATE-002c-regen item 4): A SPLICE THAT
+  INTRODUCES A COMMA INTO AN UNQUOTED CSV FIELD MUST ADD THE QUOTES — an
+  architect-authored splice broke strict parse at fed949c1; the guard is a
+  field-count assertion on every spliced row before push.
+- THE TRAP (register CSV, deterministic): the splice rewrote A125's
+  exact_quote in source_register_part6.csv from a comma-free value to a
+  comma-bearing one (`... 14 zero-volume days, 3 symbols)`) without adding
+  the quotes. The strict parse read 12 fields, the status column read
+  ` 3 symbols)`, and four register tests were red until the row was repaired.
+- WHY A REGEN COULD NOT CURE IT: the manifest generator is mechanical. Fed
+  the malformed row, it would have published `malformed rows: 0` while
+  counting the broken row's status column as the garbage key ` 3 symbols) 1`.
+  A lock or manifest regeneration is a consistency operation, never a repair:
+  it runs only over rows that pass the strict parse.
+- THE REPAIR (2 bytes): one 0x22 immediately before `A125 dormancy` and one
+  immediately after `3 symbols)`. A125's 11 parsed values are identical to the
+  intended row; every other row is byte-identical.
+- THE GUARD (standing): a field-count assertion on every spliced row before
+  push. The workspace manifest generator derives its `malformed rows` count
+  from the parse instead of a constant, so a false zero cannot be published;
+  the count line of review/gate-000/register_manifest.md is the readable proof
+  on every regeneration.
