@@ -1,6 +1,6 @@
 # Data Source Inventory — Gate 000 (pre-audit)
 
-Last updated: 2026-12-29 (RULING-31/32 abandoned-split recovery round; this line's register-count narratives are retired per RULING 28/29 - per-file row counts, ID ranges and register totals live in [review/gate-000/register_manifest.md](../review/gate-000/register_manifest.md), the sole authority (architect RULING 24); the prior round histories this line carried are preserved in this file's git history). Status legend: `LOCATED` (URL found, content not yet audited), `VERIFIED` (page/repo directly read this pass — content claims confirmed), `PENDING` (fetch/audit queued — Gate 002), `UNKNOWN`. Full source evidence in the six-part register: source_register.csv, source_register_part2.csv, source_register_part3.csv, source_register_part4.csv, source_register_part5.csv and source_register_part6.csv; per-file row counts, ID ranges and register totals live in [review/gate-000/register_manifest.md](../review/gate-000/register_manifest.md) (the sole authority, architect RULING 24). The audit itself (universe/survivorship, price integrity, corporate actions, floorsheet, costs) is **Gate 002** scope; this file only inventories candidates and feasibility signals.)
+Last updated: 2026-12-30 (GATE-002b ORDER 3a: the ShareHub D14 status and the time=ALL caveat corrected from the 2026-12-30 audit - the RULING-31/32 abandoned-split recovery round wording follows; this line's register-count narratives are retired per RULING 28/29 - per-file row counts, ID ranges and register totals live in [review/gate-000/register_manifest.md](../review/gate-000/register_manifest.md), the sole authority (architect RULING 24); the prior round histories this line carried are preserved in this file's git history). Status legend: `LOCATED` (URL found, content not yet audited), `VERIFIED` (page/repo directly read this pass — content claims confirmed), `PENDING` (fetch/audit queued — Gate 002), `UNKNOWN`. Full source evidence in the six-part register: source_register.csv, source_register_part2.csv, source_register_part3.csv, source_register_part4.csv, source_register_part5.csv and source_register_part6.csv; per-file row counts, ID ranges and register totals live in [review/gate-000/register_manifest.md](../review/gate-000/register_manifest.md) (the sole authority, architect RULING 24). The audit itself (universe/survivorship, price integrity, corporate actions, floorsheet, costs) is **Gate 002** scope; this file only inventories candidates and feasibility signals.)
 
 ## Official (primary) sources
 
@@ -44,14 +44,14 @@ Last updated: 2026-12-29 (RULING-31/32 abandoned-split recovery round; this line
 
 ## ShareHub (D14) — unauthenticated API suite; role: primary daily SPINE
 
-- **Status:** `LOCATED` — audit `PENDING` Gate 002. Registered 2026-12-04 from the USER endpoint inventory file dated 2026-06-30 (source_type: `user_provided_inventory`); the API itself has not been fetched by GLM yet.
+- **Status:** `SOURCE_CONFIRMED` — audited 2026-12-30 (GATE-002b ORDER 3a; register rows A116-A118). Registered 2026-12-04 from the USER endpoint inventory file dated 2026-06-30 (source_type: `user_provided_inventory`); the API was fetched by GLM on 2026-12-30 (HTTP 200, no authentication) - the documented paths resolve on two bases, the daily-bar schema is as documented, see A116.
 - **Auth:** none.
 - **Role (architect-assigned):** primary daily price SPINE.
 - **Bases:** `https://live.nepsesharehub.com/v1` (alias `https://sharehubnepal.com/live/api/v1`); `https://sharehubnepal.com/live/api/v2`; `https://sharehubnepal.com/data/api/v1`; `https://sharehubnepal.com/account/api/v1`.
 - **Endpoints:** `/daily-graph/candle-chart/history`; `/price-history/graph/candle/{symbol}?time=1W|1M|3M|6M|1Y|5Y|ALL`; `/floorsheet/bulk-transactions`; `/dividend`; `/security/mini-screener`; `/fundamental/values/{symbol}`; `/nepselive/market-status`; `/nepselive/home-page-data`; `/announcement`; `/khula-manch/post`; `/sector/instruments`; `/candle-chart/list`.
 - **MANDATORY CAVEATS (bind the Gate 002 audit and any future pipeline):**
   1. `isAdjust` NON-FUNCTIONAL -> prices UNADJUSTED.
-  2. `time=ALL` returns MONTHLY bars (stocks to 2012, index to 1997); `time=5Y` is max DAILY (~1156 bars).
+  2. `time=ALL` returns MONTHLY bars (measured on the NABBC sample 2026-12-30: 73 monthly bars from 2020-12-03, NOT 2012 as inventoried; the index claim untested - A116); `time=5Y` is max DAILY (~1156 bars; 1,147 measured).
   3. Stock intraday time = unix MILLISECONDS; index ticks = unix SECONDS.
   4. Mini-screener = 918 securities incl. promoter -> snapshot daily as point-in-time, never overwrite.
 
