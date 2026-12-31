@@ -37,7 +37,6 @@ Generated: 2026-12-31T01:48:45Z by scripts/manifest_gen.py at the GATE-002b regi
 ### source_register_part4.csv (20 data rows measured; preamble declares 20; A67-A76, B24-B33) - MATCH
 - bytes: 40784; sha256: 8ac9749d7a5519bbf2d5aa8880273498d3f61ea13d5a097728b3a07cebe9549c
 - preamble lines: 4; header 11-column: OK; malformed rows: 0
-- measured rows: 33 (A89-A121)
 - measured rows: 20 (A67-A76, B24-B33)
 - ordered source_id list (20):
   A67,A68,A69,A70,A71,A72,A73,A74,A75,A76,B24,B25,B26,B27,B28,B29,B30,B31,B32,
