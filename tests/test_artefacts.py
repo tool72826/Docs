@@ -96,6 +96,7 @@ PROSE_SURFACES = {
     "research/data_source_inventory.md": "Last-updated line",
     "PROJECT_STATE.md": "Register section",
     "review/gate-000/primary_extracts.md": "operative header",
+    "review/gate-000/primary_extracts_part2.md": "operative header",
 }
 
 
@@ -213,7 +214,8 @@ def _operative_region(rel: str) -> str:
         i = text.index("## Register")
         j = text.index("\n## ", i + 1)
         return text[i:j]
-    if rel == "review/gate-000/primary_extracts.md":
+    if rel in ("review/gate-000/primary_extracts.md",
+               "review/gate-000/primary_extracts_part2.md"):
         return text.split("Register state at generation:")[0]
     raise AssertionError(f"unknown surface {rel}")
 
@@ -424,39 +426,50 @@ def _regulatory_pc_ids(registers):
 
 
 def _extract_sections():
-    text = (REPO / "review/gate-000/primary_extracts.md").read_text(
-        encoding="utf-8")
+    """RELAY-2026-12-31 (architect extracts-split order): the sections live
+    in the DECLARED PAIR - the lead monolith plus the part-2 continuation -
+    and are read from BOTH files; a section id duplicated across the pair
+    is an error."""
     out = {}
-    for m in re.finditer(r"^## ([A-Z]+\d+) — PRIMARY_CONFIRMED\n(.*?)(?=^## |\Z)",
-                         text, re.M | re.S):
-        sid, body = m.group(1), m.group(2)
-        fields = dict(re.findall(
-            r"^(source_id|source_url|source_type|status|affects_module|"
-            r"confidence|exact_quote|notes): (.*)$", body, re.M))
-        am = re.search(r"^accessed_at_utc: (\S+)  accessed_at_npt: (\S+)$",
-                       body, re.M)
-        out[sid] = {"fields": fields,
-                    "utc": am.group(1) if am else None,
-                    "npt": am.group(2) if am else None}
+    for rel in ("review/gate-000/primary_extracts.md",
+                "review/gate-000/primary_extracts_part2.md"):
+        text = (REPO / rel).read_text(encoding="utf-8")
+        for m in re.finditer(r"^## ([A-Z]+\d+) — PRIMARY_CONFIRMED\n(.*?)(?=^## |\Z)",
+                             text, re.M | re.S):
+            sid, body = m.group(1), m.group(2)
+            assert sid not in out, \
+                f"{sid}: section duplicated across the extracts pair"
+            fields = dict(re.findall(
+                r"^(source_id|source_url|source_type|status|affects_module|"
+                r"confidence|exact_quote|notes): (.*)$", body, re.M))
+            am = re.search(r"^accessed_at_utc: (\S+)  accessed_at_npt: (\S+)$",
+                           body, re.M)
+            out[sid] = {"fields": fields,
+                        "utc": am.group(1) if am else None,
+                        "npt": am.group(2) if am else None}
     return out
 
 
 def test_extracts_sole_authority():
-    """RULING 31: one artefact, one authority, DECLARED in the preamble — the
-    monolith is the sole primary-extracts authority and the abandoned s1-s4
-    split files must not recur (the covered-set sync: the deleted files stay
-    deleted, no test, lock or glob may resurrect them)."""
-    text = (REPO / "review/gate-000/primary_extracts.md").read_text(
-        encoding="utf-8")
-    header = text.split("Register state at generation:")[0]
-    assert "THIS FILE IS THE SOLE PRIMARY-EXTRACTS AUTHORITY" in header, \
-        "the RULING-31 sole-authority note missing from the operative header"
-    assert MANIFEST_POINTER in header
+    """RULING 31, reworked at the RELAY-2026-12-31 extracts split (architect
+    order): the primary-extracts authority is the DECLARED PAIR — the lead
+    monolith primary_extracts.md plus the continuation
+    primary_extracts_part2.md (publish-new-first). No OTHER primary_extracts*
+    file may exist; the abandoned s1-s4 split names must not recur (the
+    covered-set sync: deleted files stay deleted)."""
     siblings = sorted(p.name for p in
                       (REPO / "review/gate-000").glob("primary_extracts*"))
-    assert siblings == ["primary_extracts.md"], \
-        f"abandoned split files present: {siblings} — the monolith is the " \
-        "sole extracts authority (RULING 31)"
+    assert siblings == ["primary_extracts.md", "primary_extracts_part2.md"], \
+        f"primary-extracts siblings != the declared pair: {siblings} (RULING 31)"
+    part2 = (REPO / "review/gate-000/primary_extracts_part2.md").read_text(
+        encoding="utf-8")
+    header2 = part2.split("Register state at generation:")[0]
+    assert "DECLARED PAIR" in header2 and "primary_extracts.md" in header2, \
+        "the continuation does not declare the extracts pair in its header"
+    assert MANIFEST_POINTER in header2
+    lead = (REPO / "review/gate-000/primary_extracts.md").read_text(
+        encoding="utf-8")
+    assert MANIFEST_POINTER in lead.split("Register state at generation:")[0]
 
 
 def test_extracts_set_and_quotes(registers):
@@ -567,12 +580,15 @@ def test_artefact_lock():
     # GATE-002b ORDER 0 (architect): the FORCED split - the second
     # assessment-index archive joined the covered set (24 entries),
     # publish-new-first at 65 B of headroom to the emission cap.
+    # RELAY-2026-12-31 (architect extracts-split order): the extracts pair -
+    # primary_extracts_part2.md joined the covered set (25 entries).
     fixed = ["PROJECT_STATE.md", "RESEARCH_LOCK.md", "RESEARCH_LOCK_HISTORY.md",
              "research/conflicts.md", "research/cost_tax_model.md",
              "research/data_source_inventory.md",
              "research/regulatory_timeline.md",
              "research/verified_facts.md",
              "review/gate-000/primary_extracts.md",
+             "review/gate-000/primary_extracts_part2.md",
              "review/gate-000/register_manifest.md",
              "review/gate-001/skeleton_extracts.md",
              "specs/architect_specs/ASSESSMENT_INDEX.md",
