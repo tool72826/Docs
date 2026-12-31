@@ -1,6 +1,6 @@
 # Gate 000 - source-register manifest (mechanical completeness surface)
 
-Generated: 2026-12-31T02:45:30Z by scripts/manifest_gen.py at the GATE-002b register touch (p4b-a58-manifest-lock) from the register CSVs at the Docs commit 8142ca74c762e793fc2e116e125a7bf1c465d0baddf851a5f591ce2312571cf5 (the landed head this commit is built on). Per architect RULING 12 (relayed 2026-12-12) and RULING 24 (relayed 2026-12-22): generated MECHANICALLY from the CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the SOLE AUTHORITY for register totals. Strict parse: skip the #-preamble lines, one 11-column header, every data row exactly 11 fields.
+Generated: 2026-12-31T14:42:56Z by scripts/manifest_gen.py at the GATE-002b register touch (g002c-reg) from the register CSVs at the Docs commit f815c4d736e559e7b2fbb1efd0e17ab74f0c1cbdff3402c02786ee81b1b24a81 (the landed head this commit is built on). Per architect RULING 12 (relayed 2026-12-12) and RULING 24 (relayed 2026-12-22): generated MECHANICALLY from the CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the SOLE AUTHORITY for register totals. Strict parse: skip the #-preamble lines, one 11-column header, every data row exactly 11 fields.
 
 ## Per-file measurement
 
@@ -51,19 +51,20 @@ Generated: 2026-12-31T02:45:30Z by scripts/manifest_gen.py at the GATE-002b regi
   A77,A78,A79,A80,A81,A82,A83,A84,A85,A86,A87,A88
 - statuses: SECONDARY_VERIFIED 7, SECONDARY 3, PRIMARY_CONFIRMED 1, SOURCE_CONFIRMED 1
 
-### source_register_part6.csv (33 data rows measured; preamble declares 33; A89-A121) - MATCH
-- bytes: 31439; sha256: 53e3c7697e0dc4d90003e1beaefd852094d13b7afe46d9cb5e4c683426b5e1bb
+### source_register_part6.csv (39 data rows measured; preamble declares 39; A89-A125, A127-A128) - MATCH
+- bytes: 38762; sha256: a0169706584681232c40211735830ff6997b59f862ac230909774af2f2adb8ec
 - preamble lines: 4; header 11-column: OK; malformed rows: 0
-- measured rows: 33 (A89-A121)
-- ordered source_id list (33):
+- measured rows: 39 (A89-A125, A127-A128)
+- ordered source_id list (39):
   A89,A90,A91,A92,A93,A94,A95,A96,A97,A98,A99,A100,A101,A102,A103,A104,A105,A106,A107,
-  A108,A109,A110,A111,A112,A113,A114,A115,A116,A117,A118,A119,A120,A121
-- statuses: SECONDARY 19, SOURCE_CONFIRMED 6, SECONDARY_VERIFIED 4, CONFLICTED 3, PRIMARY_PENDING 1
+  A108,A109,A110,A111,A112,A113,A114,A115,A116,A117,A118,A119,A120,A121,A122,A123,A124,A125,A127,
+  A128
+- statuses: SECONDARY 20, SOURCE_CONFIRMED 10, CONFLICTED 4, SECONDARY_VERIFIED 4, PRIMARY_PENDING 1
 
 ## Cross-file checks and totals
 
-- files: 6; total measured data rows: 205
-- unique source_ids: 205; cross-file duplicate IDs: NONE
-- status totals (all files): SECONDARY 88, SECONDARY_VERIFIED 47, SOURCE_CONFIRMED 36, PRIMARY_CONFIRMED 19, CONFLICTED 8, PRIMARY_PENDING 5, UNKNOWN 2
+- files: 6; total measured data rows: 211
+- unique source_ids: 211; cross-file duplicate IDs: NONE
+- status totals (all files): SECONDARY 89, SECONDARY_VERIFIED 47, SOURCE_CONFIRMED 40, PRIMARY_CONFIRMED 19, CONFLICTED 9, PRIMARY_PENDING 5, UNKNOWN 2
 
 End of manifest (mechanical output; regenerate at every register touch).
