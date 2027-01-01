@@ -1,6 +1,6 @@
 # Gate 000 - source-register manifest (mechanical completeness surface)
 
-Generated: 2027-01-01T11:57:47Z by scripts/manifest_gen.py at the GATE-002d register touch (A130-A132; part 7 publish-new-first) from the register CSVs at the Docs commit d422a506c9eeaf837b09e6b650fc856a351a55961dacbb7a916bc8072ee07e4c (the landed head this commit is built on). Per architect RULING 12 (relayed 2026-12-12) and RULING 24 (relayed 2026-12-22): generated MECHANICALLY from the CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the SOLE AUTHORITY for register totals. Strict parse: skip the #-preamble lines, one 11-column header, every data row exactly 11 fields.
+Generated: 2027-01-01T13:44:45Z by scripts/manifest_gen.py at the RELAY-2027-01-01-3 register touch (A133-A136) from the register CSVs at the Docs commit bd3a05ae255d8a1c76f89d79708a41a568b90a3f9dfc1cd3b212b104f38623c3 (the landed head this commit is built on). Per architect RULING 12 (relayed 2026-12-12) and RULING 24 (relayed 2026-12-22): generated MECHANICALLY from the CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the SOLE AUTHORITY for register totals. Strict parse: skip the #-preamble lines, one 11-column header, every data row exactly 11 fields.
 
 ## Per-file measurement
 
@@ -25,7 +25,7 @@ Generated: 2027-01-01T11:57:47Z by scripts/manifest_gen.py at the GATE-002d regi
 - statuses: SECONDARY 16, PRIMARY_CONFIRMED 7, SECONDARY_VERIFIED 4, PRIMARY_PENDING 1, SOURCE_CONFIRMED 1
 
 ### source_register_part3.csv (51 data rows measured; preamble declares 51; D01-D17, L01-L34) - MATCH
-- bytes: 40611; sha256: fc56ed8957442160a03c8c36d541faffc5b7e464b06689d2c9377be979312eab
+- bytes: 40611; sha256: fc56ed8957442160a03c8c36d541faffc5b7e464b06889d2c9377be979312eab
 - preamble lines: 4; header 11-column: OK; malformed rows: 0
 - measured rows: 51 (D01-D17, L01-L34)
 - ordered source_id list (51):
@@ -61,18 +61,18 @@ Generated: 2027-01-01T11:57:47Z by scripts/manifest_gen.py at the GATE-002d regi
   A128,A129
 - statuses: SECONDARY 20, SOURCE_CONFIRMED 11, CONFLICTED 4, SECONDARY_VERIFIED 4, PRIMARY_PENDING 1
 
-### source_register_part7.csv (3 data rows measured; preamble declares 3; A130-A132) - MATCH
-- bytes: 6687; sha256: cd55f0c17f378184f12ab1bc6656c24e5268ce86ca910e304f3807a18c2916cb
+### source_register_part7.csv (7 data rows measured; preamble declares 7; A130-A136) - MATCH
+- bytes: 12747; sha256: 71c924cc7534def596539b8184480b199c8efdf31234294d7ed9450371899ef5
 - preamble lines: 4; header 11-column: OK; malformed rows: 0
-- measured rows: 3 (A130-A132)
-- ordered source_id list (3):
-  A130,A131,A132
-- statuses: SOURCE_CONFIRMED 3
+- measured rows: 7 (A130-A136)
+- ordered source_id list (7):
+  A130,A131,A132,A133,A134,A135,A136
+- statuses: SOURCE_CONFIRMED 4, PRIMARY_CONFIRMED 1, PRIMARY_PENDING 1, SECONDARY 1
 
 ## Cross-file checks and totals
 
-- files: 7; total measured data rows: 215
-- unique source_ids: 215; cross-file duplicate IDs: NONE
-- status totals (all files): SECONDARY 89, SECONDARY_VERIFIED 47, SOURCE_CONFIRMED 44, PRIMARY_CONFIRMED 19, CONFLICTED 9, PRIMARY_PENDING 5, UNKNOWN 2
+- files: 7; total measured data rows: 219
+- unique source_ids: 219; cross-file duplicate IDs: NONE
+- status totals (all files): SECONDARY 90, SECONDARY_VERIFIED 47, SOURCE_CONFIRMED 45, PRIMARY_CONFIRMED 20, CONFLICTED 9, PRIMARY_PENDING 6, UNKNOWN 2
 
 End of manifest (mechanical output; regenerate at every register touch).
