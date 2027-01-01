@@ -20,8 +20,8 @@ INPUT: it names the register touch this regeneration belongs to and cannot be
 read from the CSVs.
 
 usage:
-  manifest_gen.py --round "<round label>" [--at <UTC time>] [--repo <root>]
-                  [--write | --check]
+  manifest_gen.py --round "<round label>" [--at <UTC time>] [--base <sha>]
+                  [--repo <root>] [--write | --check]
 
   --round  the register-touch label, e.g. "GATE-002c register touch (RELAY-2027-01-01)"
   --at     generation time as YYYY-MM-DDTHH:MM:SSZ (default: now, UTC)
