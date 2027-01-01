@@ -1,6 +1,6 @@
 # Gate 000 - source-register manifest (mechanical completeness surface)
 
-Generated: 2026-12-31T19:46:56Z by scripts/manifest_gen.py at the GATE-002b register touch (g002c-regen-c1) from the register CSVs at the Docs commit fed949c1c62b99e315525576782380a7a639fe179dd8bc46d115eb012ddf2dc6 (the landed head this commit is built on). Per architect RULING 12 (relayed 2026-12-12) and RULING 24 (relayed 2026-12-22): generated MECHANICALLY from the CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the SOLE AUTHORITY for register totals. Strict parse: skip the #-preamble lines, one 11-column header, every data row exactly 11 fields.
+Generated: 2027-01-01T01:38:46Z by scripts/manifest_gen.py at the GATE-002c register touch (relay-0101-b) from the register CSVs at the Docs commit a29da875ff47ee9e48257a2ff97e3e7035f96045c8af47c29161bdf4d59a0f5d (the landed head this commit is built on). Per architect RULING 12 (relayed 2026-12-12) and RULING 24 (relayed 2026-12-22): generated MECHANICALLY from the CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the SOLE AUTHORITY for register totals. Strict parse: skip the #-preamble lines, one 11-column header, every data row exactly 11 fields.
 
 ## Per-file measurement
 
@@ -52,7 +52,7 @@ Generated: 2026-12-31T19:46:56Z by scripts/manifest_gen.py at the GATE-002b regi
 - statuses: SECONDARY_VERIFIED 7, SECONDARY 3, PRIMARY_CONFIRMED 1, SOURCE_CONFIRMED 1
 
 ### source_register_part6.csv (39 data rows measured; preamble declares 39; A89-A125, A127-A128) - MATCH
-- bytes: 39034; sha256: 6726e6a85c615645e103efb1b163de1bf014e2fc5667c7159c4adead96119c5d
+- bytes: 39095; sha256: f61042a76c9439cc718fd98a015aefae4b1eeff747a494d69329943b3c3cf885
 - preamble lines: 4; header 11-column: OK; malformed rows: 0
 - measured rows: 39 (A89-A125, A127-A128)
 - ordered source_id list (39):
