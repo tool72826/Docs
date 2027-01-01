@@ -25,7 +25,7 @@ Generated: 2027-01-01T13:44:45Z by scripts/manifest_gen.py at the RELAY-2027-01-
 - statuses: SECONDARY 16, PRIMARY_CONFIRMED 7, SECONDARY_VERIFIED 4, PRIMARY_PENDING 1, SOURCE_CONFIRMED 1
 
 ### source_register_part3.csv (51 data rows measured; preamble declares 51; D01-D17, L01-L34) - MATCH
-- bytes: 40611; sha256: fc56ed8957442160a03c8c36d541faffc5b7e464b06889d2c9377be979312eab
+- bytes: 40611; sha256: fc56ed8957442160a03c8c36d541faffc5b7e464b06689d2c9377be979312eab
 - preamble lines: 4; header 11-column: OK; malformed rows: 0
 - measured rows: 51 (D01-D17, L01-L34)
 - ordered source_id list (51):
