@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """STONK Docs - source-register manifest generator (AUDIT TOOLING).
 
-Regenerates review/gate-000/register_manifest.md mechanically from the six
+Regenerates review/gate-000/register_manifest.md mechanically from every
 source_register*.csv files. Standard library only; no network; no market
 logic; no Stonk src/ code.
 
@@ -20,8 +20,8 @@ INPUT: it names the register touch this regeneration belongs to and cannot be
 read from the CSVs.
 
 usage:
-  manifest_gen.py --round "<round label>" [--at <UTC time>] [--base <sha>]
-                  [--repo <root>] [--write | --check]
+  manifest_gen.py --round "<round label>" [--at <UTC time>] [--repo <root>]
+                  [--write | --check]
 
   --round  the register-touch label, e.g. "GATE-002c register touch (RELAY-2027-01-01)"
   --at     generation time as YYYY-MM-DDTHH:MM:SSZ (default: now, UTC)
@@ -52,8 +52,16 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-REG_ORDER = ["source_register.csv", "source_register_part2.csv", "source_register_part3.csv",
-             "source_register_part4.csv", "source_register_part5.csv", "source_register_part6.csv"]
+def _natural(name: str):
+    """Sort key: source_register.csv first, then part<N> in numeric order."""
+    m = re.search(r"part(\d+)", name)
+    return (1, int(m.group(1))) if m else (0, 0)
+
+
+def reg_order(repo: Path) -> list[str]:
+    """The register files DERIVED from the repository root, never a fixed list: every
+    source_register*.csv, source_register.csv first, then part<N> in numeric order."""
+    return [p.name for p in sorted(repo.glob("source_register*.csv"), key=lambda p: _natural(p.name))]
 MANIFEST = Path("review/gate-000/register_manifest.md")
 HEADER_COLUMNS = 11
 # the fixed tail of the Generated line (the provenance head of that line is input)
@@ -128,7 +136,8 @@ def measure(path):
 
 def gen_manifest(repo, generated_line):
     secs, allids, stot = [], [], Counter()
-    for name in REG_ORDER:
+    files = reg_order(repo)
+    for name in files:
         p = measure(repo / name)
         stc = Counter(r[7] for r in p["data"] if len(r) == p["ncols"] and p["ncols"] > 7)
         stot.update(stc)
@@ -146,7 +155,7 @@ def gen_manifest(repo, generated_line):
     body = ("# Gate 000 - source-register manifest (mechanical completeness surface)\n\n"
             f"{generated_line}\n\n## Per-file measurement\n\n" + "".join(secs) +
             "## Cross-file checks and totals\n\n"
-            f"- files: {len(REG_ORDER)}; total measured data rows: {len(allids)}\n"
+            f"- files: {len(files)}; total measured data rows: {len(allids)}\n"
             f"- unique source_ids: {len(set(allids))}; cross-file duplicate IDs: "
             f"{'NONE' if len(set(allids)) == len(allids) else 'PRESENT'}\n"
             "- status totals (all files): " + ", ".join(f"{k} {v}" for k, v in sorted(stot.items(), key=lambda kv: (-kv[1], kv[0]))) + "\n\n"
