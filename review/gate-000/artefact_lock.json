@@ -1,6 +1,6 @@
 {
   "_comment": "Path -> sha256 (content bytes) for the Docs research artefacts. Generated mechanically from the landed bytes at the commit named in generated_at_commit. Values are sha256 of the raw file bytes, NOT git blob ids. BINDING RULE (the architect's AUDIT-CI ORDER 1): regenerate this file IN THE SAME COMMIT as any covered file changes; tests/test_artefacts.py re-verifies every entry on every run.",
-  "generated_at_commit": "b2ca671de9ff313cf9130a2418c51e09a0e9ef21342dad0981464a262353d22d",
+  "generated_at_commit": "127b94d81dc45db6f71b4bc6da493af384847cb3a43333ed8d55eadc76bc126c",
   "files": {
     "PROJECT_STATE.md": "eec5ce15d65ca4a7d01a92ebff071fdafdb6171d45dfb1296f07f8997838a340",
     "RESEARCH_LOCK.md": "732df972b484070d1d0e2e56f17a0e13cabad6839e1f375c32a7891d98cacc45",
@@ -13,13 +13,13 @@
     "review/gate-000/commit_ledger_part2.csv": "de1cb44c37c322c6819b16674ed1475f6a614411b651830501807ad90545a8cd",
     "review/gate-000/primary_extracts.md": "f5d871a731c871bc6ca01bc091787ce80774a14f76c5316a866c614752843377",
     "review/gate-000/primary_extracts_part2.md": "4b5f4a5fd6a089c0dfcfe73ce74aa069a65e92e31dac58ee12937487334a87a5",
-    "review/gate-000/register_manifest.md": "e5a6fbc76477c106ca00f847ea558da99cb1fc722ee66d0ea80e56dc43ccec17",
+    "review/gate-000/register_manifest.md": "82e051b20e786421988faf856cf23de1c0fa93a95241208f04bdd969a2ba8571",
     "review/gate-001/skeleton_extracts.md": "5545499af77dccca73e298f51be096cb7cdc399b687bae2d90f5465989af0339",
     "source_register.csv": "f8be3c2ae7453b2ab24c850d43d98837a04c2c38d08da380aa3dfe09805b4a66",
     "source_register_part2.csv": "e5dc66fc21558eec7916b2dde61bbb82590070f0e47a9b25e69ef470f36eef42",
     "source_register_part3.csv": "fc56ed8957442160a03c8c36d541faffc5b7e464b06689d2c9377be979312eab",
     "source_register_part4.csv": "8ac9749d7a5519bbf2d5aa8880273498d3f61ea13d5a097728b3a07cebe9549c",
-    "source_register_part5.csv": "b8542d7cba7108158c659a5a0956cd02844469001127a8ccf5289889d9911d92",
+    "source_register_part5.csv": "d568f7d1b0f18222317e3ae059fe215528eea1133db7033a06123e800fa8ed0a",
     "source_register_part6.csv": "8b5be70fd713a52b8b782bca4a9829e17528a84c40802d2497ee829808eeb01c",
     "specs/architect_specs/ASSESSMENT_INDEX.md": "3b84fd27c208bf4bfbd9e003ac1a9dddf25959d4535cb81dc7abc2d7dcc15929",
     "specs/architect_specs/ASSESSMENT_INDEX_archive.md": "38b96302da8a298beb7450e1f1affe386afdeee6d0acfa87d52d72241553abcb",
