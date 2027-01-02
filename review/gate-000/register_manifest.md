@@ -1,6 +1,6 @@
 # Gate 000 - source-register manifest (mechanical completeness surface)
 
-Generated: 2027-01-01T13:44:45Z by scripts/manifest_gen.py at the RELAY-2027-01-01-3 register touch (A133-A136) from the register CSVs at the Docs commit bd3a05ae255d8a1c76f89d79708a41a568b90a3f9dfc1cd3b212b104f38623c3 (the landed head this commit is built on). Per architect RULING 12 (relayed 2026-12-12) and RULING 24 (relayed 2026-12-22): generated MECHANICALLY from the CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the SOLE AUTHORITY for register totals. Strict parse: skip the #-preamble lines, one 11-column header, every data row exactly 11 fields.
+Generated: 2027-01-02T01:28:53Z by scripts/manifest_gen.py at the RELAY-2027-01-02 register touch (A137-A140; part 8 publish-new-first) from the register CSVs at the Docs commit de6f3aabcc118aa1d332f69cd6e4de0c49236c5f5b7d2a23427abdc01f5bd36f (the landed head this commit is built on). Per architect RULING 12 (relayed 2026-12-12) and RULING 24 (relayed 2026-12-22): generated MECHANICALLY from the CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the SOLE AUTHORITY for register totals. Strict parse: skip the #-preamble lines, one 11-column header, every data row exactly 11 fields.
 
 ## Per-file measurement
 
@@ -69,10 +69,18 @@ Generated: 2027-01-01T13:44:45Z by scripts/manifest_gen.py at the RELAY-2027-01-
   A130,A131,A132,A133,A134,A135,A136
 - statuses: SOURCE_CONFIRMED 4, PRIMARY_CONFIRMED 1, PRIMARY_PENDING 1, SECONDARY 1
 
+### source_register_part8.csv (4 data rows measured; preamble declares 4; A137-A140) - MATCH
+- bytes: 8512; sha256: 101e8ac330659e719ec996227709160b0a678a7522fca2c97fe7c67163e36d00
+- preamble lines: 4; header 11-column: OK; malformed rows: 0
+- measured rows: 4 (A137-A140)
+- ordered source_id list (4):
+  A137,A138,A139,A140
+- statuses: SECONDARY 2, SOURCE_CONFIRMED 2
+
 ## Cross-file checks and totals
 
-- files: 7; total measured data rows: 219
-- unique source_ids: 219; cross-file duplicate IDs: NONE
-- status totals (all files): SECONDARY 90, SECONDARY_VERIFIED 47, SOURCE_CONFIRMED 45, PRIMARY_CONFIRMED 20, CONFLICTED 9, PRIMARY_PENDING 6, UNKNOWN 2
+- files: 8; total measured data rows: 223
+- unique source_ids: 223; cross-file duplicate IDs: NONE
+- status totals (all files): SECONDARY 92, SECONDARY_VERIFIED 47, SOURCE_CONFIRMED 47, PRIMARY_CONFIRMED 20, CONFLICTED 9, PRIMARY_PENDING 6, UNKNOWN 2
 
 End of manifest (mechanical output; regenerate at every register touch).
