@@ -1,6 +1,6 @@
 # Gate 000 - source-register manifest (mechanical completeness surface)
 
-Generated: 2027-01-02T01:28:53Z by scripts/manifest_gen.py at the RELAY-2027-01-02 register touch (A137-A140; part 8 publish-new-first) from the register CSVs at the Docs commit de6f3aabcc118aa1d332f69cd6e4de0c49236c5f5b7d2a23427abdc01f5bd36f (the landed head this commit is built on). Per architect RULING 12 (relayed 2026-12-12) and RULING 24 (relayed 2026-12-22): generated MECHANICALLY from the CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the SOLE AUTHORITY for register totals. Strict parse: skip the #-preamble lines, one 11-column header, every data row exactly 11 fields.
+Generated: 2027-01-02T03:54:20Z by scripts/manifest_gen.py at the RELAY-2027-01-02-2 register touch (A66 PRIMARY_CONFIRMED; A65/A134/A138/A139 annotated) from the register CSVs at the Docs commit 07fdef3f2f73dd7ab5146b3189cf4b260ef733df863d7940cbb01b3ccd3868fa (the landed head this commit is built on). Per architect RULING 12 (relayed 2026-12-12) and RULING 24 (relayed 2026-12-22): generated MECHANICALLY from the CSVs at EVERY register touch; small, ASCII, no hand-editing - this file is the SOLE AUTHORITY for register totals. Strict parse: skip the #-preamble lines, one 11-column header, every data row exactly 11 fields.
 
 ## Per-file measurement
 
@@ -15,14 +15,14 @@ Generated: 2027-01-02T01:28:53Z by scripts/manifest_gen.py at the RELAY-2027-01-
   B21,B22,B23
 - statuses: SECONDARY_VERIFIED 28, SECONDARY 21, CONFLICTED 5, PRIMARY_PENDING 3, UNKNOWN 2, SOURCE_CONFIRMED 1
 
-### source_register_part2.csv (29 data rows measured; preamble declares 29; A38-A66) - MATCH
-- bytes: 51241; sha256: e5dc66fc21558eec7916b2dde61bbb82590070f0e47a9b25e69ef470f36eef42
+### source_register_part2.csv (28 data rows measured; preamble declares 28; A38-A65) - MATCH
+- bytes: 49865; sha256: 5ec4d3fbdd499c3a92390141d3f3debe6696045fc5e19e153eababcda69a82ca
 - preamble lines: 3; header 11-column: OK; malformed rows: 0
-- measured rows: 29 (A38-A66)
-- ordered source_id list (29):
+- measured rows: 28 (A38-A65)
+- ordered source_id list (28):
   A38,A39,A40,A41,A42,A43,A44,A45,A46,A47,A48,A49,A50,A51,A52,A53,A54,A55,A56,
-  A57,A58,A59,A60,A61,A62,A63,A64,A65,A66
-- statuses: SECONDARY 16, PRIMARY_CONFIRMED 7, SECONDARY_VERIFIED 4, PRIMARY_PENDING 1, SOURCE_CONFIRMED 1
+  A57,A58,A59,A60,A61,A62,A63,A64,A65
+- statuses: SECONDARY 16, PRIMARY_CONFIRMED 7, SECONDARY_VERIFIED 4, SOURCE_CONFIRMED 1
 
 ### source_register_part3.csv (51 data rows measured; preamble declares 51; D01-D17, L01-L34) - MATCH
 - bytes: 40611; sha256: fc56ed8957442160a03c8c36d541faffc5b7e464b06689d2c9377be979312eab
@@ -62,25 +62,25 @@ Generated: 2027-01-02T01:28:53Z by scripts/manifest_gen.py at the RELAY-2027-01-
 - statuses: SECONDARY 20, SOURCE_CONFIRMED 11, CONFLICTED 4, SECONDARY_VERIFIED 4, PRIMARY_PENDING 1
 
 ### source_register_part7.csv (7 data rows measured; preamble declares 7; A130-A136) - MATCH
-- bytes: 12747; sha256: 71c924cc7534def596539b8184480b199c8efdf31234294d7ed9450371899ef5
+- bytes: 13074; sha256: 2b8f439dd6f126448b31fe0afdd274cabb4aca3f5f3d1add74727c742aa28b1c
 - preamble lines: 4; header 11-column: OK; malformed rows: 0
 - measured rows: 7 (A130-A136)
 - ordered source_id list (7):
   A130,A131,A132,A133,A134,A135,A136
 - statuses: SOURCE_CONFIRMED 4, PRIMARY_CONFIRMED 1, PRIMARY_PENDING 1, SECONDARY 1
 
-### source_register_part8.csv (4 data rows measured; preamble declares 4; A137-A140) - MATCH
-- bytes: 8512; sha256: 101e8ac330659e719ec996227709160b0a678a7522fca2c97fe7c67163e36d00
+### source_register_part8.csv (5 data rows measured; preamble declares 5; A66, A137-A140) - MATCH
+- bytes: 14688; sha256: a196cb835d2aa6f476d994d8a8e5c17ae367238dd400e94810b00f0d8740af1e
 - preamble lines: 4; header 11-column: OK; malformed rows: 0
-- measured rows: 4 (A137-A140)
-- ordered source_id list (4):
-  A137,A138,A139,A140
-- statuses: SECONDARY 2, SOURCE_CONFIRMED 2
+- measured rows: 5 (A66, A137-A140)
+- ordered source_id list (5):
+  A66,A137,A138,A139,A140
+- statuses: SECONDARY 2, SOURCE_CONFIRMED 2, PRIMARY_CONFIRMED 1
 
 ## Cross-file checks and totals
 
 - files: 8; total measured data rows: 223
 - unique source_ids: 223; cross-file duplicate IDs: NONE
-- status totals (all files): SECONDARY 92, SECONDARY_VERIFIED 47, SOURCE_CONFIRMED 47, PRIMARY_CONFIRMED 20, CONFLICTED 9, PRIMARY_PENDING 6, UNKNOWN 2
+- status totals (all files): SECONDARY 92, SECONDARY_VERIFIED 47, SOURCE_CONFIRMED 47, PRIMARY_CONFIRMED 21, CONFLICTED 9, PRIMARY_PENDING 5, UNKNOWN 2
 
 End of manifest (mechanical output; regenerate at every register touch).
