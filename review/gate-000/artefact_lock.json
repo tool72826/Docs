@@ -4,7 +4,6 @@
   "files": {
     "PROJECT_STATE.md": "eec5ce15d65ca4a7d01a92ebff071fdafdb6171d45dfb1296f07f8997838a340",
     "RESEARCH_LOCK.md": "9ec294922ee24edbe4d73ec9e36cb2882dd87d098f2c39a3db3b1d69f605d4f5",
-    "RESEARCH_LOCK_HISTORY.md": "c42315c454a715db92ff595c411cae8ac6f8e0b09d060de3751a6af552dbc8df",
     "research/conflicts.md": "09ba2ce0279e6816347428bd0b81680a9d122486ddea39e651c116a5ebcf2d58",
     "research/cost_tax_model.md": "687a3b93e8d1f0ea4291bc0d15a642999c4685f6ee618ea7eb0b73a2011e1b59",
     "research/data_source_inventory.md": "e58bf56b46fa8161fe79a0148bfb493983be0588202d4859b7ef0b30f61dfbc9",
@@ -29,7 +28,6 @@
     "specs/architect_specs/ASSESSMENT_INDEX_archive2.md": "22772fb2eb33ca7e6ce6aa0476a699c6714268983d838558823def8127e37efd",
     "specs/architect_specs/CHECKLIST.md": "f25f9d582c5766d897b7b9251680b5ee99ee83960f37fe516e11d33d913cfea6",
     "specs/architect_specs/GATE-000-R3.md": "25ab449da981e6b431d8c9429e127d54d6e277fda1fe15d7381bf4e3722928d7",
-    "specs/architect_specs/CHECKLIST.md": "f25f9d582c5766d897b7b9251680b5ee99ee83960f37fe516e11d33d913cfea6",
-    "specs/architect_specs/GATE-000-R3.md": "25ab449da981e6b431d8c9429e127d54d6e277fda1fe15d7381bf4e3722928d7"
+    "RESEARCH_LOCK_HISTORY.md": "c42315c454a715db92ff595c411cae8ac6f8e0b09d060de3751a6af552dbc8df"
   }
 }
